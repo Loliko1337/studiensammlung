@@ -1,8 +1,8 @@
 {
  "id": "uebersicht-elektronik",
  "titel": "Übersicht Elektronik",
- "untertitel": "Formeln, Modelle und wann du was brauchst – Kap. 1–6 und Übungen 1–9",
- "stand": "2026-11-19",
+ "untertitel": "Formeln, Modelle und wann du was brauchst – Kap. 1–6, 9–10 und Übungen 1–9",
+ "stand": "2026-11-26",
  "bloecke": [
   {
    "typ": "h2",
@@ -828,12 +828,187 @@
   },
   {
    "typ": "h2",
-   "html": "10 · Entscheidungshilfe: Aufgabe sagt … → das musst du tun",
+   "html": "10 · Bauelemente der Digitaltechnik (Kap. 9)",
+   "abstand": "l"
+  },
+  {
+   "typ": "absatz",
+   "html": "In der Digitaltechnik arbeiten Transistoren nur als <strong>Schalter</strong>, zwischen zwei Zuständen. Alles aus Abschnitt 6 (Übersteuerung, Speicherzeit, Schottky) gilt hier direkt.",
+   "abstand": "m"
+  },
+  {
+   "typ": "h3",
+   "html": "Grundgatter",
    "abstand": "m"
   },
   {
    "typ": "tabelle",
-   "html": "<tbody><tr><th>Signalwort in der Aufgabe</th><th>Bedeutung / Modell</th></tr><tr><td>„ideale Schalterkennlinie“, „U<sub>F0</sub> = 0,7 V“</td><td>Diode als Schalter: Annahme leitend/gesperrt, danach prüfen</td></tr><tr><td>„I<sub>S</sub>, m, U<sub>T</sub> gegeben“</td><td>Exponentialgleichung (Großsignal)</td></tr><tr><td>„lineare Näherung“, „Kleinsignal“, „kleine Amplitude“</td><td>r<sub>d</sub> = mU<sub>T</sub>/I<sub>0</sub>, Ersatzschaltbild</td></tr><tr><td>„Kennlinie gegeben“, „grafisch bestimmen“</td><td>Lastgerade einzeichnen, Schnittpunkt ablesen</td></tr><tr><td>„r<sub>Z</sub> gegeben“</td><td>Z-Diode als U<sub>Z0</sub> + r<sub>Z</sub>, Knotensatz; sonst U<sub>A</sub> ≈ U<sub>Z0</sub></td></tr><tr><td>„Leerlauf“ / „R<sub>L</sub> → ∞“</td><td>Laststrom 0 → Worst Case für I<sub>Zmax</sub></td></tr><tr><td>„nicht übersteuert“, „Übersteuerungsgrenze“, m = 1</td><td>U<sub>CE</sub> = U<sub>BE</sub>, I<sub>B</sub> = I<sub>BÜ</sub> = I<sub>C</sub>/B<sub>N</sub></td></tr><tr><td>„übersteuert“, m &gt; 1</td><td>U<sub>CE</sub> = U<sub>CES</sub>, I<sub>B</sub> = m·I<sub>BÜ</sub>, I<sub>C</sub> ≠ B<sub>N</sub>·I<sub>B</sub></td></tr><tr><td>„Störung im AUS/EIN-Zustand“</td><td>Störabstand bis U<sub>BEF</sub> bzw. bis I<sub>B</sub> = I<sub>BÜ</sub></td></tr><tr><td>„Verstärker“, „Arbeitspunkt“</td><td>erst AP (Großsignal), dann Kleinsignalparameter</td></tr><tr><td>„NF-Bereich“, „ωC → ∞“</td><td>alle C im Ersatzschaltbild kurzschließen</td></tr><tr><td>„U<sub>EA</sub> gegeben“</td><td>Early-Effekt: r<sub>CE</sub> = U<sub>EA</sub>/I<sub>C0</sub>, b = B<sub>N</sub>(1 + U<sub>CE0</sub>/U<sub>EA</sub>)</td></tr><tr><td>„aus den Kennliniengleichungen ableiten“</td><td>ableiten: r<sub>BE</sub> = U<sub>T</sub>/I<sub>B0</sub>, g<sub>m</sub> = 2β(U<sub>GS</sub> − U<sub>t</sub>) usw.</td></tr><tr><td>„Pentodenbereich“ / „Konstantstromquelle“ beim FET</td><td>quadratische Gleichung, Bedingung U<sub>DS</sub> ≥ U<sub>GS</sub> − U<sub>t</sub> prüfen</td></tr><tr><td>„idealer OPV“ und Gegenkopplung</td><td>U<sub>P</sub> = U<sub>N</sub>, I<sub>P</sub> = I<sub>N</sub> = 0, Knotensatz am N-Eingang</td></tr><tr><td>„endliche Verstärkung v<sub>D0</sub>“</td><td>U<sub>D</sub> = U<sub>a</sub>/v<sub>D0</sub> ≠ 0 mitnehmen</td></tr><tr><td>„Eingangsruheströme“</td><td>I<sub>N</sub>, I<sub>P</sub> als Stromquellen an den Eingängen, U<sub>1</sub> = 0 setzen</td></tr><tr><td>„Einfluss von Offset und/oder Eingangsruheströmen“</td><td>Überlagerung: je Quelle ein Fall, die anderen null setzen, dann addieren</td></tr><tr><td>„Last mit direktem Massebezug“, „Konstantstrom herleiten“</td><td>Knotensätze an P-Knoten und Lastknoten, Bedingungen zwischen den Widerständen erst am Ende einsetzen</td></tr><tr><td>„in Dezibel“</td><td>v<sub>dB</sub> = 20·lg(v) (Spannung/Strom), 10·lg (Leistung)</td></tr><tr><td>„Übertragungskennlinie skizzieren“, „U<sub>B</sub>± gegeben“</td><td>Gerade mit Steigung v durch den Ursprung, Knick bei U<sub>e</sub> = ±U<sub>B</sub>/v, danach Begrenzung</td></tr></tbody>",
+   "html": "<tbody><tr><th>Gatter</th><th>Ausgang = 1, wenn …</th><th>Bemerkung</th></tr><tr><td>UND (AND)</td><td>alle Eingänge 1</td><td>Grundgatter</td></tr><tr><td>ODER (OR)</td><td>mindestens ein Eingang 1</td><td>Grundgatter</td></tr><tr><td>NICHT (NOT)</td><td>Eingang 0</td><td>Grundgatter, ein Eingang</td></tr><tr><td>NAND</td><td>nicht alle Eingänge 1</td><td>allein schon universell: jede Funktion daraus baubar</td></tr><tr><td>NOR</td><td>alle Eingänge 0</td><td>ebenfalls universell</td></tr><tr><td>Antivalenz (XOR)</td><td>Eingänge verschieden</td><td>Exklusiv-ODER</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "h3",
+   "html": "Transistor als Schalter im Gatter",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Zustand</th><th>Bedingungen</th><th>Warum</th></tr><tr><td>EIN (übersteuert)</td><td>I<sub>B</sub> = m · I<sub>C</sub> / B mit m ≈ 2 … 20, U<sub>CE</sub> = U<sub>CE</sub>,min, I<sub>C</sub> ≈ U<sub>C</sub> / R<sub>C</sub></td><td>Sicher leitend, auch bei Exemplarstreuung von B</td></tr><tr><td>nötige Eingangsspannung</td><td>U<sub>e</sub> ≈ (m / B) · (R<sub>B</sub> / R<sub>C</sub>) · U<sub>C</sub> + U<sub>BE</sub></td><td>aus U<sub>e</sub> = R<sub>B</sub> · I<sub>B</sub> + U<sub>BE</sub></td></tr><tr><td>AUS (gesperrt)</td><td>U<sub>BE</sub> ≪ 0,7 V, I<sub>B</sub> = 0, I<sub>C</sub> = 0</td><td>U<sub>CE</sub> darf nicht über U<sub>BR</sub> steigen</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "<strong>Schaltzeiten:</strong> Einschaltverzögerung t<sub>d</sub>, Anstiegszeit, <strong>Speicherzeit t<sub>S</sub></strong> und Abfallzeit t<sub>f</sub>. Die Speicherzeit entsteht, weil ein übersteuerter Transistor überschüssige Ladung in der Basis hat, die beim Ausschalten erst abfließen muss. Alle Zeiten müssen deutlich kleiner sein als die Periode der Schaltfrequenz.",
+   "abstand": "m"
+  },
+  {
+   "typ": "box",
+   "html": "<strong>Schottky-Transistor:</strong> Eine Schottky-Diode (U<sub>F</sub> ≈ 0,3 V) zwischen Basis und Kollektor leitet den überschüssigen Basisstrom am Transistor vorbei, sobald U<sub>CE</sub> unter U<sub>BE</sub> fällt. Der Transistor wird kaum übersteuert, die Speicherzeit fast null. Die Schottky-Diode selbst hat keine Speicherzeit. Das ist dasselbe Prinzip wie U<sub>CE</sub> = U<sub>BE</sub> − U<sub>F</sub> aus Abschnitt 6 und V2.",
+   "variante": "merke",
+   "abstand": "l"
+  },
+  {
+   "typ": "h3",
+   "html": "Integrationsgrad",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Stufe</th><th>Bauelemente pro Chip</th><th>Beispiele</th></tr><tr><td>SSI</td><td>einige 10</td><td>einzelne Gatter, Flipflops</td></tr><tr><td>MSI</td><td>einige 100</td><td>Zähler, Schieberegister, OPV</td></tr><tr><td>LSI</td><td>einige 10 000</td><td>einfache Mikroprozessoren, Speicher, A/D-Wandler</td></tr><tr><td>VLSI</td><td>bis Milliarden</td><td>moderne Prozessoren und Speicher</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "h3",
+   "html": "Schaltkreisfamilien",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Innerhalb einer Schaltung bleibt man bei einer Familie: Versorgung, Pegel und Schaltzeiten passen sonst nicht zusammen. Zwischen Familien braucht man Pegelwandler.",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Familie</th><th>Aufbau</th><th>Eigenschaften</th><th>Warum so</th></tr><tr><td>DTL</td><td>Dioden + Transistor</td><td>hohe Verluste, kaum noch verwendet</td><td>Dioden bilden die Verknüpfung, der Transistor nur den Ausgang</td></tr><tr><td>TTL</td><td>nur Bipolartransistoren, Eingang als Multiemitter-Transistor, Gegentakt-Ausgang</td><td>Standard: 5 V, ca. 10 ns</td><td>Gegentaktstufe macht den Ausgang in beiden Zuständen niederohmig</td></tr><tr><td>ECL</td><td>Differenzverstärker, Transistoren <em>nicht</em> übersteuert</td><td>sehr schnell (t<sub>pd</sub> ≤ 1 ns), aber ca. 50 mW pro Gatter</td><td>ohne Übersteuerung keine Speicherzeit, dafür fließt ständig Strom</td></tr><tr><td>PMOS</td><td>selbstsperrende p-Kanal-MOSFETs</td><td>langsam, störsicher, −9 … −20 V</td><td>–</td></tr><tr><td>NMOS</td><td>selbstsperrende n-Kanal-MOSFETs, Lasttransistor statt R</td><td>ca. 10 ns, 5 V, TTL-kompatibel</td><td>NAND = Arbeitstransistoren in Reihe, NOR = parallel</td></tr><tr><td>CMOS</td><td>komplementäres Paar n- und p-Kanal, Gates verbunden</td><td>3 … 15 V, statisch fast keine Leistung, P<sub>dyn</sub> ∝ f<sub>S</sub></td><td>immer sperrt einer der beiden, kein Querstrom im Ruhezustand</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>TTL-Unterfamilie</th><th>im Vergleich zu Standard-TTL (7400)</th></tr><tr><td>74L (Low Power)</td><td>≈ 10 % der Leistung, aber 3-mal langsamer</td></tr><tr><td>74H (High Speed)</td><td>doppelt so schnell, doppelte Leistung</td></tr><tr><td>74S (Schottky)</td><td>sehr schnell, hohe Leistung</td></tr><tr><td>74LS (Low Power Schottky)</td><td>etwa gleich schnell, nur ≈ 1/5 der Leistung</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "box",
+   "html": "<strong>Warum CMOS bei hohen Frequenzen Leistung braucht:</strong> Bei jedem Umschalten werden die Gate- und Leitungskapazitäten umgeladen. Die Leistung steigt deshalb proportional zur Schaltfrequenz. Ab etwa 10 MHz erreicht CMOS die Verlustleistung von TTL. MOS-Bausteine sind außerdem empfindlich gegen statische Aufladung, das Gate-Oxid ist sehr dünn.",
+   "variante": "info",
+   "abstand": "l"
+  },
+  {
+   "typ": "h2",
+   "html": "11 · A/D- und D/A-Wandler (Kap. 10, V4)",
+   "abstand": "l"
+  },
+  {
+   "typ": "absatz",
+   "html": "Ein A/D-Wandler macht aus einem analogen Signal zwei Dinge diskret: die <strong>Zeit</strong> (Abtastung im Takt T<sub>a</sub>) und den <strong>Wert</strong> (Quantisierung in 2<sup>n</sup> Stufen). Der D/A-Wandler macht daraus wieder eine Spannung.",
+   "abstand": "m"
+  },
+  {
+   "typ": "h3",
+   "html": "Grundformeln",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Formel</th><th>Wann?</th><th>Warum / Herkunft</th></tr><tr><td>f<sub>a</sub> ≥ 2 · f<sub>max</sub></td><td>Abtastfrequenz festlegen, Mindest-Abtastfrequenz schätzen</td><td>Abtasttheorem: Jede Halbwelle der schnellsten Schwingung braucht mindestens einen Abtastwert, sonst ist sie nicht rekonstruierbar.</td></tr><tr><td>2<sup>n</sup> Stufen</td><td>Anzahl der Codewörter bei n Bit</td><td>jedes Bit verdoppelt die Anzahl</td></tr><tr><td>U<sub>LSB</sub> = (U<sub>max</sub> − U<sub>min</sub>) / (2<sup>n</sup> − 1)</td><td>Schrittweite nach Vorlesung</td><td>kleinste auflösbare Spannungsänderung, Änderung des niedrigsten Bits</td></tr><tr><td>U<sub>a</sub> = U<sub>ref</sub> / 2<sup>n</sup> · Σ b<sub>i</sub> · 2<sup>i</sup></td><td>D/A-Ausgang aus einem Codewort</td><td>jedes Bit trägt seine Wertigkeit 2<sup>i</sup> bei</td></tr><tr><td>|q| ≤ U<sub>LSB</sub> / 2</td><td>maximaler Quantisierungsfehler</td><td>der Wandler gibt die Mitte des Intervalls aus</td></tr><tr><td>σ² = Δ² / 12</td><td>Leistung des Quantisierungsrauschens</td><td>Fehler gleichverteilt zwischen −Δ/2 und +Δ/2</td></tr><tr><td>SNR = 6,02 · n + 1,76 dB</td><td>Signal-Rausch-Abstand eines idealen n-Bit-Wandlers</td><td>aus 10 · lg(3/2 · 2<sup>2n</sup>): jedes Bit bringt ≈ 6 dB</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "box",
+   "html": "<strong>Achtung, zwei Definitionen der Schrittweite:</strong><div>• Vorlesung: U<sub>LSB</sub> = (U<sub>max</sub> − U<sub>min</sub>) / (2<sup>n</sup> − 1)</div><div>• Praktikum V4: ΔU = 2 · U<sub>max</sub> / 2<sup>n</sup> (Bereich geteilt durch die Anzahl der Intervalle)</div><div>Bei 8 Bit und ±2,5 V: 19,6 mV gegenüber 19,5 mV. In V4 immer mit der Definition der Anleitung rechnen, sonst passen die Codewörter nicht zu deren Abbildungen.</div>",
+   "variante": "achtung",
+   "abstand": "l"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Wandlertyp</th><th>Zahlenbereich</th><th>Wann</th></tr><tr><td>unipolar</td><td>0 … 2<sup>n</sup> − 1</td><td>nur positive Eingangsspannungen</td></tr><tr><td>bipolar</td><td>mit Vorzeichen</td><td>symmetrischer Bereich, z. B. ±U<sub>max</sub></td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "h3",
+   "html": "Fehler und Kennwerte",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Fehler</th><th>Erkennungsmerkmal</th><th>Beschreibung</th></tr><tr><td>Offsetfehler</td><td>Kennlinie geht nicht durch den Ursprung</td><td>wie beim OPV: Verschiebung</td></tr><tr><td>Verstärkungsfehler</td><td>Steigung stimmt nicht</td><td>Stufen alle gleich, aber zu breit oder zu schmal</td></tr><tr><td>Linearitätsfehler</td><td>Stufen unterschiedlich breit</td><td>DNL<sub>i</sub> = (U<sub>i+1</sub> − U<sub>i</sub>) / U<sub>LSB</sub>,ideal; INL = Summe der DNL</td></tr><tr><td>Missing Codes</td><td>Codewort wird übersprungen</td><td>Linearitätsfehler größer als 1 LSB</td></tr><tr><td>Monotonie (D/A)</td><td>Kennlinie fällt stellenweise</td><td>in Regelkreisen Schwingungsgefahr</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Dynamischer Kennwert</th><th>Bedeutung</th></tr><tr><td>Abtastrate (Samples/s)</td><td>wichtigster Kennwert des A/D-Wandlers</td></tr><tr><td>Einschwingzeit t<sub>S</sub></td><td>bis der Ausgang auf meist 0,5 LSB genau ist</td></tr><tr><td>Jitterfehler</td><td>ΔU<sub>e</sub> = ΔT · dU<sub>e</sub>/dt: Abtastzeitpunkt wackelt um ΔT, bei steilem Signal falscher Wert</td></tr><tr><td>Nachziehfehler</td><td>Eingangskapazität lädt nur mit τ = C<sub>i</sub> · R<sub>i</sub> nach, maximal τ · dU<sub>e</sub>/dt</td></tr><tr><td>Forderung</td><td>Summe der Apertur-Fehler &lt; U<sub>LSB</sub> / 2, daraus folgt die maximale Signalfrequenz</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "h3",
+   "html": "Abtast-Halte-Glied (Sample & Hold)",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Aufbau: Spannungsfolger → Schalter → Haltekondensator C → Spannungsfolger. Der erste Folger lädt C, ohne die Quelle zu belasten. Der zweite gibt die Spannung an C aus, ohne C zu entladen. In der Abtastphase folgt U<sub>C</sub> dem Eingang, begrenzt durch die Slew-Rate. In der Haltephase bleibt der letzte Wert stehen, damit der Wandler Zeit zum Umsetzen hat.",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Störeffekt</th><th>Formel</th><th>Ursache</th></tr><tr><td>Haltedrift (Droop)</td><td>I<sub>C</sub> = C · ΔU / Δt</td><td>Leckströme: Schalter, Eingangsstrom des Folgers, Selbstentladung. Gleiche Gleichung wie V3 3.4.</td></tr><tr><td>Hold Step</td><td>ΔU = (C<sub>Schalter</sub> / C) · ΔU<sub>Schalter</sub></td><td>Ladung aus der Schalterkapazität beim Öffnen</td></tr><tr><td>Durchgriff</td><td>–</td><td>Schalterkapazität und C bilden einen kapazitiven Teiler zum Eingang</td></tr><tr><td>dielektrische Absorption</td><td>ΔU' = (C' / C) · ΔU</td><td>Ladung wandert ins Dielektrikum und kommt verspätet zurück</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "h3",
+   "html": "A/D-Verfahren",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Alle Verfahren vergleichen U<sub>e</sub> mit einer Vergleichsspannung. Der Komparator aus Abschnitt 9 bzw. V3 ist deshalb das Kernelement.",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Verfahren</th><th>Prinzip</th><th>Geschwindigkeit</th><th>Auflösung</th><th>Merke</th></tr><tr><td>Zählverfahren</td><td>Vergleichsspannung steigt in LSB-Schritten, bis sie U<sub>e</sub> erreicht</td><td>langsam (bis 2<sup>n</sup> Schritte)</td><td>durch Zähler bestimmt</td><td>geringster Aufwand</td></tr><tr><td>Dual-Slope</td><td>Integrator lädt t<sub>1</sub> lang mit U<sub>e</sub>, entlädt mit U<sub>ref</sub>; Entladezeit wird gezählt</td><td>langsam, ≈ 50 ms</td><td>bis 22 Bit</td><td>Z = −(U<sub>e</sub> / U<sub>ref</sub>) · (2<sup>n</sup> − 1); τ des Integrators muss nur kurzzeitig konstant sein</td></tr><tr><td>Sigma-Delta</td><td>starke Überabtastung mit 1-Bit-Quantisierer, danach Digitalfilter</td><td>mittel</td><td>sehr hoch</td><td>Überabtastrate OSR = f<sub>a</sub> / (2 f<sub>b</sub>); Rauschen wird aus dem Signalband geschoben</td></tr><tr><td>SAR (sukzessive Approximation)</td><td>Bit für Bit vom MSB zum LSB: Vergleich mit 1/2, dann 1/4 oder 3/4 usw. von U<sub>ref</sub></td><td>≈ 1 µs, n Schritte</td><td>bis 18 Bit</td><td>braucht D/A-Wandler und S&H</td></tr><tr><td>Flash (parallel)</td><td>2<sup>n</sup> − 1 Komparatoren an einem Spannungsteiler, ein Schritt</td><td>sehr schnell (MHz-Bereich)</td><td>bis ≈ 10 Bit</td><td>Thermometercode → Dualcode; Aufwand verdoppelt sich je Bit</td></tr><tr><td>Pipeline</td><td>p Stufen mit je m-Bit-Flash; Rest wird verstärkt (V = 2<sup>m</sup>) und weitergereicht</td><td>hoher Durchsatz, Verzögerung p · T<sub>a</sub></td><td>z. B. 12 Bit</td><td>nur p · (2<sup>m</sup> − 1) Komparatoren</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "box",
+   "html": "<strong>Beispiel SAR, 3 Bit, U<sub>e</sub> = 0,6 · U<sub>ref</sub>:</strong><div>1. Vergleich mit 1/2 = 0,5 → U<sub>e</sub> größer → MSB = 1</div><div>2. Vergleich mit 3/4 = 0,75 → U<sub>e</sub> kleiner → mittleres Bit = 0</div><div>3. Vergleich mit 5/8 = 0,625 → U<sub>e</sub> kleiner → LSB = 0</div><div>Ergebnis 100. Jeder Schritt halbiert das verbleibende Intervall, wie beim Wiegen mit Gewichten.</div>",
+   "variante": "info",
+   "abstand": "l"
+  },
+  {
+   "typ": "h3",
+   "html": "D/A-Verfahren",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Verfahren</th><th>Prinzip</th><th>Vorteil</th><th>Nachteil</th></tr><tr><td>seriell (PWM/PDM)</td><td>Bitstrom aus High/Low, Tiefpass bildet den Mittelwert; PWM: T<sub>i</sub> / T = Z / Z<sub>max</sub></td><td>minimaler Aufwand</td><td>lange Wandlungszeit, 2<sup>n</sup> Takte</td></tr><tr><td>gewichtete Widerstände</td><td>R, 2R, 4R, … als Eingänge eines invertierenden Addierers</td><td>einfach zu verstehen</td><td>sehr unterschiedliche R-Werte, Monotonie nicht sicher</td></tr><tr><td>R-2R-Netzwerk</td><td>nur R und 2R; jeder Knoten halbiert den Strom → binär gewichtete Ströme</td><td>nur zwei Widerstandswerte, gut abzugleichen</td><td>–</td></tr><tr><td>gewichtete Stromquellen / Ladungen</td><td>binär gewichtete Ströme bzw. Kondensatoren</td><td>schnell bzw. gut integrierbar</td><td>–</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "box",
+   "html": "<strong>Bezug zu den OPV-Grundschaltungen:</strong> Der D/A-Wandler mit gewichteten Widerständen ist genau der <strong>Addierer</strong> aus V3, mit k<sub>i</sub> = R<sub>R</sub> / R<sub>i</sub> = 2<sup>i</sup>. Der Dual-Slope-Wandler nutzt den <strong>Integrator</strong>, SAR und Flash nutzen den <strong>Komparator</strong>, das Abtast-Halte-Glied nutzt den <strong>Spannungsfolger</strong>.",
+   "variante": "merke",
+   "abstand": "l"
+  },
+  {
+   "typ": "h2",
+   "html": "12 · Entscheidungshilfe: Aufgabe sagt … → das musst du tun",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Signalwort in der Aufgabe</th><th>Bedeutung / Modell</th></tr><tr><td>„ideale Schalterkennlinie“, „U<sub>F0</sub> = 0,7 V“</td><td>Diode als Schalter: Annahme leitend/gesperrt, danach prüfen</td></tr><tr><td>„I<sub>S</sub>, m, U<sub>T</sub> gegeben“</td><td>Exponentialgleichung (Großsignal)</td></tr><tr><td>„lineare Näherung“, „Kleinsignal“, „kleine Amplitude“</td><td>r<sub>d</sub> = mU<sub>T</sub>/I<sub>0</sub>, Ersatzschaltbild</td></tr><tr><td>„Kennlinie gegeben“, „grafisch bestimmen“</td><td>Lastgerade einzeichnen, Schnittpunkt ablesen</td></tr><tr><td>„r<sub>Z</sub> gegeben“</td><td>Z-Diode als U<sub>Z0</sub> + r<sub>Z</sub>, Knotensatz; sonst U<sub>A</sub> ≈ U<sub>Z0</sub></td></tr><tr><td>„Leerlauf“ / „R<sub>L</sub> → ∞“</td><td>Laststrom 0 → Worst Case für I<sub>Zmax</sub></td></tr><tr><td>„nicht übersteuert“, „Übersteuerungsgrenze“, m = 1</td><td>U<sub>CE</sub> = U<sub>BE</sub>, I<sub>B</sub> = I<sub>BÜ</sub> = I<sub>C</sub>/B<sub>N</sub></td></tr><tr><td>„übersteuert“, m &gt; 1</td><td>U<sub>CE</sub> = U<sub>CES</sub>, I<sub>B</sub> = m·I<sub>BÜ</sub>, I<sub>C</sub> ≠ B<sub>N</sub>·I<sub>B</sub></td></tr><tr><td>„Störung im AUS/EIN-Zustand“</td><td>Störabstand bis U<sub>BEF</sub> bzw. bis I<sub>B</sub> = I<sub>BÜ</sub></td></tr><tr><td>„Verstärker“, „Arbeitspunkt“</td><td>erst AP (Großsignal), dann Kleinsignalparameter</td></tr><tr><td>„NF-Bereich“, „ωC → ∞“</td><td>alle C im Ersatzschaltbild kurzschließen</td></tr><tr><td>„U<sub>EA</sub> gegeben“</td><td>Early-Effekt: r<sub>CE</sub> = U<sub>EA</sub>/I<sub>C0</sub>, b = B<sub>N</sub>(1 + U<sub>CE0</sub>/U<sub>EA</sub>)</td></tr><tr><td>„aus den Kennliniengleichungen ableiten“</td><td>ableiten: r<sub>BE</sub> = U<sub>T</sub>/I<sub>B0</sub>, g<sub>m</sub> = 2β(U<sub>GS</sub> − U<sub>t</sub>) usw.</td></tr><tr><td>„Pentodenbereich“ / „Konstantstromquelle“ beim FET</td><td>quadratische Gleichung, Bedingung U<sub>DS</sub> ≥ U<sub>GS</sub> − U<sub>t</sub> prüfen</td></tr><tr><td>„idealer OPV“ und Gegenkopplung</td><td>U<sub>P</sub> = U<sub>N</sub>, I<sub>P</sub> = I<sub>N</sub> = 0, Knotensatz am N-Eingang</td></tr><tr><td>„endliche Verstärkung v<sub>D0</sub>“</td><td>U<sub>D</sub> = U<sub>a</sub>/v<sub>D0</sub> ≠ 0 mitnehmen</td></tr><tr><td>„Eingangsruheströme“</td><td>I<sub>N</sub>, I<sub>P</sub> als Stromquellen an den Eingängen, U<sub>1</sub> = 0 setzen</td></tr><tr><td>„Einfluss von Offset und/oder Eingangsruheströmen“</td><td>Überlagerung: je Quelle ein Fall, die anderen null setzen, dann addieren</td></tr><tr><td>„Last mit direktem Massebezug“, „Konstantstrom herleiten“</td><td>Knotensätze an P-Knoten und Lastknoten, Bedingungen zwischen den Widerständen erst am Ende einsetzen</td></tr><tr><td>„in Dezibel“</td><td>v<sub>dB</sub> = 20·lg(v) (Spannung/Strom), 10·lg (Leistung)</td></tr><tr><td>„Übertragungskennlinie skizzieren“, „U<sub>B</sub>± gegeben“</td><td>Gerade mit Steigung v durch den Ursprung, Knick bei U<sub>e</sub> = ±U<sub>B</sub>/v, danach Begrenzung</td></tr><tr><td>„Speicherzeit verkürzen“, „schneller schalten“</td><td>Schottky-Diode B–C bzw. Schottky-TTL, Übersteuerung vermeiden (Abschnitt 6, 10)</td></tr><tr><td>„Leistungsaufnahme CMOS“</td><td>statisch ≈ 0, dynamisch ∝ Schaltfrequenz (Umladen der Kapazitäten)</td></tr><tr><td>„Mindest-Abtastfrequenz“, „Abtastbedingung“</td><td>f<sub>a</sub> ≥ 2 · f<sub>max</sub>, f<sub>max</sub> an der steilsten Stelle des Signals schätzen</td></tr><tr><td>„Auflösung“, „Breite der Intervalle“, „LSB“</td><td>2<sup>n</sup> Stufen, Schrittweite nach der Definition des Blatts (Vorlesung vs. V4)</td></tr><tr><td>„Code für einen Abtastwert“</td><td>Intervallnummer bestimmen, dann ins Binäre umwandeln</td></tr><tr><td>„Quantisierungsfehler“, „SNR“</td><td>|q| ≤ U<sub>LSB</sub>/2, SNR = 6,02 · n + 1,76 dB</td></tr><tr><td>„Wandlungsverfahren vergleichen“</td><td>Tabelle A/D-Verfahren: Geschwindigkeit gegen Auflösung gegen Aufwand</td></tr></tbody>",
    "abstand": "m"
   },
   {
