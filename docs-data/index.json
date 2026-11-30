@@ -1,6 +1,12 @@
 {
  "docs": [
   {
+   "id": "uebersicht-regelungstechnik",
+   "titel": "Übersicht Regelungstechnik",
+   "untertitel": "Kochrezepte für die vier Klausuraufgaben – mit Lösungen der Altklausuren 2022 und 2025",
+   "stand": "2026-11-30"
+  },
+  {
    "id": "durchfuehrung-v2-transistor-schalter",
    "titel": "Durchführung V2: Transistor als Schalter",
    "untertitel": "Erwartungswerte, Messaufbau und Fallstricke für den Praktikumstermin",

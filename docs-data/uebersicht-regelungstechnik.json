@@ -1,0 +1,656 @@
+{
+ "id": "uebersicht-regelungstechnik",
+ "titel": "Übersicht Regelungstechnik",
+ "untertitel": "Kochrezepte für die vier Klausuraufgaben – mit Lösungen der Altklausuren 2022 und 2025",
+ "stand": "2026-11-30",
+ "abstand": "m",
+ "bloecke": [
+  {
+   "typ": "h2",
+   "html": "0 · So benutzt du diese Übersicht",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Die Klausur bei Prof. Richter ist sehr gleichförmig: <strong>vier Aufgabentypen</strong>, die 2022 und 2025 fast wortgleich gestellt wurden. Diese Übersicht ist deshalb nach den Klausuraufgaben gegliedert. Jeder Abschnitt hat ein <strong>Kochrezept</strong>, die nötigen Formeln und eine durchgerechnete Altklausur. Die Grundlagen aus Vorlesung und Seminar stehen dort, wo sie gebraucht werden.",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th></th><th>Klausur-Steckbrief</th></tr><tr><td>Dauer</td><td>90 min</td></tr><tr><td>Hilfsmittel</td><td><strong>alle Unterlagen</strong> (Skript, Seminar, diese Übersicht, Bode-Vorlage, halblogarithmisches Papier mitnehmen!)</td></tr><tr><td>Punkte (2022)</td><td>A1 15 P · A2 12 P · A3 14 P · A4 12 P = 53 P</td></tr><tr><td>Inhalt</td><td>Vorlesung Kap. 2–4, Seminare 2–5 (Seminar 1 = Begriffe, kommt höchstens als Verständnisfrage)</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Aufgabe</th><th>Was wird verlangt?</th><th>2022</th><th>2025</th><th>Abschnitt</th></tr><tr><td>1</td><td>Elektrisches Netzwerk → Übertragungsfunktion G(s) und DGL</td><td>C<sub>1</sub>–L<sub>1</sub>–R–L<sub>2</sub>∥C<sub>2</sub></td><td>L<sub>1</sub>–C–R<sub>1</sub>–L<sub>2</sub>∥R<sub>2</sub></td><td>2</td></tr><tr><td>2</td><td>Blockschaltbild → G(s), Zeitkonstanten- und PN-Form, Systemverhalten, PN-Bild</td><td>G<sub>1</sub>…G<sub>4</sub> mit 6s</td><td>G<sub>1</sub>…G<sub>4</sub> mit 7s, 8s</td><td>4</td></tr><tr><td>3</td><td>Bode-Diagramm skizzieren + Routh <em>oder</em> alle stabilisierenden Regler (Routh mit Parametern)</td><td>Bode + Routh</td><td>stabilisierende PID-Regler</td><td>5–7</td></tr><tr><td>4</td><td>Aus gegebenem Bode-Diagramm: K<sub>Pkrit</sub>, T<sub>krit</sub>, K<sub>S</sub>, Ortskurve, Ziegler-Nichols-PID</td><td>K<sub>P</sub> = √5</td><td>K<sub>P</sub> = √23</td><td>8</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "box",
+   "html": "Aufgabe 2 und Aufgabe 4 sind reine Fleißaufgaben mit festem Ablauf. Wer die Rezepte in Abschnitt 4 und 8 sicher kann, hat schon fast die Hälfte der Punkte.",
+   "variante": "merke",
+   "abstand": "l"
+  },
+  {
+   "typ": "absatz",
+   "html": "Formelzeichen wie in der Vorlesung: Führungsgröße w, Regelabweichung e = w − y, Stellgröße u, Störgröße d (bzw. z), Regelgröße y, Strecke G<sub>S</sub>(s), Regler G<sub>R</sub>(s), offener Kreis G<sub>0</sub>(s) = G<sub>R</sub>(s)·G<sub>S</sub>(s). lg = log<sub>10</sub>.",
+   "abstand": "m"
+  },
+  {
+   "typ": "h2",
+   "html": "1 · Grundbegriffe: Steuerung, Regelung, Regelkreis (Kap. 1, Seminar 1)",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th></th><th>Steuerung</th><th>Regelung</th></tr><tr><td>Wirkungsweg</td><td>offen: Eingang → Strecke → Ausgang</td><td>geschlossen: Ausgang wird gemessen und zurückgeführt</td></tr><tr><td>Erkennungsmerkmal</td><td>keine Messung der beeinflussten Größe</td><td>Messung von y, Vergleich mit w (e = w − y)</td></tr><tr><td>Störungen</td><td>werden <strong>nicht</strong> ausgeglichen (nur, wenn sie vorher bekannt sind)</td><td>werden ausgeglichen, auch unbekannte</td></tr><tr><td>Beispiele (Seminar 1)</td><td>Zeitschaltuhr, Telefonwahl, Lautstärkesteller, Roboterarm mit fester Sequenz, Dämmerungsschalter mit Sensor <em>außerhalb</em> des Lichtkegels</td><td>Kühlschrank-Thermostat, Pupille, Zapfpistole, Autofahrer, Schiffskurs, Roboter greift Werkstück (mit Sensor)</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "box",
+   "html": "<strong>Dämmerungsschalter-Falle:</strong> Misst der Sensor das Tageslicht (nicht vom eigenen Licht beleuchtet), ist es eine <strong>Steuerung</strong>. Würde er die von der Laterne beleuchtete Straße messen, wäre es eine Regelung, aber eine unsinnige: Die Lampe schaltet sich selbst wieder aus.",
+   "variante": "achtung",
+   "abstand": "l"
+  },
+  {
+   "typ": "h3",
+   "html": "Standardregelkreis und seine Übertragungsfunktionen (Folie 103)",
+   "abstand": "m"
+  },
+  {
+   "typ": "code",
+   "html": "",
+   "sprache": "andere",
+   "text": "        d (Störung)\n             │\n w ──►(+)──e──►[ G_R ]──u──►(+)──►[ G_S ]──┬──► y\n       ▲−                                  │\n       └───────────────────────────────────┘",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Formel</th><th>Wann?</th><th>Herkunft</th></tr><tr><td>G<sub>w</sub>(s) = y/w = G<sub>R</sub>G<sub>S</sub> / (1 + G<sub>R</sub>G<sub>S</sub>)</td><td>Führungsverhalten</td><td>y = G<sub>S</sub>(d + G<sub>R</sub>(w − y)), nach y auflösen</td></tr><tr><td>G<sub>d</sub>(s) = y/d = G<sub>S</sub> / (1 + G<sub>R</sub>G<sub>S</sub>)</td><td>Störverhalten</td><td>dieselbe Gleichung, w = 0</td></tr><tr><td>G<sub>0</sub>(s) = G<sub>R</sub>·G<sub>S</sub></td><td>offener (aufgeschnittener) Kreis</td><td>Grundlage für Nyquist / Bode (Aufgabe 4)</td></tr><tr><td>1 + G<sub>0</sub>(s) = 0 ⇔ N<sub>S</sub>(s)N<sub>R</sub>(s) + Z<sub>S</sub>(s)Z<sub>R</sub>(s) = 0</td><td>Stabilität des geschlossenen Kreises</td><td>gemeinsamer Nenner von G<sub>w</sub> und G<sub>d</sub> (Aufgabe 3, 2025)</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "box",
+   "html": "Führungs- und Störübertragungsfunktion haben <strong>denselben Nenner</strong>. Deshalb gibt es für den Regelkreis nur eine Stabilitätsbedingung.",
+   "variante": "merke",
+   "abstand": "l"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Güteanforderung</th><th>Bedeutung</th></tr><tr><td>1. Stabilität</td><td>beschränkte w und d erzeugen beschränktes y</td></tr><tr><td>2. Störkompensation / Sollwertfolge</td><td>lim<sub>t→∞</sub> (w − y) = 0, also keine bleibende Regelabweichung e<sub>∞</sub></td></tr><tr><td>3. Regeldynamik</td><td>Anstiegszeit, Überschwingweite e<sub>max</sub>, Überschwingzeit T<sub>Ü</sub></td></tr><tr><td>4. Robustheit</td><td>1.–3. gelten auch bei ungenauem Streckenmodell</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "h2",
+   "html": "2 · Aufgabe 1: Netzwerk → Übertragungsfunktion → DGL (Kap. 2.1/2.2, Seminar 2)",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Statt Maschen- und Knotengleichungen im Zeitbereich (Folie 33) rechnest du direkt mit <strong>komplexen Widerständen im Bildbereich</strong>. Das ist erlaubt, weil Ableiten im Zeitbereich bei Anfangswerten null einer Multiplikation mit s entspricht.",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Bauteil</th><th>Z(s)</th><th>Merkhilfe</th></tr><tr><td>R</td><td>R</td><td>frequenzunabhängig</td></tr><tr><td>L</td><td>sL</td><td>u = L·di/dt → U = sL·I</td></tr><tr><td>C</td><td>1/(sC)</td><td>i = C·du/dt → I = sC·U</td></tr><tr><td>Reihe</td><td>Z<sub>a</sub> + Z<sub>b</sub></td><td></td></tr><tr><td>Parallel</td><td>Z<sub>a</sub>Z<sub>b</sub>/(Z<sub>a</sub> + Z<sub>b</sub>)</td><td>z. B. sL ∥ 1/(sC) = sL/(1 + s²LC), sL ∥ R = sLR/(R + sL)</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "h3",
+   "html": "Kettenleiter-Vorlage (deckt beide Altklausuren ab)",
+   "abstand": "m"
+  },
+  {
+   "typ": "code",
+   "html": "",
+   "sprache": "andere",
+   "text": "u ──[ Z1 ]──┬──[ Z3 ]──┬─── y\n            │          │\n          [Z2]       [Z4]      (Ausgang unbelastet)\n            │          │\n ───────────┴──────────┴───",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Doppelter Spannungsteiler: Erst vom Ausgang her y/u<sub>Z2</sub> = Z<sub>4</sub>/(Z<sub>3</sub>+Z<sub>4</sub>), dann u<sub>Z2</sub>/u mit Z<sub>2</sub> ∥ (Z<sub>3</sub>+Z<sub>4</sub>). Zusammengefasst:",
+   "abstand": "m"
+  },
+  {
+   "typ": "box",
+   "html": "<strong>G(s) = Z<sub>2</sub>Z<sub>4</sub> / [ Z<sub>2</sub>(Z<sub>3</sub>+Z<sub>4</sub>) + Z<sub>1</sub>(Z<sub>2</sub>+Z<sub>3</sub>+Z<sub>4</sub>) ]</strong><div>Liegen am Ausgang zwei Bauteile parallel (2022: L<sub>2</sub> ∥ C<sub>2</sub>, 2025: L<sub>2</sub> ∥ R<sub>2</sub>), fasst du sie zuerst zu Z<sub>4</sub> zusammen.</div>",
+   "variante": "merke",
+   "abstand": "l"
+  },
+  {
+   "typ": "h3",
+   "html": "Kochrezept",
+   "abstand": "m"
+  },
+  {
+   "typ": "liste",
+   "html": "<li><strong>Z<sub>1</sub> … Z<sub>4</sub> zuordnen</strong> (Längszweige Z<sub>1</sub>, Z<sub>3</sub>; Querzweige Z<sub>2</sub>, Z<sub>4</sub>) und Parallelschaltungen zusammenfassen.</li><li><strong>In die Formel einsetzen.</strong></li><li><strong>Doppelbrüche auflösen:</strong> Zähler und Nenner mit allen Nennern der Teil-Impedanzen erweitern (z. B. mit s²C<sub>1</sub>C<sub>2</sub>), bis kein 1/(sC) mehr vorkommt.</li><li><strong>Ausmultiplizieren und nach Potenzen von s sortieren:</strong> G(s) = (b<sub>m</sub>s<sup>m</sup> + … + b<sub>0</sub>) / (a<sub>n</sub>s<sup>n</sup> + … + a<sub>0</sub>).</li><li><strong>DGL:</strong> über Kreuz multiplizieren, N(s)·y(s) = Z(s)·u(s), dann s<sup>k</sup> → k-te Ableitung (s → ẏ, s² → ÿ, s⁰ → y bzw. u).</li>",
+   "abstand": "m",
+   "geordnet": true
+  },
+  {
+   "typ": "box",
+   "html": "Plausibilitätscheck: s → 0 (Gleichstrom: L Kurzschluss, C Leerlauf) und s → ∞ (L Leerlauf, C Kurzschluss) in die Schaltung denken und mit G(0) bzw. G(∞) vergleichen.",
+   "variante": "info",
+   "abstand": "l"
+  },
+  {
+   "typ": "h3",
+   "html": "Altklausur 2025, A1: L<sub>1</sub> längs, C quer, R<sub>1</sub> längs, L<sub>2</sub> ∥ R<sub>2</sub> quer",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Z<sub>1</sub> = sL<sub>1</sub>, Z<sub>2</sub> = 1/(sC), Z<sub>3</sub> = R<sub>1</sub>, Z<sub>4</sub> = sL<sub>2</sub>R<sub>2</sub>/(R<sub>2</sub> + sL<sub>2</sub>). Eingesetzt, mit s·C·(R<sub>2</sub>+sL<sub>2</sub>) erweitert und sortiert:",
+   "abstand": "m"
+  },
+  {
+   "typ": "box",
+   "html": "G(s) = L<sub>2</sub>R<sub>2</sub>·s / [ CL<sub>1</sub>L<sub>2</sub>(R<sub>1</sub>+R<sub>2</sub>)·s³ + (CL<sub>1</sub>R<sub>1</sub>R<sub>2</sub> + L<sub>1</sub>L<sub>2</sub>)·s² + (L<sub>1</sub>R<sub>2</sub> + L<sub>2</sub>R<sub>1</sub> + L<sub>2</sub>R<sub>2</sub>)·s + R<sub>1</sub>R<sub>2</sub> ]<div><strong>DGL:</strong> CL<sub>1</sub>L<sub>2</sub>(R<sub>1</sub>+R<sub>2</sub>)·y⃛ + (CL<sub>1</sub>R<sub>1</sub>R<sub>2</sub> + L<sub>1</sub>L<sub>2</sub>)·ÿ + (L<sub>1</sub>R<sub>2</sub> + L<sub>2</sub>R<sub>1</sub> + L<sub>2</sub>R<sub>2</sub>)·ẏ + R<sub>1</sub>R<sub>2</sub>·y = L<sub>2</sub>R<sub>2</sub>·u̇</div><div>Check: G(0) = 0, weil L<sub>2</sub> bei Gleichstrom den Ausgang kurzschließt. Einzelnes s im Zähler → D-Verhalten (DT3).</div>",
+   "variante": "beispiel",
+   "abstand": "l"
+  },
+  {
+   "typ": "h3",
+   "html": "Altklausur 2022, A1: C<sub>1</sub> längs, L<sub>1</sub> quer, R längs, L<sub>2</sub> ∥ C<sub>2</sub> quer",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Z<sub>1</sub> = 1/(sC<sub>1</sub>), Z<sub>2</sub> = sL<sub>1</sub>, Z<sub>3</sub> = R, Z<sub>4</sub> = sL<sub>2</sub>/(1 + s²L<sub>2</sub>C<sub>2</sub>).",
+   "abstand": "m"
+  },
+  {
+   "typ": "box",
+   "html": "G(s) = C<sub>1</sub>L<sub>1</sub>L<sub>2</sub>·s³ / [ C<sub>1</sub>C<sub>2</sub>L<sub>1</sub>L<sub>2</sub>R·s⁴ + L<sub>1</sub>L<sub>2</sub>(C<sub>1</sub>+C<sub>2</sub>)·s³ + R(C<sub>1</sub>L<sub>1</sub> + C<sub>2</sub>L<sub>2</sub>)·s² + (L<sub>1</sub>+L<sub>2</sub>)·s + R ]<div><strong>DGL:</strong> C<sub>1</sub>C<sub>2</sub>L<sub>1</sub>L<sub>2</sub>R·y⁽⁴⁾ + L<sub>1</sub>L<sub>2</sub>(C<sub>1</sub>+C<sub>2</sub>)·y⃛ + R(C<sub>1</sub>L<sub>1</sub>+C<sub>2</sub>L<sub>2</sub>)·ÿ + (L<sub>1</sub>+L<sub>2</sub>)·ẏ + R·y = C<sub>1</sub>L<sub>1</sub>L<sub>2</sub>·u⃛</div>",
+   "variante": "beispiel",
+   "abstand": "l"
+  },
+  {
+   "typ": "box",
+   "html": "Typische Punktverluste: Parallelschaltung am Ausgang übersehen, beim Erweitern einen Term im Zähler vergessen, Vorzeichen/Indizes beim Sortieren. Lieber einen Zwischenschritt mehr hinschreiben.",
+   "variante": "achtung",
+   "abstand": "l"
+  },
+  {
+   "typ": "h3",
+   "html": "Andere Systeme (Seminar 2): Behälter",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Füllstand: Volumenbilanz A·ḣ = V̇<sub>zu</sub> − V̇<sub>ab</sub>. Ist der Abfluss füllstandsabhängig (V̇<sub>12</sub> = K·h<sub>1</sub>), entsteht ein PT1-Glied. Ist er unabhängig (Kolbenpumpe), integriert der Behälter: I-Verhalten.",
+   "abstand": "m"
+  },
+  {
+   "typ": "h2",
+   "html": "3 · Werkzeugkasten: Laplace, Grundglieder, Systemverhalten (Kap. 2.2–3.1, Seminar 2)",
+   "abstand": "m"
+  },
+  {
+   "typ": "h3",
+   "html": "Laplace-Korrespondenzen und Regeln",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>y(t)</th><th>y(s)</th><th>Bemerkung</th></tr><tr><td>δ(t)</td><td>1</td><td>Impuls → Impulsantwort g(t)</td></tr><tr><td>σ(t) (Sprung)</td><td>1/s</td><td>Sprung → Übergangsfunktion h(t)</td></tr><tr><td>t</td><td>1/s²</td><td>Rampe</td></tr><tr><td>e<sup>−t/T</sup></td><td>T/(1 + sT)</td><td></td></tr><tr><td>1 − e<sup>−t/T</sup></td><td>1/(s(1 + sT))</td><td>Sprungantwort PT1</td></tr><tr><td>y(t − T<sub>t</sub>)</td><td>e<sup>−sT<sub>t</sub></sup>·y(s)</td><td>Totzeit</td></tr><tr><td>ẏ, ÿ, ∫y dt</td><td>s·y(s), s²·y(s), y(s)/s</td><td>Anfangswerte null</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Satz</th><th>Formel</th><th>Wann?</th></tr><tr><td>Endwertsatz</td><td>lim<sub>t→∞</sub> y(t) = lim<sub>s→0</sub> s·y(s)</td><td>statischer Endwert, bleibende Regelabweichung (nur bei stabilem System!)</td></tr><tr><td>Anfangswertsatz</td><td>lim<sub>t→0</sub> y(t) = lim<sub>s→∞</sub> s·y(s)</td><td>Sprung am Anfang? (D-Anteil)</td></tr><tr><td>Übergangsfunktion</td><td>h(t) = L<sup>−1</sup>{G(s)/s}</td><td>Seminar 2, A5: Partialbruchzerlegung oder Residuensatz</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "h3",
+   "html": "Grundglieder (Folien 72/74)",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Glied</th><th>G(s)</th><th>DGL</th><th>h(t)</th><th>Bode Betrag</th><th>Phase</th></tr><tr><td>P</td><td>k<sub>S</sub></td><td>y = k<sub>S</sub>u</td><td>k<sub>S</sub>·σ(t)</td><td>Gerade 20 lg k<sub>S</sub></td><td>0°</td></tr><tr><td>I</td><td>1/(sT<sub>I</sub>)</td><td>T<sub>I</sub>ẏ = u</td><td>t/T<sub>I</sub></td><td>−20 dB/Dek, 0 dB bei 1/T<sub>I</sub></td><td>−90°</td></tr><tr><td>D</td><td>sT<sub>D</sub></td><td>y = T<sub>D</sub>u̇</td><td>T<sub>D</sub>·δ(t)</td><td>+20 dB/Dek, 0 dB bei 1/T<sub>D</sub></td><td>+90°</td></tr><tr><td>T<sub>t</sub></td><td>e<sup>−sT<sub>t</sub></sup></td><td>y = u(t − T<sub>t</sub>)</td><td>σ(t − T<sub>t</sub>)</td><td>0 dB</td><td>−ωT<sub>t</sub> (−57,3° bei 1/T<sub>t</sub>)</td></tr><tr><td>PT1</td><td>K/(1 + sT)</td><td>Tẏ + y = Ku</td><td>K(1 − e<sup>−t/T</sup>)</td><td>Knick bei 1/T, dann −20 dB/Dek</td><td>0° → −90° (−45° am Knick)</td></tr><tr><td>PT2*</td><td>K/(T²s² + 2DTs + 1)</td><td>T²ÿ + 2DTẏ + y = Ku</td><td>schwingt für D &lt; 1</td><td>Knick bei 1/T, dann −40 dB/Dek, Resonanzüberhöhung für D &lt; 0,707</td><td>0° → −180° (−90° am Knick)</td></tr><tr><td>DT1</td><td>sT<sub>D</sub>/(1 + sT)</td><td>Tẏ + y = T<sub>D</sub>u̇</td><td>(T<sub>D</sub>/T)e<sup>−t/T</sup></td><td>+20 dB/Dek bis 1/T, dann waagerecht</td><td>+90° → 0°</td></tr><tr><td>IT1</td><td>1/(sT<sub>I</sub>(1 + sT))</td><td>T<sub>I</sub>Tÿ + T<sub>I</sub>ẏ = u</td><td>Rampe mit Verzögerung</td><td>−20, ab 1/T −40 dB/Dek</td><td>−90° → −180°</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Dämpfung D (PT2*)</th><th>Pole</th><th>Sprungantwort</th></tr><tr><td>D &gt; 1</td><td>zwei reelle, verschiedene</td><td>aperiodisch (wie zwei PT1 in Reihe)</td></tr><tr><td>D = 1</td><td>doppelt reell</td><td>aperiodischer Grenzfall</td></tr><tr><td>0 &lt; D &lt; 1</td><td>konjugiert komplex, s = −D/T ± j√(1−D²)/T</td><td>gedämpfte Schwingung</td></tr><tr><td>D = 0</td><td>rein imaginär</td><td>Dauerschwingung (Stabilitätsgrenze)</td></tr><tr><td>D &lt; 0</td><td>rechte Halbebene</td><td>aufklingend, instabil</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "h3",
+   "html": "Systemverhalten ablesen (Aufgabe 2C)",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Schau, ob nach dem Kürzen ein <strong>einzelnes s</strong> (Pol oder Nullstelle bei s = 0) übrig bleibt:",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Form</th><th>Verhalten</th><th>Erkennen</th></tr><tr><td>G(s) = K·Z(s)/N(s), Z(0), N(0) ≠ 0</td><td><strong>P</strong>-Verhalten (mit Ausgleich)</td><td>G(0) = K endlich und ≠ 0</td></tr><tr><td>G(s) = Z(s)/(s·N(s))</td><td><strong>I</strong>-Verhalten</td><td>einzelnes s im Nenner, G(0) → ∞</td></tr><tr><td>G(s) = s·Z(s)/N(s)</td><td><strong>D</strong>-Verhalten</td><td>einzelnes s im Zähler, G(0) = 0</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "box",
+   "html": "Die Zusatzbezeichnung T1, T2 … gibt die Zahl der Verzögerungen (Nennergrad ohne das einzelne s) an. Komplexe Pole: schwingfähig (*). Beispiele: (1+11s)/(56s²+8s+1) → <strong>PDT2*</strong> bzw. „P-Verhalten mit Vorhalt, schwingfähig“.",
+   "variante": "merke",
+   "abstand": "l"
+  },
+  {
+   "typ": "h2",
+   "html": "4 · Aufgabe 2: Blockschaltbild → Formen → PN-Bild (Kap. 3.1, Seminar 3 A2)",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Struktur</th><th>Formel</th><th>Merksatz</th></tr><tr><td>Reihe</td><td>G = G<sub>1</sub>·G<sub>2</sub></td><td>Reihe = Multiplikation</td></tr><tr><td>Parallel</td><td>G = G<sub>1</sub> ± G<sub>2</sub></td><td>Parallel = Addition (Vorzeichen am Summierpunkt!)</td></tr><tr><td>Kreis (Gegenkopplung)</td><td>G = G<sub>V</sub>/(1 + G<sub>V</sub>G<sub>R</sub>)</td><td>Vorwärts durch „1 + Kreis“</td></tr><tr><td>Kreis (Mitkopplung)</td><td>G = G<sub>V</sub>/(1 − G<sub>V</sub>G<sub>R</sub>)</td><td>„+“ am Summierpunkt</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "h3",
+   "html": "Kochrezept",
+   "abstand": "m"
+  },
+  {
+   "typ": "liste",
+   "html": "<li>Jeden inneren Kreis einzeln zusammenfassen (Vorwärtszweig G<sub>V</sub>, Rückführung G<sub>R</sub>).</li><li>Parallelzweige am Ausgangs-Summierpunkt addieren oder subtrahieren (Vorzeichen genau ansehen).</li><li>Auf <strong>einen</strong> Bruchstrich bringen und nach s-Potenzen sortieren: Polynomform.</li><li>Nullstellen des Zählers und Nenners bestimmen (pq-Formel), dann Pol-Nullstellen-Form und Zeitkonstantenform aufschreiben.</li><li>Systemverhalten bestimmen (Abschnitt 3) und PN-Bild zeichnen: × Pole, ○ Nullstellen.</li>",
+   "abstand": "m",
+   "geordnet": true
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Form</th><th>Aussehen</th><th>Umrechnung</th></tr><tr><td>Polynomform</td><td>(b<sub>m</sub>s<sup>m</sup> + … + b<sub>0</sub>) / (a<sub>n</sub>s<sup>n</sup> + … + a<sub>0</sub>)</td><td>ausmultiplizieren</td></tr><tr><td>Pol-Nullstellen-Form</td><td>k·(s − n<sub>1</sub>)(s − n<sub>2</sub>)… / ((s − p<sub>1</sub>)(s − p<sub>2</sub>)…)</td><td><strong>s steht allein</strong>: (12s + 1) = 12·(s + 1/12)</td></tr><tr><td>Zeitkonstantenform</td><td>K·(1 + sT<sub>D1</sub>)… / ((1 + sT<sub>1</sub>)…), ggf. mit T²s² + 2DTs + 1</td><td><strong>1 steht allein</strong>: (ns + 12) = 12·(1 + (n/12)·s)</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "box",
+   "html": "Komplexe Polpaare lässt du in der Zeitkonstantenform als (T²s² + 2DTs + 1) stehen: T = √a<sub>2</sub> (bei a<sub>0</sub> = 1), D = a<sub>1</sub>/(2T). In der PN-Form schreibst du die beiden komplexen Pole aus.",
+   "variante": "merke",
+   "abstand": "l"
+  },
+  {
+   "typ": "h3",
+   "html": "Altklausur 2025, A2: G<sub>1</sub> = 1+7s, G<sub>2</sub> = 8s, G<sub>3</sub> = 4s, G<sub>4</sub> = 2(1+7s)",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Zwei Gegenkopplungskreise, Ausgänge am Summierpunkt <strong>addiert</strong> (keine Minuszeichen eingezeichnet).",
+   "abstand": "m"
+  },
+  {
+   "typ": "liste",
+   "html": "<li>Oben: G<sub>1</sub>/(1 + G<sub>1</sub>G<sub>2</sub>) = (1+7s)/(1 + 8s(1+7s)) = (1+7s)/(56s² + 8s + 1)</li><li>Unten: G<sub>3</sub>/(1 + G<sub>3</sub>G<sub>4</sub>) = 4s/(1 + 8s(1+7s)) = 4s/(56s² + 8s + 1) (gleicher Nenner!)</li><li><strong>A) G(s) = (11s + 1)/(56s² + 8s + 1)</strong></li>",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Teil</th><th>Ergebnis</th></tr><tr><td>B) Zeitkonstantenform</td><td>G(s) = (1 + 11s)/(T²s² + 2DTs + 1) mit T = √56 ≈ 7,48 s, D = 8/(2·7,48) ≈ 0,53</td></tr><tr><td>B) PN-Form</td><td>G(s) = (11/56)·(s + 1/11) / ((s + 1/14 − j√10/28)(s + 1/14 + j√10/28))</td></tr><tr><td>C) Verhalten</td><td>P-Verhalten (G(0) = 1) mit Vorhalt, schwingfähig: <strong>PDT2*</strong>, stabil</td></tr><tr><td>D) Nullstelle</td><td>n = −1/11 ≈ −0,091</td></tr><tr><td>D) Pole</td><td>p<sub>1,2</sub> = −1/14 ± j·√10/28 ≈ −0,071 ± j0,113</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "code",
+   "html": "",
+   "sprache": "andere",
+   "text": "        Im\n         │   × −0,071 + j0,113\n   ○     │\n───┼─────┼──────── Re\n −0,091  │\n         │   × −0,071 − j0,113",
+   "abstand": "m"
+  },
+  {
+   "typ": "h3",
+   "html": "Altklausur 2022, A2: G<sub>1</sub> = 6s, G<sub>2</sub> = 1+6s, G<sub>3</sub> = (1+6s)², G<sub>4</sub> = 6s/(1+6s)",
+   "abstand": "m"
+  },
+  {
+   "typ": "liste",
+   "html": "<li>Oben: 6s/(1 + 6s(1+6s)) = 6s/(36s² + 6s + 1)</li><li>Unten: (1+6s)²/(1 + (1+6s)²·6s/(1+6s)) = (1+6s)²/(36s² + 6s + 1)</li><li>Summierpunkt mit Minus am unteren Eingang: G = [6s − (1+6s)²]/(36s² + 6s + 1) = −(36s² + 6s + 1)/(36s² + 6s + 1) = <strong>−1</strong></li>",
+   "abstand": "m"
+  },
+  {
+   "typ": "box",
+   "html": "Alles kürzt sich weg: reines <strong>P-Verhalten</strong> mit K = −1 (je nach Vorzeichenkonvention +1). Keine Pole, keine Nullstellen, das PN-Bild ist leer. Solche „Trick“-Ergebnisse sind gewollt. Rechenweg trotzdem vollständig hinschreiben.",
+   "variante": "achtung",
+   "abstand": "l"
+  },
+  {
+   "typ": "h2",
+   "html": "5 · Aufgabe 3A: Bode-Diagramm skizzieren (Kap. 2.3/3.1, Seminar 3)",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Das Bode-Diagramm (Frequenzkennlinie) zeigt Betrag |G(jω)|<sub>dB</sub> = 20 lg|G(jω)| und Phase φ(ω) über lg ω. Weil der Logarithmus aus Produkten Summen macht, addierst du die Kennlinien der einzelnen Faktoren einfach (Folie 78/79):",
+   "abstand": "m"
+  },
+  {
+   "typ": "box",
+   "html": "|G(jω)|<sub>dB</sub> = 20 lg K + Σ 20 lg|Zählerfaktoren| − Σ 20 lg|Nennerfaktoren|<div>φ(ω) = Σ φ<sub>Zähler</sub> − Σ φ<sub>Nenner</sub> − ωT<sub>t</sub>   (pro einzelnem s im Nenner −90°)</div>",
+   "variante": "merke",
+   "abstand": "l"
+  },
+  {
+   "typ": "h3",
+   "html": "Kochrezept",
+   "abstand": "m"
+  },
+  {
+   "typ": "liste",
+   "html": "<li>G(s) in <strong>Zeitkonstantenform</strong> bringen und kürzen, was sich kürzen lässt.</li><li><strong>Knickfrequenzen</strong> ω<sub>k</sub> = 1/T<sub>i</sub> berechnen und sortieren.</li><li>Startwert: ohne I-Anteil waagerecht bei 20 lg K. Mit I-Anteil (1/s) Gerade mit −20 dB/Dek, die bei ω = K<sub>I</sub> durch 0 dB geht.</li><li>An jeder Knickfrequenz die Steigung ändern: Nennerfaktor −20 dB/Dek, Zählerfaktor +20 dB/Dek, Exponent n → n-fache Änderung.</li><li>Phase: pro PT1-Faktor 0° → −90° (−45° an der Knickfrequenz, ab etwa 10·ω<sub>k</sub> fertig), Zähler entsprechend +; Endphase = −90°·(Nennergrad − Zählergrad).</li><li>Genauigkeit (Fehlerkurve): am Knick liegt der wahre Betrag 3 dB unter der Asymptote (pro einfachem Faktor), eine Dekade daneben nur noch etwa 0,04 dB.</li>",
+   "abstand": "m",
+   "geordnet": true
+  },
+  {
+   "typ": "h3",
+   "html": "Altklausur 2022, A3A: G = (1+9s) / [(1+9s)(1+2s)³(1+11s)²]",
+   "abstand": "m"
+  },
+  {
+   "typ": "box",
+   "html": "<strong>Erst kürzen!</strong> (1+9s) steht oben und unten → G(s) = 1/[(1+2s)³(1+11s)²]. Ließe man es stehen, würden sich ein Knick nach oben und einer nach unten bei 1/9 genau aufheben.",
+   "variante": "achtung",
+   "abstand": "l"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>ω-Bereich</th><th>Steigung</th><th>Grund</th></tr><tr><td>ω &lt; 1/11 ≈ 0,091</td><td>0 dB/Dek, Niveau 20 lg 1 = 0 dB</td><td>K = 1, kein I-Anteil</td></tr><tr><td>0,091 … 0,5</td><td>−40 dB/Dek</td><td>(1+11s)² = doppelter Knick</td></tr><tr><td>ω &gt; 0,5</td><td>−100 dB/Dek</td><td>(1+2s)³ zusätzlich −60</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Phase: 0° → −450° (5 Nennerfaktoren · −90°). An ω = 1/11: −2·45° − 3·arctan(2/11) ≈ −121°. An ω = 0,5: −2·arctan(5,5) − 3·45° ≈ −294°.",
+   "abstand": "m"
+  },
+  {
+   "typ": "code",
+   "html": "",
+   "sprache": "andere",
+   "text": " |G|dB\n   0 ───────────●╲\n               │ ╲   −40 dB/Dek\n               │   ╲\n               │     ●\n               │     │╲\n               │     │ ╲  −100 dB/Dek (steil)\n               │     │  ╲\n ──────────────┼─────┼─────── lg ω\n             0,091  0,5",
+   "abstand": "m"
+  },
+  {
+   "typ": "h2",
+   "html": "6 · Aufgabe 3B: Stabilität mit Routh (Kap. 3.3, Seminar 4 A3)",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Ein lineares System ist stabil, wenn <strong>alle Pole</strong> (Wurzeln des Nennerpolynoms N(s)) einen <strong>negativen Realteil</strong> haben. Das Routh-Verfahren entscheidet das, ohne die Wurzeln auszurechnen.",
+   "abstand": "m"
+  },
+  {
+   "typ": "box",
+   "html": "<strong>Schnelltest (notwendig):</strong> Alle Koeffizienten a<sub>n</sub> … a<sub>0</sub> müssen vorhanden sein und dasselbe Vorzeichen haben. Fehlt einer oder ist einer negativ, ist das System sofort instabil. Hinreichend ist das erst bis Grad 2.",
+   "variante": "merke",
+   "abstand": "l"
+  },
+  {
+   "typ": "h3",
+   "html": "Routh-Schema für N(s) = a<sub>n</sub>s<sup>n</sup> + a<sub>n−1</sub>s<sup>n−1</sup> + … + a<sub>0</sub>",
+   "abstand": "m"
+  },
+  {
+   "typ": "code",
+   "html": "",
+   "sprache": "andere",
+   "text": "Zeile 1:  a_n     a_n-2   a_n-4  …\nZeile 2:  a_n-1   a_n-3   a_n-5  …\nZeile 3:  c31     c32     …\n  …\nZeile n+1: c(n+1),1\n\nBildungsregel (Zeile i aus den zwei Zeilen darüber):\n(c_i1  c_i2  …) = (c_(i-2),2  c_(i-2),3  …) − c_(i-2),1 / c_(i-1),1 · (c_(i-1),2  c_(i-1),3  …)\n\nz. B. (c31 c32 c33) = (c12 c13 c14) − c11/c21 · (c22 c23 c24)",
+   "abstand": "m"
+  },
+  {
+   "typ": "liste",
+   "html": "<li>Ein Polynom n-ten Grades ergibt <strong>n + 1 Zeilen</strong>. Fehlende Einträge rechts sind 0.</li><li><strong>Stabil ⇔ alle Elemente der ersten Spalte ≠ 0 und gleiches Vorzeichen.</strong></li><li>Anzahl der Vorzeichenwechsel in der ersten Spalte = Anzahl der Pole mit positivem Realteil.</li><li>Hurwitz (Folie 94–97) ist gleichwertig: Hurwitz-Matrix aufstellen, alle Hauptabschnittsdeterminanten &gt; 0. Für Rechnungen von Hand ist Routh meist schneller.</li>",
+   "abstand": "m"
+  },
+  {
+   "typ": "h3",
+   "html": "Altklausur 2022, A3B",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Nenner (gekürzt): (1+2s)³(1+11s)² = 968s⁵ + 1628s⁴ + 998s³ + 265s² + 28s + 1. Alle Koeffizienten positiv, also Schnelltest bestanden.",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Zeile</th><th>Spalte 1</th><th>Spalte 2</th><th>Spalte 3</th></tr><tr><td>1 (s⁵)</td><td>968</td><td>998</td><td>28</td></tr><tr><td>2 (s⁴)</td><td>1628</td><td>265</td><td>1</td></tr><tr><td>3</td><td>998 − 968/1628·265 ≈ 840,4</td><td>28 − 968/1628·1 ≈ 27,4</td><td>0</td></tr><tr><td>4</td><td>265 − 1628/840,4·27,4 ≈ 211,9</td><td>1</td><td>0</td></tr><tr><td>5</td><td>27,4 − 840,4/211,9·1 ≈ 23,4</td><td>0</td><td></td></tr><tr><td>6</td><td>1</td><td></td><td></td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "box",
+   "html": "Erste Spalte 968 · 1628 · 840 · 212 · 23,4 · 1: alle positiv, kein Vorzeichenwechsel → <strong>stabil</strong>. (Erwartet: alle Pole liegen bei −1/2 und −1/11.) Auch ohne Kürzen ist die erste Spalte durchgehend positiv.",
+   "variante": "beispiel",
+   "abstand": "l"
+  },
+  {
+   "typ": "h2",
+   "html": "7 · Aufgabe 3 (Variante 2025): Alle stabilisierenden Regler (Kap. 3.4, Folie 104–106)",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Statt fester Zahlen stehen Reglerparameter im Nenner des geschlossenen Kreises. Du führst Routh <strong>mit Parametern</strong> durch und machst aus „erste Spalte &gt; 0“ Ungleichungen.",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Regler</th><th>G<sub>R</sub>(s)</th><th>Charakteristisches Polynom (G<sub>S</sub> = Z<sub>S</sub>/N<sub>S</sub>)</th></tr><tr><td>P</td><td>k<sub>P</sub></td><td>N<sub>S</sub>(s) + k<sub>P</sub>·Z<sub>S</sub>(s) = 0</td></tr><tr><td>PI</td><td>k<sub>P</sub> + k<sub>I</sub>/s</td><td>s·N<sub>S</sub>(s) + (k<sub>P</sub>s + k<sub>I</sub>)·Z<sub>S</sub>(s) = 0</td></tr><tr><td>PID</td><td>k<sub>P</sub> + k<sub>I</sub>/s + k<sub>D</sub>s</td><td>s·N<sub>S</sub>(s) + (k<sub>D</sub>s² + k<sub>P</sub>s + k<sub>I</sub>)·Z<sub>S</sub>(s) = 0</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "liste",
+   "html": "<li>Charakteristisches Polynom aufstellen (mit s multiplizieren, wenn ein I-Anteil dabei ist) und nach Potenzen von s sortieren.</li><li>Gegebene Zahlen einsetzen, Routh-Schema mit den restlichen Parametern aufstellen.</li><li>Für jedes Element der ersten Spalte eine Bedingung „&gt; 0“ aufschreiben und alle Bedingungen schneiden.</li><li>Ergebnis als Intervall angeben, z. B. 0 &lt; k<sub>I</sub> &lt; 28,8.</li>",
+   "abstand": "m",
+   "geordnet": true
+  },
+  {
+   "typ": "h3",
+   "html": "Altklausur 2025, A3: G<sub>S</sub> = (s+3)/((s−3)(s−1)), PID mit k<sub>P</sub> = 2, k<sub>D</sub> = 6",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Die Strecke ist instabil (Pole bei +1 und +3). Charakteristisches Polynom:",
+   "abstand": "m"
+  },
+  {
+   "typ": "box",
+   "html": "N(s) = s(s−3)(s−1) + (k<sub>D</sub>s² + k<sub>P</sub>s + k<sub>I</sub>)(s+3)<div>= (1 + k<sub>D</sub>)s³ + (3k<sub>D</sub> + k<sub>P</sub> − 4)s² + (3k<sub>P</sub> + k<sub>I</sub> + 3)s + 3k<sub>I</sub></div><div>Mit k<sub>P</sub> = 2, k<sub>D</sub> = 6: <strong>N(s) = 7s³ + 16s² + (9 + k<sub>I</sub>)s + 3k<sub>I</sub></strong></div>",
+   "variante": "beispiel",
+   "abstand": "l"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Zeile</th><th>Spalte 1</th><th>Spalte 2</th></tr><tr><td>1 (s³)</td><td>7</td><td>9 + k<sub>I</sub></td></tr><tr><td>2 (s²)</td><td>16</td><td>3k<sub>I</sub></td></tr><tr><td>3</td><td>(9 + k<sub>I</sub>) − 7/16·3k<sub>I</sub> = 9 − 5k<sub>I</sub>/16</td><td>0</td></tr><tr><td>4</td><td>3k<sub>I</sub></td><td></td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "box",
+   "html": "Bedingungen: 9 − 5k<sub>I</sub>/16 &gt; 0 → k<sub>I</sub> &lt; 144/5 = 28,8, und 3k<sub>I</sub> &gt; 0 → k<sub>I</sub> &gt; 0.<div><strong>A) Alle stabilisierenden Regler: 0 &lt; k<sub>I</sub> &lt; 28,8</strong> (mit k<sub>P</sub> = 2, k<sub>D</sub> = 6).</div>",
+   "variante": "merke",
+   "abstand": "l"
+  },
+  {
+   "typ": "h3",
+   "html": "Teil B: Was passiert für k<sub>D</sub> &lt; 1?",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Mit k<sub>P</sub> = 2 und allgemeinem k<sub>D</sub> lautet die erste Spalte: 1 + k<sub>D</sub>, 3k<sub>D</sub> − 2, (27k<sub>D</sub> − 18 − 5k<sub>I</sub>)/(3k<sub>D</sub> − 2), 3k<sub>I</sub>.",
+   "abstand": "m"
+  },
+  {
+   "typ": "liste",
+   "html": "<li><strong>3k<sub>D</sub> − 2 &gt; 0 → k<sub>D</sub> &gt; 2/3.</strong> Für k<sub>D</sub> ≤ 2/3 gibt es <em>überhaupt keinen</em> stabilisierenden Regler, egal wie k<sub>I</sub> gewählt wird (der s²-Koeffizient ist dann ≤ 0).</li><li>Für 2/3 &lt; k<sub>D</sub> &lt; 1 gilt 0 &lt; k<sub>I</sub> &lt; 9(3k<sub>D</sub> − 2)/5, also höchstens k<sub>I</sub> &lt; 1,8. Der stabile Bereich schrumpft stark.</li><li>Begründung: Die Strecke ist instabil, der D-Anteil liefert die nötige Dämpfung (s²-Koeffizient). Zu wenig D → zu wenig Dämpfung.</li>",
+   "abstand": "m"
+  },
+  {
+   "typ": "box",
+   "html": "<strong>Typische Frage:</strong> Warum muss bei PI/PID das charakteristische Polynom mit s multipliziert werden?<div><strong>So begründest du:</strong> Der I-Anteil k<sub>I</sub>/s bringt einen Bruch in 1 + G<sub>R</sub>G<sub>S</sub>. Erst nach Multiplikation mit s·N<sub>S</sub>(s) ist es ein Polynom, auf das Routh angewendet werden darf. Der Grad steigt dadurch um 1.</div>",
+   "variante": "info",
+   "abstand": "l"
+  },
+  {
+   "typ": "h2",
+   "html": "8 · Aufgabe 4: Nyquist im Bode-Diagramm → K<sub>Pkrit</sub>, T<sub>krit</sub>, K<sub>S</sub>, Ziegler-Nichols (Kap. 3.5, 4.3, Seminar 5)",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Gegeben ist das Bode-Diagramm des offenen Kreises G<sub>0</sub> = K<sub>P</sub>·G<sub>S</sub> für ein bestimmtes K<sub>P</sub> (2022: √5, 2025: √23). Das Nyquist-Kriterium sagt: Der geschlossene Kreis ist an der <strong>Stabilitätsgrenze</strong>, wenn die Ortskurve durch −1 + 0j geht. Im Bode-Diagramm heißt das:",
+   "abstand": "m"
+  },
+  {
+   "typ": "box",
+   "html": "Bei der <strong>−180°-Frequenz ω<sub>−180</sub></strong> (Phase = −180°) muss der Betrag <strong>genau 0 dB</strong> sein.<div><strong>Phasenrandkriterium:</strong> Stabil, wenn bei der Schnittfrequenz ω<sub>D</sub> (|G<sub>0</sub>| = 0 dB) die Phase noch über −180° liegt, also der Einheitskreis vor der −180°-Linie erreicht wird.</div>",
+   "variante": "merke",
+   "abstand": "l"
+  },
+  {
+   "typ": "h3",
+   "html": "Kochrezept",
+   "abstand": "m"
+  },
+  {
+   "typ": "liste",
+   "html": "<li>Im Phasengang die Frequenz <strong>ω<sub>−180</sub></strong> suchen, bei der φ = −180° ist.</li><li>Senkrecht nach oben in den Amplitudengang: Betrag <strong>L = |G<sub>0</sub>(jω<sub>−180</sub>)|<sub>dB</sub></strong> ablesen.</li><li><strong>K<sub>Pkrit</sub> = K<sub>P</sub>·10<sup>−L/20</sup></strong>: Der Betrag muss um −L dB verschoben werden, damit er bei ω<sub>−180</sub> genau 0 dB ist. K<sub>P</sub> verschiebt nur den Betrag, nicht die Phase.</li><li><strong>T<sub>krit</sub> = 2π/ω<sub>−180</sub></strong> (Periodendauer der Dauerschwingung an der Stabilitätsgrenze).</li><li><strong>K<sub>S</sub></strong> aus dem waagerechten Anfangsniveau L<sub>0</sub> (ω → 0): 20 lg(K<sub>P</sub>·K<sub>S</sub>) = L<sub>0</sub>.</li><li>Ortskurve skizzieren, dann Ziegler-Nichols-Tabelle anwenden.</li>",
+   "abstand": "m",
+   "geordnet": true
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Formel</th><th>Wann?</th><th>Herkunft</th></tr><tr><td>L = 20 lg K<sub>P</sub> + 20 lg|G<sub>S</sub>(jω<sub>−180</sub>)|</td><td>abgelesener Wert bei ω<sub>−180</sub></td><td>Betrag von G<sub>0</sub> = K<sub>P</sub>G<sub>S</sub>, Produkt → Summe</td></tr><tr><td>0 = 20 lg K<sub>Pkrit</sub> + 20 lg|G<sub>S</sub>(jω<sub>−180</sub>)|</td><td>Stabilitätsgrenze</td><td>Ortskurve durch −1</td></tr><tr><td><strong>K<sub>Pkrit</sub> = K<sub>P</sub>·10<sup>−L/20</sup></strong></td><td>zweite minus erste Gleichung</td><td>L = 20 lg K<sub>P</sub> − 20 lg K<sub>Pkrit</sub></td></tr><tr><td><strong>T<sub>krit</sub> = 2π/ω<sub>−180</sub></strong></td><td>ω in rad/s</td><td>Schwingung mit ω<sub>−180</sub></td></tr><tr><td><strong>K<sub>S</sub> = 10<sup>L<sub>0</sub>/20</sup>/K<sub>P</sub></strong></td><td>Strecke mit Ausgleich (P-Verhalten)</td><td>G<sub>0</sub>(0) = K<sub>P</sub>K<sub>S</sub></td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "box",
+   "html": "Vorzeichen-Check: Liegt L <strong>unter</strong> 0 dB (z. B. −10 dB), ist der Kreis mit K<sub>P</sub> stabil und K<sub>Pkrit</sub> &gt; K<sub>P</sub>. Liegt L <strong>über</strong> 0 dB (z. B. +10 dB), ist er instabil und K<sub>Pkrit</sub> &lt; K<sub>P</sub>. Folie 119: K<sub>P</sub> = 1, L = −20 dB → K<sub>Pkrit</sub> = 10.",
+   "variante": "achtung",
+   "abstand": "l"
+  },
+  {
+   "typ": "h3",
+   "html": "Ortskurve von G<sub>0</sub>(jω) für K<sub>P</sub> = K<sub>Pkrit</sub>",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Punkt</th><th>Wert</th><th>Begründung</th></tr><tr><td>ω = 0</td><td>G<sub>0</sub>(j0) = K<sub>Pkrit</sub>·K<sub>S</sub> auf der positiven reellen Achse</td><td>Phase 0°, Betrag = statische Verstärkung</td></tr><tr><td>ω = ω<sub>−180</sub></td><td>geht genau durch −1 + 0j</td><td>Stabilitätsgrenze</td></tr><tr><td>ω → ∞</td><td>endet im Ursprung, Einlaufwinkel −n·90° (n = Polüberschuss)</td><td>Betrag → 0, Endphase aus Bode ablesen</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "code",
+   "html": "",
+   "sprache": "andere",
+   "text": "              Im\n               │\n     −1        │            K_Pkrit·K_S\n ─────●────────┼──────────────●──── Re\n       ╲       │            ╱\n        ╲______│___________╱   (Durchlauf im Uhrzeigersinn,\n               │                 ω wächst von rechts nach links)",
+   "abstand": "m"
+  },
+  {
+   "typ": "h3",
+   "html": "Ziegler-Nichols (Folie 118)",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Regler</th><th>K<sub>P</sub></th><th>T<sub>N</sub> (Nachstellzeit)</th><th>T<sub>V</sub> (Vorhaltzeit)</th></tr><tr><td>P</td><td>0,5·K<sub>Pkrit</sub></td><td></td><td></td></tr><tr><td>PI</td><td>0,45·K<sub>Pkrit</sub></td><td>0,85·T<sub>krit</sub></td><td></td></tr><tr><td>PD</td><td>0,55·K<sub>Pkrit</sub></td><td></td><td>0,15·T<sub>krit</sub></td></tr><tr><td>PID</td><td>0,6·K<sub>Pkrit</sub></td><td>0,5·T<sub>krit</sub></td><td>0,12·T<sub>krit</sub></td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Umrechnung in die additive Form G<sub>R</sub> = k<sub>P</sub> + k<sub>I</sub>/s + k<sub>D</sub>s = k<sub>P</sub>(1 + 1/(sT<sub>N</sub>) + sT<sub>V</sub>): <strong>k<sub>I</sub> = k<sub>P</sub>/T<sub>N</sub></strong>, <strong>k<sub>D</sub> = k<sub>P</sub>·T<sub>V</sub></strong>.",
+   "abstand": "m"
+  },
+  {
+   "typ": "h3",
+   "html": "Altklausur 2025, A4: K<sub>P</sub> = √23 ≈ 4,80",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Teil</th><th>Ablesen / Rechnen</th><th>Ergebnis</th></tr><tr><td>ω<sub>−180</sub></td><td>rote Linie im Phasengang</td><td>0,25 rad/s</td></tr><tr><td>L</td><td>Betrag bei 0,25 rad/s</td><td>+10 dB (Kreis mit √23 ist instabil)</td></tr><tr><td>A) K<sub>Pkrit</sub></td><td>√23·10<sup>−10/20</sup> = √23/√10</td><td><strong>√2,3 ≈ 1,52</strong></td></tr><tr><td>A) T<sub>krit</sub></td><td>2π/0,25</td><td><strong>≈ 25,1 s</strong></td></tr><tr><td>B) K<sub>S</sub></td><td>Anfangsniveau L<sub>0</sub> ≈ 18 dB (ablesen!): 10<sup>18/20</sup>/√23</td><td><strong>≈ 1,66</strong> (bei L<sub>0</sub> = 20 dB: 2,09)</td></tr><tr><td>C) Ortskurve ω = 0</td><td>K<sub>Pkrit</sub>·K<sub>S</sub> = 10<sup>(L<sub>0</sub> − L)/20</sup> = 10<sup>8/20</sup></td><td>≈ 2,5 auf der reellen Achse</td></tr><tr><td>C) Ortskurve ω → ∞</td><td>Phase läuft gegen ≈ −270°</td><td>Ursprung, Einlauf von der positiven Im-Achse</td></tr><tr><td>D) PID</td><td>K<sub>P</sub> = 0,6·1,52; T<sub>N</sub> = 0,5·25,1; T<sub>V</sub> = 0,12·25,1</td><td><strong>K<sub>P</sub> ≈ 0,91; T<sub>N</sub> ≈ 12,6 s; T<sub>V</sub> ≈ 3,0 s</strong> (k<sub>I</sub> ≈ 0,072 s⁻¹, k<sub>D</sub> ≈ 2,74 s)</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "box",
+   "html": "Den Ablesewert L<sub>0</sub> immer mit angeben („abgelesen ≈ 18 dB“). Die Korrektur bewertet den Weg, nicht das letzte Zehntel-dB.",
+   "variante": "info",
+   "abstand": "l"
+  },
+  {
+   "typ": "box",
+   "html": "<strong>Typische Frage:</strong> Warum ändert K<sub>P</sub> nur den Amplitudengang, nicht den Phasengang?<div><strong>So begründest du:</strong> K<sub>P</sub> ist eine reelle positive Konstante. Ihr Betrag ergibt die additive Verschiebung 20 lg K<sub>P</sub>, ihre Phase ist 0°. Deshalb bleibt ω<sub>−180</sub> gleich und man kann K<sub>Pkrit</sub> aus einer einzigen Messung bestimmen.</div>",
+   "variante": "info",
+   "abstand": "l"
+  },
+  {
+   "typ": "box",
+   "html": "<strong>Typische Frage:</strong> Woher kommt T<sub>krit</sub>?<div><strong>So begründest du:</strong> An der Stabilitätsgrenze hat der geschlossene Kreis ein Polpaar auf der imaginären Achse bei ±jω<sub>−180</sub>. Er schwingt dauerhaft mit dieser Kreisfrequenz, die Periodendauer ist T = 2π/ω<sub>−180</sub>.</div>",
+   "variante": "info",
+   "abstand": "l"
+  },
+  {
+   "typ": "h3",
+   "html": "Alternative: K<sub>Pkrit</sub> mit Routh (Seminar 5)",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Charakteristisches Polynom N<sub>S</sub>(s) + K<sub>P</sub>Z<sub>S</sub>(s) aufstellen. Die Stabilitätsgrenze ist dort, wo ein Element der ersten Spalte <strong>null</strong> wird. Daraus folgt K<sub>Pkrit</sub>. Die Hilfsgleichung aus der Zeile darüber, a·s² + b = 0, liefert ω<sub>krit</sub> = √(b/a) und damit T<sub>krit</sub> = 2π/ω<sub>krit</sub>.",
+   "abstand": "m"
+  },
+  {
+   "typ": "box",
+   "html": "Beispiel G<sub>S</sub> = 1/(1+5s)³ (Seminar 5.1): N = 125s³ + 75s² + 15s + 1 + K<sub>P</sub>. Erste Spalte Zeile 3: 15 − 125(1+K<sub>P</sub>)/75 = 0 → <strong>K<sub>Pkrit</sub> = 8</strong>. Hilfsgleichung 75s² + 9 = 0 → ω = √(9/75) ≈ 0,346 s⁻¹ → <strong>T<sub>krit</sub> ≈ 18,1 s</strong>.",
+   "variante": "beispiel",
+   "abstand": "l"
+  },
+  {
+   "typ": "h2",
+   "html": "9 · PID-Regler und weitere Einstellregeln (Kap. 3.2, 4.2)",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Anteil</th><th>Wirkung</th><th>Vorteil</th><th>Nachteil</th></tr><tr><td>P: k<sub>P</sub>·e(t)</td><td>Stellgröße proportional zur Regelabweichung</td><td>schnell</td><td>bleibende Regelabweichung bei Strecken mit Ausgleich</td></tr><tr><td>I: (k<sub>P</sub>/T<sub>N</sub>)·∫e dτ</td><td>integriert die Regelabweichung auf</td><td>keine bleibende Regelabweichung</td><td>langsam, Überschwingen, Phase −90°</td></tr><tr><td>D: k<sub>P</sub>T<sub>V</sub>·de/dt</td><td>reagiert auf Änderungsgeschwindigkeit</td><td>schnell, dämpft Überschwingen</td><td>allein keine Regelung des Endwerts, verstärkt Rauschen</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Ziegler-Nichols braucht eine Stabilitätsgrenze (Nyquist, Routh, Simulation oder Versuch an der Anlage). Die folgenden Regeln arbeiten dagegen mit der <strong>Sprungantwort</strong> (Strecken mit Ausgleich, „s-förmig“). Sie waren bisher nicht in der Klausur, das Skript ist aber erlaubt.",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Verfahren</th><th>Kennwerte</th><th>PID-Einstellung</th></tr><tr><td>Chien/Hrones/Reswick (aperiodisch, Störung)</td><td>Verzugszeit T<sub>U</sub>, Ausgleichszeit T<sub>G</sub> (Wendetangente), k<sub>S</sub></td><td>K<sub>P</sub> = 0,95·T<sub>G</sub>/(k<sub>S</sub>T<sub>U</sub>), T<sub>N</sub> = 2,4·T<sub>U</sub>, T<sub>V</sub> = 0,42·T<sub>U</sub></td></tr><tr><td>Chien/Hrones/Reswick (aperiodisch, Führung)</td><td>wie oben</td><td>K<sub>P</sub> = 0,6·T<sub>G</sub>/(k<sub>S</sub>T<sub>U</sub>), T<sub>N</sub> = T<sub>G</sub>, T<sub>V</sub> = 0,5·T<sub>U</sub></td></tr><tr><td>Oppelt</td><td>T<sub>U</sub>, T<sub>G</sub>, k<sub>S</sub></td><td>K<sub>P</sub> = 1,2·T<sub>G</sub>/(k<sub>S</sub>T<sub>U</sub>), T<sub>N</sub> = 2T<sub>U</sub>, T<sub>V</sub> = 0,42T<sub>U</sub></td></tr><tr><td>T-Summen-Regel</td><td>T<sub>Σ</sub> = ΣT<sub>i</sub> + T<sub>t</sub> − ΣT<sub>Dj</sub>, k<sub>S</sub></td><td>K<sub>P</sub> = 1/k<sub>S</sub>, T<sub>N</sub> = 0,66T<sub>Σ</sub>, T<sub>V</sub> = 0,17T<sub>Σ</sub> (PI: K<sub>P</sub> = 1/(2k<sub>S</sub>), T<sub>N</sub> = 0,5T<sub>Σ</sub>)</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "box",
+   "html": "CHR gilt für T<sub>G</sub>/T<sub>U</sub> &gt; 3. Die vollständige Tabelle (auch 20 % Überschwingen) steht auf Folie 125.",
+   "variante": "info",
+   "abstand": "l"
+  },
+  {
+   "typ": "h2",
+   "html": "10 · Weitere Vorlesungsinhalte (Kap. 4.4/4.5, bisher nicht abgefragt)",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Thema</th><th>Kernaussage</th></tr><tr><td>Dominantes Polpaar</td><td>Das Polpaar nächst der imaginären Achse bestimmt die Dynamik, das System verhält sich etwa wie PT2*. Dämpfung D = cos φ (Winkel des Pols zur negativen reellen Achse): gleiche Winkel = gleiche Überschwingweite.</td></tr><tr><td>Wurzelortskurve</td><td>Weg der Pole des geschlossenen Kreises in der s-Ebene, wenn k von 0 bis ∞ läuft. Start in den Polen, Ende in den Nullstellen von G<sub>0</sub> (bzw. im Unendlichen).</td></tr><tr><td>Loopshaping</td><td>G<sub>0</sub> so formen, dass der geschlossene Kreis PT2*-Verhalten mit gewünschtem D hat (offener Kreis IT1). Schnittfrequenz unter der Knickfrequenz → D &gt; 0,42.</td></tr><tr><td>Frequenzgang aus Messung (Seminar 4)</td><td>Asymptoten in die gemessene Amplitudenkennlinie legen, aus Knicken und Steigungen T<sub>i</sub> ablesen. Phase vergleichen: zusätzliche Phasendrehung ohne Betragsänderung = Totzeit.</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "h2",
+   "html": "11 · Checkliste für die Klausur",
+   "abstand": "m"
+  },
+  {
+   "typ": "liste",
+   "html": "<li>Halblogarithmisches Papier/Bode-Vorlage, Lineal, Taschenrechner mit lg und arctan mitnehmen.</li><li>A1: Parallelschaltungen am Ausgang zuerst zusammenfassen, Kettenleiter-Formel, Doppelbrüche weg, DGL über Operatorschreibweise.</li><li>A2: Kreise einzeln, Vorzeichen am Summierpunkt, kürzen. Zeitkonstantenform (1 allein) und PN-Form (s allein), Verhalten über das einzelne s, PN-Bild mit × und ○.</li><li>A3: Zeitkonstantenform, kürzen, Knickfrequenzen 1/T, Steigungen ±20 dB/Dek pro Ordnung. Routh: n + 1 Zeilen, erste Spalte prüfen, Ergebnis in einem Satz begründen.</li><li>A3-Variante: charakteristisches Polynom s·N<sub>S</sub> + (k<sub>D</sub>s² + k<sub>P</sub>s + k<sub>I</sub>)Z<sub>S</sub>, Routh mit Parametern, Ungleichungen schneiden.</li><li>A4: ω<sub>−180</sub> ablesen → L ablesen → K<sub>Pkrit</sub> = K<sub>P</sub>·10<sup>−L/20</sup>, T<sub>krit</sub> = 2π/ω<sub>−180</sub>, K<sub>S</sub> aus L<sub>0</sub>, Ortskurve (ω = 0, −1, ω → ∞), Ziegler-Nichols-Tabelle.</li>",
+   "abstand": "m"
+  }
+ ]
+}
