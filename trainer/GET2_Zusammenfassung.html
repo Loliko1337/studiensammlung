@@ -157,14 +157,37 @@ footer{max-width:1180px; margin:0 auto; padding:30px 20px 60px; color:var(--fain
 
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important; transition:none!important}}
 </style>
-<!-- thema-b2 --><link rel="stylesheet" href="thema.css?v=1"><style id="thema-b2">
+<!-- thema-b2 --><link rel="stylesheet" href="thema.css?v=2"><style id="thema-b2">
 :root{--bg:var(--b2-grund);--panel:var(--b2-schirm);--panel2:#1a2127;--elev:#2b3640;--line:var(--b2-raster);--line-soft:#2c3841;
   --text:var(--b2-text);--dim:var(--b2-leise);--faint:#738290;--sans:var(--b2-sans)}
 body{font-family:var(--b2-sans)}
+/* Einheitliche Bausteine */
+:root{--ch:#e05fb5}
+:root{--cyan:#e05fb5;--cyan-d:#7a2f60;--cyan-glow:rgba(224,95,181,.14)}
+.scope-eyebrow,.progress{display:none!important}
+.topbar{background:var(--b2-grund)!important;border-bottom:1px solid var(--b2-raster)!important;backdrop-filter:none!important}
+.topbar .brand{font:700 20px var(--b2-kond)!important;color:var(--b2-text)!important}.topbar .brand span{color:var(--b2-leise)!important}
+.hero{background:none!important;border:0!important;box-shadow:none!important;padding:28px 0 8px!important}
+.hero .scope{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+.hero .scope::before,.hero .scope::after,.hero::before,.hero::after{display:none!important}
+.hero h1 em{color:inherit!important;font-style:normal!important}
+.lead{font:500 14px/1.3 var(--b2-sans)!important;color:var(--b2-leise)!important}
+.lead{font-size:16px!important;max-width:70ch}
+.meta .chip{font:500 14px/1.3 var(--b2-sans)!important;background:var(--b2-eingabe)!important;color:var(--b2-text)!important;border:1px solid var(--b2-raster)!important;border-radius:5px!important;padding:6px 11px!important;box-shadow:none!important}
+.meta .chip:hover{border-color:var(--ch)!important}
+.meta .chip.k{background:var(--ch)!important;border-color:var(--ch)!important;color:#1e262d!important;font-weight:600!important}
+.toc a{background:var(--b2-schirm)!important;border:1px solid var(--b2-raster)!important;border-radius:6px!important;box-shadow:none!important}
+.toc a:hover{border-color:var(--ch)!important}
+.toc a .n{color:var(--ch)!important;font-weight:600}
+.toc a.star{border-color:#5b4a1f!important}
+.jump select{font:500 15px/1.2 var(--b2-sans)!important;background:var(--b2-eingabe)!important;color:var(--b2-text)!important;border:1px solid #5d6f7c!important;border-radius:6px!important;padding:8px 14px!important;box-shadow:none!important;filter:none!important}
+.jump select:hover{border-color:var(--b2-text)!important}
 </style><!-- /thema-b2 -->
 </head>
 <body>
 <!-- thema-b2 --><nav class="kanal-leiste" style="--ch:#e05fb5"><a href="../index.html">Zur Studiensammlung</a><span class="kanal-marke"><b>CH3</b>GET</span></nav><!-- /thema-b2 -->
+
+
 
 
 

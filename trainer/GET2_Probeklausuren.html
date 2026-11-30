@@ -94,7 +94,7 @@ figcaption{font-size:13.5px; color:var(--soft); margin-top:6px; font-style:itali
 .satzwahl button[aria-pressed="true"]{font-weight:700;text-decoration:underline}
 .satz[hidden]{display:none}
 </style>
-<!-- thema-b2 --><link rel="stylesheet" href="thema.css?v=1"><style id="thema-b2">
+<!-- thema-b2 --><link rel="stylesheet" href="thema.css?v=2"><style id="thema-b2">
 body{background:var(--b2-grund)}
 .bar{background:var(--b2-grund);border-bottom:1px solid var(--b2-raster);color:var(--b2-text);font-family:var(--b2-sans);top:0}
 .bar .t{color:var(--b2-text)}
@@ -102,10 +102,20 @@ body{background:var(--b2-grund)}
 .satzwahl button[aria-pressed="true"]{border-color:#e05fb5;text-decoration:none}
 .sheet{box-shadow:0 4px 28px rgba(0,0,0,.45);border-color:transparent}
 .foot{color:var(--b2-leise)}
+/* Einheitliche Bausteine */
+:root{--ch:#e05fb5}
+.sheet{color:#161616}
+.satzwahl button{font:500 14px/1.3 var(--b2-sans)!important;background:var(--b2-eingabe)!important;color:var(--b2-text)!important;border:1px solid var(--b2-raster)!important;border-radius:5px!important;padding:6px 11px!important;box-shadow:none!important}
+.satzwahl button:hover{border-color:var(--ch)!important}
+.satzwahl button[aria-pressed="true"]{background:var(--ch)!important;border-color:var(--ch)!important;color:#1e262d!important;font-weight:600!important}
+#toggleAll{font:500 15px/1.2 var(--b2-sans)!important;background:var(--b2-eingabe)!important;color:var(--b2-text)!important;border:1px solid #5d6f7c!important;border-radius:6px!important;padding:8px 14px!important;box-shadow:none!important;filter:none!important}
+#toggleAll:hover{border-color:var(--b2-text)!important}
 </style><!-- /thema-b2 -->
 </head>
 <body>
 <!-- thema-b2 --><nav class="kanal-leiste" style="--ch:#e05fb5"><a href="../index.html">Zur Studiensammlung</a><span class="kanal-marke"><b>CH3</b>GET</span></nav><!-- /thema-b2 -->
+
+
 
 
 

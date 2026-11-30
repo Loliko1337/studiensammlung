@@ -188,7 +188,7 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;bac
 .modi button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
 .modus[hidden]{display:none}
 </style>
-<!-- thema-b2 --><link rel="stylesheet" href="thema.css?v=1"><style id="thema-b2">
+<!-- thema-b2 --><link rel="stylesheet" href="thema.css?v=2"><style id="thema-b2">
 :root{--bg:var(--b2-grund);--panel:var(--b2-schirm);--ink:var(--b2-text);--ink2:var(--b2-leise);--line:var(--b2-raster);
   --grid:#2c3841;--accent:#6e8bff;--accent2:#8fa5ff;--ok:#7bd389;--okbg:#203a2b;--bad:#ff7b72;--badbg:#3a2526;--warn:#ff8a4c;--sans:var(--b2-sans)}
 body{font-family:var(--b2-sans)}
@@ -203,10 +203,28 @@ input.txt:focus{background:var(--b2-eingabe)}
 .badge.nein{background:#2b3640;color:var(--b2-leise)}
 .plot{--ink:#1a1d24;--ink2:#5b6472;--line:#e2e5ea;background:#fff;color:#1a1d24}
 input[type=range]::-webkit-slider-thumb{border-color:var(--b2-schirm)}
+/* Einheitliche Bausteine */
+:root{--ch:#6e8bff}
+header.top h1 .tag{color:var(--b2-leise)!important;font-weight:600!important}
+.chip,.modi button{font:500 14px/1.3 var(--b2-sans)!important;background:var(--b2-eingabe)!important;color:var(--b2-text)!important;border:1px solid var(--b2-raster)!important;border-radius:5px!important;padding:6px 11px!important;box-shadow:none!important}
+.chip,.modi button:hover{border-color:var(--ch)!important}
+.chip.on,.modi button[aria-pressed="true"]{background:var(--ch)!important;border-color:var(--ch)!important;color:#1e262d!important;font-weight:600!important}
+.card,.bar{background:var(--b2-schirm)!important;border:1px solid var(--b2-raster)!important;border-radius:6px!important;box-shadow:none!important}
+.bar .lbl{font:500 14px/1.3 var(--b2-sans)!important;color:var(--b2-leise)!important}
+body .card h2{font:600 20px/1.2 var(--b2-kond)!important;color:var(--b2-text)!important}
+.btn.ghost{font:500 15px/1.2 var(--b2-sans)!important;background:var(--b2-eingabe)!important;color:var(--b2-text)!important;border:1px solid #5d6f7c!important;border-radius:6px!important;padding:8px 14px!important;box-shadow:none!important;filter:none!important}
+.btn.ghost:hover{border-color:var(--b2-text)!important}
+.btn:not(.ghost){background:var(--ch)!important;border-color:var(--ch)!important;color:#14202a!important;font-weight:600!important}
+.opt{font:500 14px/1.3 var(--b2-sans)!important;background:var(--b2-eingabe)!important;color:var(--b2-text)!important;border:1px solid var(--b2-raster)!important;border-radius:5px!important;padding:6px 11px!important;box-shadow:none!important}
+.opt:hover{border-color:var(--ch)!important}
+.opt.sel{background:var(--ch)!important;border-color:var(--ch)!important;color:#1e262d!important;font-weight:600!important}
+.tfopt.sel{border-color:var(--ch)!important}
 </style><!-- /thema-b2 -->
 </head>
 <body>
 <!-- thema-b2 --><nav class="kanal-leiste" style="--ch:#6e8bff"><a href="../index.html">Zur Studiensammlung</a><span class="kanal-marke"><b>CH4</b>Systemtheorie</span></nav><!-- /thema-b2 -->
+
+
 
 
 

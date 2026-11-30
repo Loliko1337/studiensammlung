@@ -27,3 +27,16 @@
 .kanal-leiste .kanal-marke{display:flex;gap:7px;align-items:center;color:var(--b2-leise)}
 .kanal-leiste .kanal-marke b{font:700 12px var(--b2-kond);background:var(--ch,#8796a2);color:#1e262d;padding:2px 5px;border-radius:3px}
 @media print{.kanal-leiste{display:none}}
+
+/* ============================================================
+   Vereinheitlichung: eine Schrift, keine Großbuchstaben-Labels,
+   Überschriften in Barlow Condensed. Ausgenommen: Formelsatz
+   (KaTeX) und Code. Das Klausurblatt (.sheet) behält seine Gestaltung, nur die Schrift wird vereinheitlicht.
+   ============================================================ */
+body{background:var(--b2-grund)!important;color:var(--b2-text)}
+body *:not(.katex):not(.katex *):not(code):not(pre):not(kbd):not(.sheet):not(.sheet *){
+  font-family:var(--b2-sans)!important;letter-spacing:normal!important;text-transform:none!important}
+body h1:not(.sheet *){font:700 44px/1.05 var(--b2-kond)!important;letter-spacing:.005em!important;margin:0 0 8px!important}
+body :is(h2,h3,h4):not(.sheet *):not(.katex *){font-family:var(--b2-kond)!important;font-weight:600!important}
+body :is(input,select,textarea){font-variant-numeric:tabular-nums}
+@media (max-width:640px){body h1:not(.sheet *){font-size:34px!important}}
