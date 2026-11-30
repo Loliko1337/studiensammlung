@@ -1,64 +1,67 @@
 {
  "trainer": [
   {
-   "datei": "trainer/lti-klassifikation.html",
-   "titel": "LTI-Glieder · Klassifikations-Trainer",
-   "beschreibung": "Übertragungsglieder erkennen und klassifizieren — mit Prüfungsmodus."
-  },
-  {
-   "datei": "trainer/lti-explorer.html",
-   "titel": "LTI-Explorer",
-   "beschreibung": "Sprungantworten, Bode & Co. interaktiv erkunden."
-  },
-  {
    "datei": "trainer/antestat-trainer-v1.html",
-   "titel": "Antestat-Trainer · V1",
-   "beschreibung": "Bipolartransistor als Verstärker — Fragen fürs Antestat üben."
-  },
-  {
-   "datei": "trainer/V1-Formelsammlung-korrigiert.html",
-   "titel": "Formelsammlung · V1",
-   "beschreibung": "Alle Formeln zum Bipolartransistor-Versuch auf einen Blick."
-  },
-  {
-   "datei": "trainer/GIT_Pruefungstrainer.html",
-   "titel": "GIT Prüfungstrainer",
-   "beschreibung": "Vorbereitung auf die Klausur (Pointer, Register, Interrupts, Datentypen)"
-  },
-  {
-   "datei": "trainer/dgl-klausurtrainer.html",
-   "titel": "Mathe Trainer DGL (Prüfungs Level)",
-   "beschreibung": ""
-  },
-  {
-   "datei": "trainer/bode-simpel.html",
-   "titel": "Bodediagramme",
-   "beschreibung": "Seminar (Gerber gönnt nicht)"
-  },
-  {
-   "datei": "trainer/bode-ortskurven.html",
-   "titel": "Bode-Ortskurve",
-   "beschreibung": ""
-  },
-  {
-   "datei": "trainer/GET2_Zusammenfassung.html",
-   "titel": "GET 2",
-   "beschreibung": ""
-  },
-  {
-   "datei": "trainer/GET2.html",
-   "titel": "Probeklausur",
-   "beschreibung": ""
-  },
-  {
-   "datei": "trainer/GET2_Probeklausur_2.html",
-   "titel": "Get2 probeklausur 2",
-   "beschreibung": ""
+   "modul": "Elektronik",
+   "art": "trainer",
+   "titel": "Antestat V1 · Transistor als Verstärker",
+   "beschreibung": "Zufallsaufgaben zu Arbeitspunkt, Kleinsignal und Verstärkung fürs Antestat."
   },
   {
    "datei": "trainer/antestat-v2-transistor-schalter.html",
-   "titel": "Antestat-Trainer Praktikum 2",
-   "beschreibung": ""
+   "modul": "Elektronik",
+   "art": "trainer",
+   "titel": "Antestat V2 · Transistor als Schalter",
+   "beschreibung": "Zufallsaufgaben zu Sättigung, Übersteuerung und Störabstand."
+  },
+  {
+   "datei": "trainer/V1-Formelsammlung-korrigiert.html",
+   "modul": "Elektronik",
+   "art": "zusammenfassung",
+   "titel": "Formelsammlung V1 · Bipolartransistor",
+   "beschreibung": "Alle Formeln zum Verstärker-Versuch auf einen Blick."
+  },
+  {
+   "datei": "trainer/GET2_Zusammenfassung.html",
+   "modul": "GET",
+   "art": "zusammenfassung",
+   "titel": "GET 2 · Lernzusammenfassung",
+   "beschreibung": "Wechselstrom, Drehstrom und Felder: alles Prüfungsrelevante."
+  },
+  {
+   "datei": "trainer/GET2_Probeklausuren.html",
+   "modul": "GET",
+   "art": "klausur",
+   "titel": "GET 2 · Probeklausuren",
+   "beschreibung": "Zwei Probeklausuren im Originalformat mit ausklappbaren Lösungen."
+  },
+  {
+   "datei": "trainer/bode-ortskurven.html",
+   "modul": "GET",
+   "art": "werkzeug",
+   "titel": "Bode & Ortskurven · RLC-Zweipole",
+   "beschreibung": "|Z| und φ von Reihen- und Parallelschaltungen interaktiv erkunden."
+  },
+  {
+   "datei": "trainer/lti.html",
+   "modul": "Systemtheorie",
+   "art": "trainer",
+   "titel": "LTI-Glieder · Trainer & Lernmodus",
+   "beschreibung": "Übertragungsglieder an Graphen erkennen oder im Lernmodus erkunden."
+  },
+  {
+   "datei": "trainer/GIT_Pruefungstrainer.html",
+   "modul": "GIT",
+   "art": "trainer",
+   "titel": "GIT · Prüfungstrainer",
+   "beschreibung": "Pointer, Register, Interrupts und Datentypen üben."
+  },
+  {
+   "datei": "trainer/dgl-klausurtrainer.html",
+   "modul": "Mathematik",
+   "art": "trainer",
+   "titel": "DGL · Klausurtrainer",
+   "beschreibung": "Differentialgleichungen auf Prüfungsniveau lösen."
   }
  ]
 }

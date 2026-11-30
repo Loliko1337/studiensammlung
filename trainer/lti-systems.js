@@ -1,6 +1,6 @@
 /* ============================================================
    lti-systems.js  ·  gemeinsamer Glieder-Generator
-   Wird von index.html (Quiz) und lti-explorer.html geladen.
+   Wird von lti.html (Trainer und Lernmodus) geladen.
    KEIN ES-Modul (läuft auch lokal per file://): setzt window.LTI.
    ============================================================ */
 (function(global){

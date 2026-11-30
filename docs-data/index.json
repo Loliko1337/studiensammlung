@@ -4,43 +4,43 @@
    "id": "uebersicht-regelungstechnik",
    "titel": "Übersicht Regelungstechnik",
    "untertitel": "Kochrezepte für die vier Klausuraufgaben – mit Lösungen der Altklausuren 2022 und 2025",
-   "stand": "2026-11-30"
+   "stand": "2026-11-30",
+   "modul": "Regelungstechnik"
   },
   {
    "id": "durchfuehrung-v2-transistor-schalter",
    "titel": "Durchführung V2: Transistor als Schalter",
    "untertitel": "Erwartungswerte, Messaufbau und Fallstricke für den Praktikumstermin",
-   "stand": "2026-10-26"
+   "stand": "2026-10-26",
+   "modul": "Elektronik"
   },
   {
    "id": "uebersicht-elektronik",
    "titel": "Übersicht Elektronik",
    "untertitel": "Formeln, Modelle und wann du was brauchst – Kap. 1–6, 9–10 und Übungen 1–9",
-   "stand": "2026-11-26"
-  },
-  {
-   "id": "test-uebersicht-fuer-bausteine",
-   "titel": "Test Übersicht für Bausteine",
-   "untertitel": "Nicht beachten",
-   "stand": "2026-07-07"
+   "stand": "2026-11-26",
+   "modul": "Elektronik"
   },
   {
    "id": "schwerpunkte-git-pruefung",
    "titel": "Schwerpunkte GIT Prüfung",
    "untertitel": "",
-   "stand": "2026-07-11"
+   "stand": "2026-07-11",
+   "modul": "GIT"
   },
   {
    "id": "schwerpunkte-ml-pruefung",
    "titel": "Schwerpunkte Machine Learning Prüfung",
    "untertitel": "Kompakter Lern-Guide für die 45-minütige Klausur",
-   "stand": "2026-07-06"
+   "stand": "2026-07-06",
+   "modul": "Machine Learning"
   },
   {
    "id": "uebersicht-v2-transistor-schalter",
    "titel": "Übersicht Elektronik Praktikum 2",
    "untertitel": "",
-   "stand": "2026-10-19"
+   "stand": "2026-10-19",
+   "modul": "Elektronik"
   }
  ]
 }
