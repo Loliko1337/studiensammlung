@@ -164,6 +164,12 @@ button.act.primary,.act.primary,.btn.primaer{background:var(--ch)!important;bord
 .choices.bilder .choice{flex:0 1 auto;align-items:center}
 select.cell.sel{width:250px;text-align:left}
 .canvas-wrap svg{max-width:100%}
+.gridtab{border-collapse:collapse;margin:4px 0 8px;font-size:14.5px}
+.gridtab th,.gridtab td{border:1px solid var(--b2-raster);padding:8px 10px;text-align:left}
+.gridtab td.gz{text-align:center}
+.gridtab .box{display:inline-grid;place-items:center;width:22px;height:22px;border:1.5px solid #5d6f7c;border-radius:4px;cursor:pointer;font-weight:700}
+.gridtab .box.rok{border-color:#7bd389;background:#203a2b}
+.gridtab .box.rbad{border-color:#ff7b72;background:#3a2526}
 </style><!-- /thema-b2 -->
 </head>
 <body>
@@ -552,13 +558,154 @@ const KONZEPT = [
     'Ohne Gegenkopplung gilt U_P = U_N nicht. Wegen der riesigen Leerlaufverstärkung reicht ein winziger Unterschied, um den Ausgang in die Begrenzung zu treiben: zwei Zustände.'),
 ];
 
+/* ============================================================
+   OPAL-Vorbereitungstest (Wissensfragen)
+   ============================================================ */
+function kennSvg(kind){ // Übertragungskennlinie U_a(U_e) als kleine Skizze
+  const ax = `<line x1="10" y1="60" x2="150" y2="60" stroke="#8a949c" stroke-width="1"/><line x1="80" y1="8" x2="80" y2="112" stroke="#8a949c" stroke-width="1"/>`+
+    `<text x="146" y="74" stroke="none" fill="${INK}" font-size="11">Ue</text><text x="84" y="16" stroke="none" fill="${INK}" font-size="11">Ua</text>`;
+  const P = {
+    ok:    '15,100 60,100 100,20 145,20',
+    inv:   '15,20 60,20 100,100 145,100',
+    linear:'30,112 130,8',
+    flach: '15,80 60,80 100,40 145,40',
+  }[kind];
+  const lab = kind==='flach' ? `<text x="112" y="36" stroke="none" fill="${INK}" font-size="10">±Ue</text>` : `<text x="106" y="16" stroke="none" fill="${INK}" font-size="10">+UB</text><text x="16" y="96" stroke="none" fill="${INK}" font-size="10">−UB</text>`;
+  return `<svg viewBox="0 0 160 120" width="200" height="150" style="background:#fff;border-radius:4px;display:block" stroke="${INK}" stroke-width="2.2" fill="none" font-family="Barlow,system-ui,sans-serif">${ax}<polyline points="${P}"/>${kind==='linear'?'':lab}</svg>`;
+}
+
+const OPAL = [
+  ()=>mc('OPAL · Was ist ein OPV','1 Punkt','Was sind Operationsverstärker (OPV)?',
+    [{t:'Gleichstromgekoppelte Verstärker mit großer Linearität und sehr hohem Verstärkungsfaktor',ok:true},
+     {t:'Digitale Schaltkreise mit großer Linearität, aber niedrigem Verstärkungsfaktor',ok:false},
+     {t:'Wechselstromgekoppelte Verstärker mit großer Linearität, aber niedrigem Eingangswiderstand',ok:false},
+     {t:'In Empfängerstufen eingebaute Analogverstärker mit großer Linearität, aber sehr niedrigem Verstärkungsfaktor',ok:false}],false,
+    'Gleichstromgekoppelt: Ein OPV verstärkt auch Gleichspannungen (keine Koppelkondensatoren), deshalb wirkt auch der Offset. Sehr hohe Leerlaufverstärkung (10⁵ und mehr), sehr hoher Eingangswiderstand.'),
+  ()=>mc('OPAL · dB-Formel','1 Punkt','Wie lautet die allgemeine Formel zur Umrechnung der Spannungsverstärkung in dB?',
+    [{t:S('v_dB = 20 · lg(U_a / U_e)'),ok:true},{t:S('v_dB = 10 · lg(U_a / U_e)'),ok:false},{t:S('v_dB = 20 · ln(U_a / U_e)'),ok:false},{t:S('v_dB = 10 · lg(U_e / U_a)'),ok:false}],false,
+    '20 · lg bei Spannungen und Strömen, weil die Leistung mit dem Quadrat geht: 10 · lg(U²) = 20 · lg(U). 10 · lg nur bei Leistungsverhältnissen.'),
+  ()=>{const q=mc('OPAL · Kennlinie','1 Punkt','Welche Grafik beschreibt die Kennlinie eines OPV mit den Kennwerten U<sub>B+/−</sub> und ±U<sub>e</sub> (nichtinvertierend betrieben)?',
+    ['ok','inv','linear','flach'].map(k=>({t:kennSvg(k),ok:k==='ok',k})),false,
+    'Gerade durch den Ursprung (linearer Bereich, Steigung v), außerhalb waagerecht: Der Ausgang kann nicht über die Betriebsspannung hinaus, die Begrenzung liegt bei ±U_B (praktisch etwas darunter). Ohne Begrenzung ist falsch, und die Begrenzung liegt nicht bei ±U_e.');
+    q.wide=true; q.names={ok:'steigende Gerade mit Begrenzung bei ±U_B',inv:'fallend (invertierend)',linear:'ohne Begrenzung',flach:'Begrenzung bei ±U_e'}; return q;},
+  ()=>mc('OPAL · Formel v_D(f)','1 Punkt','Was beschreibt die Formel v<sub>D</sub>(f) = v<sub>D0</sub> / (1 + j · f / f<sub>g</sub>)?',
+    [{t:'Frequenzgang',ok:true},{t:'Phasengang',ok:false},{t:'Verlustkennlinie',ok:false}],false,
+    'Komplexer Frequenzgang eines Tiefpasses 1. Ordnung (Einpolnäherung). Betrag davon ist der Amplitudengang, Winkel davon der Phasengang.'),
+  ()=>mc('OPAL · Systemmodell','1 Punkt','Welchem systemtheoretischen Modell entspricht der Frequenzgang des (kompensierten) OPV?',
+    [{t:'PT1',ok:true},{t:'PT2',ok:false},{t:'DT1',ok:false},{t:'IT1',ok:false}],false,
+    'Waagerecht bis f_g, dann −20 dB/Dekade, Phase bis −90°: proportionales Verhalten mit einer Zeitkonstante. PT2 hätte −40 dB/Dekade und −180°.'),
+  ()=>mc('OPAL · R_P zur Kompensation','1 Punkt','Die Offsetfehler eines OPV sind mit dem Widerstand R<sub>P</sub> in der Eingangsmasche kompensierbar. Wie lautet die Formel für R<sub>P</sub>?',
+    [{t:S('R_P = (I_N / I_P) · R_1R_2/(R_1 + R_2) + U_OS / I_P'),ok:true},
+     {t:S('R_P = (I_N / I_P) · R_1R_2/(R_1 + R_2) − U_OS / I_P'),ok:false},
+     {t:S('R_P = (I_P / I_N) · R_1R_2/(R_1 + R_2) + U_OS / I_P'),ok:false},
+     {t:S('R_P = (I_P / I_N) · R_1R_2/(R_1 + R_2) − U_OS / I_P'),ok:false}],false,
+    'Vorlesungsformel. Ohne Offsetspannung bleibt R_P = (I_N/I_P) · (R_1 ∥ R_2), bei I_P = I_N also R_P = R_1 ∥ R_2 (Ü7, Ü8). Der Term U_OS/I_P kommt dazu, weil I_P an R_P zusätzlich den Offset ausgleichen soll.'),
+  ()=>mc('OPAL · CMRR','1 Punkt','Was beschreibt die Gleichtaktunterdrückung CMRR?',
+    [{t:'Die Abweichung der Verstärkung vom idealen Verhalten',ok:true},{t:'Die Differenz der Eingangsströme',ok:false},{t:'Die Differenz von Ein- und Ausgangswiderstand',ok:false}],false,
+    'CMRR = v_D / v_Gl, also wie stark die Differenzverstärkung die unerwünschte Gleichtaktverstärkung übertrifft. Ein idealer OPV verstärkt nur U_P − U_N, nie den gemeinsamen Anteil. Die Differenz der Eingangsströme ist der Offsetstrom.'),
+  ()=>{const q=mc('OPAL · Eigenschaften der Schaltung','1 Punkt',`Welche Eigenschaften hat die folgende OPV-Schaltung? In welchem Fall stimmen alle drei?<div style="margin-top:10px">${SCH.folger()}</div>`,
+    [{t:'Eingangswiderstand sehr hoch, Ausgangswiderstand niedrig, Spannungsverstärkung gleich eins',ok:true},
+     {t:'Eingangswiderstand sehr hoch, Ausgangswiderstand niedrig, Spannungsverstärkung sehr hoch',ok:false},
+     {t:'Eingangswiderstand sehr niedrig, Ausgangswiderstand hoch, Spannungsverstärkung niedrig',ok:false},
+     {t:'Eingangswiderstand niedrig, Ausgangswiderstand sehr hoch, Spannungsverstärkung hoch',ok:false}],false,
+    'Spannungsfolger: U_e direkt am +-Eingang (praktisch stromlos → sehr hoher Eingangswiderstand), Ausgang direkt auf − (volle Gegenkopplung → v = 1, sehr kleiner Ausgangswiderstand). Deshalb Impedanzwandler.'); return q;},
+  ()=>mc('OPAL · Slew-Rate','1 Punkt','Welche Argumente gehören zur Erklärung der <b>Slew-Rate</b>?',
+    [{t:'Sie beschreibt die maximale Änderungsgeschwindigkeit der Ausgangsspannung',ok:true},
+     {t:S('Sie ist definiert durch SR = dU_a/dt (Maximalwert)'),ok:true},
+     {t:'Sie beschreibt die minimale Änderungsgeschwindigkeit der Ausgangsspannung',ok:false},
+     {t:'Sie beschreibt, um welchen Wert die Eingangsspannung schwankt',ok:false}],true,
+    'SR = dU_a/dt|max. Beide richtigen Aussagen ankreuzen, das war der Fehler im Vorbereitungstest.'),
+  ()=>mc('OPAL · Aussteuerbereich','1 Punkt','An der OPV-Kennlinie kann im Ausgangsaussteuerbereich maximal der Spannungswert der … erreicht werden.',
+    [{t:'Betriebsspannung',ok:true},{t:'Eingangsspannung',ok:false},{t:'Differenzspannung',ok:false},{t:'Offsetspannung',ok:false}],false,
+    'Theoretisch die Betriebsspannung U_B. Praktisch bleibt der Ausgang 1–2 V darunter (µA741: typ. ±14 V bei ±15 V).'),
+  ()=>mc('OPAL · unerwünschte Eigenschaften','1,5 Punkte','Jeder OPV hat unerwünschte Eigenschaften. Welche sind das?',
+    [{t:'Gleichtaktverstärkung',ok:true},{t:'Offsetstrom',ok:true},{t:'Spannungsoffset',ok:true},{t:'hohe Leerlaufverstärkung',ok:false},{t:'zu niedriger Innenwiderstand',ok:false}],true,
+    'Gewollt ist nur die Differenzverstärkung, und die möglichst hoch. Unerwünscht: Gleichtaktverstärkung (CMRR endlich), Offsetspannung U_OS und Offsetstrom I_P − I_N.'),
+  ()=>mc('OPAL · Inverter','1 Punkt','Ein invertierender Verstärker soll als einfacher <b>Inverter</b> (v<sub>u</sub> = −1) arbeiten. In welchem Verhältnis müssen R<sub>1</sub> und R<sub>2</sub> stehen?',
+    [{t:S('R_1 = R_2'),ok:true},{t:S('R_2 = 2 · R_1'),ok:false},{t:S('R_1 = 2 · R_2'),ok:false},{t:S('R_2 → ∞'),ok:false}],false,
+    'v_u = −R_2/R_1 = −1 nur, wenn beide gleich groß sind.'),
+  ()=>{const q={tag:'OPAL · Kennwerte zuordnen',pts:'2,5 Punkte',type:'grid',
+    prompt:'Ordne den beiden Verstärkertypen die gültigen Kennwerte zu (R<sub>1</sub> jeweils wie in der Vorlesung: beim nichtinvertierenden Verstärker die Rückführung, beim invertierenden der Eingangswiderstand). Kreuze bei Übereinstimmung an, auch beide Spalten sind möglich.',
+    cols:['nichtinvertierend','invertierend'],
+    rows:shuffle([
+      {f:"Eingangswiderstand r'_e = R_1",ok:[false,true]},
+      {f:"Eingangswiderstand r'_e → ∞",ok:[true,false]},
+      {f:'Ausgangsspannungsfehler U_ASF = U_OS · (1 + R_1/R_2)',ok:[true,false]},
+      {f:"Ausgangswiderstand r'_a → 0",ok:[true,true]},
+    ]),
+    note:"Nichtinvertierend: Signal direkt am +-Eingang → r'_e → ∞. Invertierend: Der N-Knoten ist virtuelle Masse, die Quelle sieht nur R_1 → r'_e = R_1. Ausgangswiderstand → 0 gilt für BEIDE (Gegenkopplung), das war im Vorbereitungstest der Fehler. Der Offset wird mit 1 + R_Rück/R_Masse verstärkt; mit der Benennung des nichtinvertierenden Verstärkers ist das 1 + R_1/R_2."};
+    return q;},
+  ()=>{const steps=[
+      ['Eingangsmasche aufstellen','U_e = U_D + U_R2'],
+      ['Ausgangsspannungsteiler aufstellen und umformen','U_R2 = R_2/(R_1 + R_2) · U_a'],
+      ['Gleichung für die Differenzspannung aufstellen','U_D = U_a / v_D'],
+      ['Spannungen in der Eingangsmasche ersetzen','U_e = U_a/v_D + R_2/(R_1 + R_2) · U_a'],
+      ['Spannungsverstärkung aufstellen (mit vD → ∞)','v_u = U_a/U_e = 1 / (1/v_D + R_2/(R_1 + R_2)) = 1 + R_1/R_2'],
+    ];
+    return {tag:'OPAL · Herleitung nichtinvertierend',pts:'2,5 Punkte',type:'match',
+      prompt:'Leite die Spannungsverstärkung des <b>nichtinvertierenden Verstärkers</b> her. Ordne jeder Formel den passenden Einzelschritt zu.',
+      figureSvg:SCH.nichtinv(),
+      rows:shuffle(steps.map(s=>({f:s[1],ok:s[0]}))), options:steps.map(s=>s[0]),
+      note:'Reihenfolge der Herleitung: Eingangsmasche (U_e = U_D + U_R2) → Teiler am Ausgang (U_R2 aus U_a) → Differenzspannung (U_D = U_a/v_D) → beides in die Eingangsmasche einsetzen → nach U_a/U_e auflösen und v_D → ∞. Genau dieser Weg mit endlichem v_D ist die Klammerformel aus Ü7.'};},
+];
+
+/* Bode-Diagramm anklicken (OPAL 6a–c) */
+function bodeGeom(cv){ return {x0:56,x1:cv.width-16,ya0:20,ya1:190,yp0:228,yp1:330,dmax:7}; }
+function drawBodeKlick(cv,q,reveal){
+  const c=cv.getContext('2d'), g=bodeGeom(cv), W=cv.width, H=cv.height;
+  c.clearRect(0,0,W,H); c.fillStyle='#fff'; c.fillRect(0,0,W,H);
+  const X=f=>g.x0+lg(f)/g.dmax*(g.x1-g.x0);
+  const YA=v=>g.ya1-(v/120)*(g.ya1-g.ya0), YP=p=>g.yp0+(-p/90)*(g.yp1-g.yp0);
+  c.font='12px Barlow, system-ui, sans-serif'; c.lineWidth=1; c.strokeStyle='#d4dbe2'; c.fillStyle='#55606a';
+  for(let d=0;d<=g.dmax;d++){const x=X(Math.pow(10,d)); c.beginPath();c.moveTo(x,g.ya0);c.lineTo(x,g.ya1);c.moveTo(x,g.yp0);c.lineTo(x,g.yp1);c.stroke(); c.fillText('10'+['⁰','¹','²','³','⁴','⁵','⁶','⁷'][d],x-8,g.yp1+16);}
+  for(let v=0;v<=120;v+=20){c.beginPath();c.moveTo(g.x0,YA(v));c.lineTo(g.x1,YA(v));c.stroke();c.fillText(v,g.x0-24,YA(v)+4);}
+  for(let p=0;p>=-90;p-=45){c.beginPath();c.moveTo(g.x0,YP(p));c.lineTo(g.x1,YP(p));c.stroke();c.fillText(p+'°',g.x0-34,YP(p)+4);}
+  c.fillText('|v| in dB',g.x0+4,g.ya0+12); c.fillText('φ',g.x0+4,g.yp0+14); c.fillText('f in Hz',g.x1-40,g.ya1-6);
+  c.strokeStyle='#1a2024'; c.lineWidth=2.2; c.beginPath();
+  for(let i=0;i<=400;i++){const f=Math.pow(10,i/400*g.dmax); const v=q.vdb-10*lg(1+Math.pow(f/q.fg,2)); const y=YA(Math.max(v,-5)); if(y>g.ya1+2)break; i?c.lineTo(X(f),y):c.moveTo(X(f),y);} c.stroke();
+  c.beginPath(); for(let i=0;i<=400;i++){const f=Math.pow(10,i/400*g.dmax); const p=-Math.atan(f/q.fg)*180/Math.PI; i?c.lineTo(X(f),YP(p)):c.moveTo(X(f),YP(p));} c.stroke();
+  (state.klicks||[]).forEach(k=>{c.fillStyle='#0969da';c.beginPath();c.arc(k.x,k.y,6,0,7);c.fill();});
+  if(reveal) q.ziele(cv).forEach(z=>{c.strokeStyle='#d6453d';c.lineWidth=2;c.beginPath();c.arc(z.x,z.y,z.r,0,7);c.stroke();});
+}
+function genBodeKlick(){
+  const exp=pick([4,5,5]), vdb=20*exp, fT=pick([1e6,1e6,1e7]), fg=fT/Math.pow(10,exp);
+  const art=pick(['fT','fg','nf']);
+  const txt={fT:'Markiere die <b>Transitfrequenz</b> durch Mausklick.',
+             fg:'Markiere die <b>Grenzfrequenz</b>. Markiere alle Punkte im Amplituden- UND Phasengang, die mit der Grenzfrequenz in Verbindung stehen (2 Klicks).',
+             nf:'Wo kannst du die <b>Niederfrequenzverstärkung</b> ablesen? Klicke die Stelle an.'}[art];
+  const q={tag:'OPAL · Bode-Diagramm ablesen',pts:'1 Punkt',type:'klick',vdb,fg,fT,art,n:art==='fg'?2:1,
+    prompt:txt+' Danach „Prüfen“.',
+    ziele:cv=>{const g=bodeGeom(cv); const X=f=>g.x0+lg(f)/g.dmax*(g.x1-g.x0); const YA=v=>g.ya1-(v/120)*(g.ya1-g.ya0); const YP=p=>g.yp0+(-p/90)*(g.yp1-g.yp0);
+      if(art==='fT') return [{x:X(fT),y:YA(0),r:16}];
+      if(art==='fg') return [{x:X(fg),y:YA(vdb-3),r:16},{x:X(fg),y:YP(-45),r:16}];
+      return [{x:(X(1)+X(fg))/2,y:YA(vdb),r:Math.max(18,(X(fg)-X(1))/2),band:true}];},
+    note:{fT:'Transitfrequenz: Dort schneidet der Amplitudengang die 0-dB-Linie, |v| = 1. Kontrolle: f_T = v_D0 · f_g.',
+          fg:'Grenzfrequenz: im Amplitudengang der Punkt 3 dB unter dem waagerechten Teil (Knick der Asymptoten), im Phasengang der Punkt bei −45°. Beide liegen bei derselben Frequenz f_g = f_T / v_D0.',
+          nf:'Niederfrequenzverstärkung: der waagerechte Teil des Amplitudengangs links von f_g. Hier v_D0 = '+vdb+' dB = 10^'+exp+'.'}[art]};
+  return q;
+}
+
+// OPAL Aufgabe 7: Grenzfrequenz des OPV
+function genFgOpv(){
+  const vu0=pick([1e4,1e5,1e5,2e5]), fT=pick([0.8,1,1.1,1.2,1.5,3])*1e6, Ua=pick([10,12,15]);
+  const fg=fT/vu0;
+  return {tag:'Grenzfrequenz des OPV',pts:'1 Punkt',
+    prompt:`Berechne die Grenzfrequenz eines Operationsverstärkers. Bekannt sind U<sub>a</sub> = ±${Ua} V, v<sub>u0</sub> = ${fmtDE(vu0,0)} und f<sub>T</sub> = ${fmtDE(fT,0)} Hz. Auf zwei Kommastellen.`,
+    given:[['U_a','±'+Ua+' V'],['v_u0',fmtDE(vu0,0)],['f_T',fmtDE(fT,0)+' Hz']],
+    fields:[{key:'fg',label:'f<sub>g</sub>',unit:'Hz',target:fg,abs:0.006,dec:2}],
+    solve:()=>[{lhs:`Einpolnäherung: f_T = v_u0 · f_g → f_g = f_T / v_u0 = ${fmtDE(fT,0)} Hz / ${fmtDE(vu0,0)}`,res:fmtDE(fg,2)+' Hz'}],
+    note:'U_a ist ein Ablenker, für f_g brauchst du ihn nicht.'};
+}
+
 /* Registry */
 const GENS = {
   konzept:  {name:'Aufbau & Konzept',    fn:()=>pick(KONZEPT)()},
   erkennen: {name:'Schaltung erkennen',  fn:genErkennen},
   zuordnen: {name:'Formeln zuordnen',    fn:genZuordnen},
   komp:     {name:'Komparator',          fn:genKomparator},
-  markant:  {name:'Frequenzgang',        fn:genMarkant},
+  markant:  {name:'Frequenzgang',        fn:()=>pick([genMarkant,genFgOpv])()},
+  bode:     {name:'Bode ablesen',        fn:genBodeKlick},
+  opal:     {name:'OPAL-Wissensfragen',  fn:()=>pick(OPAL)()},
   vufg:     {name:'v_u & f_g',           fn:genVuFg},
   invert:   {name:'Invertierend',        fn:genInvert},
   slew:     {name:'Slew-Rate',           fn:genSlew},
@@ -602,6 +749,8 @@ function render(){
   }
   if(q.type==='mc') renderMC(body,q);
   else if(q.type==='match') renderMatch(body,q);
+  else if(q.type==='grid') renderGrid(body,q);
+  else if(q.type==='klick') renderKlick(body,q);
   else renderFields(body,q);
 }
 
@@ -640,6 +789,22 @@ function renderMC(body,q){
   body.appendChild(wrap);
 }
 
+function renderGrid(body,q){
+  const tb=el('table','gridtab'); let h='<tr><th></th>'+q.cols.map(c=>`<th>${c}</th>`).join('')+'</tr>';
+  q.rows.forEach((r,i)=>{h+=`<tr><td>${S(r.f)}</td>`+q.cols.map((c,j)=>`<td class="gz"><span class="box" id="g_${i}_${j}" data-on="0"></span></td>`).join('')+'</tr>';});
+  tb.innerHTML=h; body.appendChild(tb);
+  tb.querySelectorAll('.box').forEach(b=>b.addEventListener('click',()=>{ if(state.answered)return; const on=b.dataset.on==='1'; b.dataset.on=on?'0':'1'; b.textContent=on?'':'✓'; }));
+}
+function renderKlick(body,q){
+  state.klicks=[];
+  const w=el('div','canvas-wrap'); const cv=el('canvas','click'); cv.width=560; cv.height=360; cv.id='bk';
+  const reset=el('button','ptog','Klicks zurücksetzen');
+  reset.addEventListener('click',()=>{ if(state.answered)return; state.klicks=[]; drawBodeKlick(cv,q,false); });
+  cv.addEventListener('pointerdown',e=>{ if(state.answered)return; const r=cv.getBoundingClientRect();
+    const k={x:(e.clientX-r.left)*(cv.width/r.width), y:(e.clientY-r.top)*(cv.height/r.height)};
+    if(state.klicks.length>=q.n) state.klicks.shift(); state.klicks.push(k); drawBodeKlick(cv,q,false); });
+  w.append(cv,reset); body.appendChild(w); drawBodeKlick(cv,q,false);
+}
 function renderMatch(body,q){
   if(q.figureSvg){const f=el('div','canvas-wrap',q.figureSvg); body.appendChild(f);}
   const wrap=el('div','fields');
@@ -670,6 +835,18 @@ function doCheck(){
     });
     const want=q.choices.map((c,i)=>c.ok?i:-1).filter(i=>i>=0);
     allOk = chosen.length===want.length && want.every(i=>chosen.includes(i));
+  }
+  else if(q.type==='grid'){
+    q.rows.forEach((r,i)=>q.cols.forEach((c,j)=>{
+      const b=$('#g_'+i+'_'+j), on=b.dataset.on==='1';
+      if(r.ok[j]) b.classList.add('rok'); if(on!==r.ok[j]){ allOk=false; if(on) b.classList.add('rbad'); }
+    }));
+  }
+  else if(q.type==='klick'){
+    const cv=$('#bk'), z=q.ziele(cv), k=state.klicks||[];
+    if(k.length===0) return;
+    allOk = k.length===z.length && z.every(zz=>k.some(p=> zz.band ? (Math.abs(p.y-zz.y)<=14 && p.x>=zz.x-zz.r && p.x<=zz.x+zz.r) : Math.hypot(p.x-zz.x,p.y-zz.y)<=zz.r));
+    drawBodeKlick(cv,q,true);
   }
   else if(q.type==='match'){
     q.rows.forEach((r,i)=>{
@@ -707,8 +884,12 @@ function showSolution(ok){
     q.solve().forEach(s=>{h+=`<div class="step"><span class="lhs">${S(s.lhs)}</span><span class="res">${s.res}</span></div>`;});
     h+='</div>';
   } else if(q.type==='mc'){
-    const corr=q.choices.filter(c=>c.ok).map(c=>q.wide?SCHNAME[c.k]:c.t).join(' · ');
+    const corr=q.choices.filter(c=>c.ok).map(c=>q.wide?(q.names?q.names[c.k]:SCHNAME[c.k]):c.t).join(' · ');
     h+=`<div class="steps"><div class="step"><span class="lhs">Richtige Auswahl</span><span class="res" style="white-space:normal">${corr}</span></div></div>`;
+  } else if(q.type==='grid'){
+    h+='<div class="steps">'+q.rows.map(r=>`<div class="step"><span class="lhs">${S(r.f)}</span><span class="res">${q.cols.filter((c,j)=>r.ok[j]).join(' und ')}</span></div>`).join('')+'</div>';
+  } else if(q.type==='klick'){
+    h+='<div class="steps"><div class="step"><span class="lhs">Richtige Stelle(n) rot eingekreist</span><span class="res"></span></div></div>';
   } else if(q.type==='match'){
     h+='<div class="steps">'+q.rows.map(r=>`<div class="step"><span class="lhs">${S(r.f)}</span><span class="res">${r.ok}</span></div>`).join('')+'</div>';
   }
@@ -721,7 +902,7 @@ $('#btnNext').addEventListener('click',newQuestion);
 $('#btnSolve').addEventListener('click',()=>{
   const sol=$('#solution');
   if(sol.classList.contains('show')){sol.classList.remove('show'); $('#btnSolve').textContent='Lösung zeigen';}
-  else{ if(state.q.figureReveal) state.q.figureReveal($('#fig')); showSolution(false); $('#btnSolve').textContent='Lösung verbergen'; }
+  else{ if(state.q.figureReveal) state.q.figureReveal($('#fig')); if(state.q.type==='klick') drawBodeKlick($('#bk'),state.q,true); showSolution(false); $('#btnSolve').textContent='Lösung verbergen'; }
 });
 
 buildNav();
