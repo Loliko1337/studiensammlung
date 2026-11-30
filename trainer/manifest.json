@@ -15,6 +15,13 @@
    "beschreibung": "Zufallsaufgaben zu Sättigung, Übersteuerung und Störabstand."
   },
   {
+   "datei": "trainer/antestat-v3-operationsverstaerker.html",
+   "modul": "Elektronik",
+   "art": "trainer",
+   "titel": "Antestat V3 · Operationsverstärker",
+   "beschreibung": "Zufallsaufgaben zu Schaltungen, Frequenzgang, Slew-Rate und Komparator."
+  },
+  {
    "datei": "trainer/V1-Formelsammlung-korrigiert.html",
    "modul": "Elektronik",
    "art": "zusammenfassung",

@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Antestat-Trainer · V3 Operationsverstärker</title>
+<style>
+  :root{
+    --paper:#eef1f4;
+    --panel:#ffffff;
+    --ink:#1a2024;
+    --ink-soft:#55606a;
+    --line:#d4dbe2;
+    --grid:#e3e8ed;
+    --trace:#17a35b;
+    --trace-dk:#0f7c44;
+    --amber:#d98a1f;
+    --amber-bg:#fcf3e2;
+    --red:#d6453d;
+    --red-bg:#fbeae9;
+    --green-bg:#e6f6ee;
+    --mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;
+    --sans:ui-sans-serif,system-ui,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.5;
+    -webkit-font-smoothing:antialiased;padding:0 16px 64px;
+  }
+  .wrap{max-width:780px;margin:0 auto}
+
+  header{
+    display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    padding:28px 0 18px;border-bottom:2px solid var(--ink);
+  }
+  .brand .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 4px}
+  .brand h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.01em;line-height:1.1}
+  .brand .sub{font-size:13px;color:var(--ink-soft);margin-top:4px}
+
+  .readout{font-family:var(--mono);background:var(--ink);color:var(--trace);border-radius:7px;padding:9px 13px;min-width:132px;box-shadow:inset 0 0 0 1px #2c343b}
+  .readout .rlabel{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#7c8b86;display:block}
+  .readout .rval{font-size:20px;font-weight:700;letter-spacing:.02em}
+  .readout .rval small{font-size:12px;color:#5d6b66;font-weight:400}
+
+  nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 22px}
+  .cat{font-family:var(--mono);font-size:12px;letter-spacing:.02em;background:var(--panel);border:1px solid var(--line);color:var(--ink-soft);padding:8px 12px;border-radius:6px;cursor:pointer;transition:.12s}
+  .cat:hover{border-color:var(--ink-soft);color:var(--ink)}
+  .cat[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .cat.rng[aria-pressed="true"]{background:var(--trace-dk);border-color:var(--trace-dk)}
+
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden}
+  .card .head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 18px;border-bottom:1px solid var(--line)}
+  .card .head .tag{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--trace-dk);font-weight:700}
+  .card .head .pts{font-family:var(--mono);font-size:11px;color:var(--ink-soft)}
+  .card .body{
+    padding:18px;
+    background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:22px 22px;background-position:-1px -1px;
+  }
+  .prompt{font-size:15px;margin:0 0 14px}
+  .prompt b{font-weight:700}
+
+  .given{display:flex;flex-wrap:wrap;gap:6px 8px;margin:0 0 18px}
+  .chip{font-family:var(--mono);font-size:12.5px;background:#f3f6f8;border:1px solid var(--line);border-radius:5px;padding:4px 9px;white-space:nowrap}
+  .chip b{color:var(--trace-dk)}
+
+  .fields{display:flex;flex-direction:column;gap:11px;margin-bottom:8px}
+  .group{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin:6px 0 -2px;font-weight:700}
+  .field{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .field label{font-family:var(--mono);font-size:14px;min-width:58px;font-weight:600}
+  .field .eq{color:var(--ink-soft);font-family:var(--mono)}
+  .cell{font-family:var(--mono);font-size:15px;width:128px;text-align:right;padding:8px 10px;border:1.5px solid var(--line);border-radius:6px;background:#fcfdfe;color:var(--ink);transition:.12s}
+  .cell:focus{outline:none;border-color:var(--trace);box-shadow:0 0 0 3px rgba(23,163,91,.13)}
+  .cell.ok{border-color:var(--trace);background:var(--green-bg)}
+  .cell.bad{border-color:var(--red);background:var(--red-bg)}
+  .unit{font-family:var(--mono);font-size:13px;color:var(--ink-soft);min-width:30px}
+  .verdict{font-family:var(--mono);font-size:16px;width:20px;text-align:center}
+  .verdict.ok{color:var(--trace-dk)}
+  .verdict.bad{color:var(--red)}
+
+  .choices{display:flex;flex-direction:column;gap:9px}
+  .choice{display:flex;gap:11px;align-items:flex-start;padding:11px 13px;border:1.5px solid var(--line);border-radius:7px;background:#fcfdfe;cursor:pointer;transition:.12s;font-size:14.5px}
+  .choice:hover{border-color:var(--ink-soft)}
+  .choice[aria-pressed="true"]{border-color:var(--trace);background:var(--green-bg)}
+  .choice .box{font-family:var(--mono);font-weight:700;color:var(--ink-soft);flex:0 0 auto;width:20px;height:20px;border:1.5px solid var(--line);border-radius:4px;display:grid;place-items:center;font-size:12px;margin-top:1px}
+  .choice[aria-pressed="true"] .box{border-color:var(--trace-dk);color:var(--trace-dk)}
+  .choice.reveal-ok{border-color:var(--trace);background:var(--green-bg)}
+  .choice.reveal-bad{border-color:var(--red);background:var(--red-bg)}
+  .hint{font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);margin:-6px 0 12px}
+
+  .canvas-wrap{display:flex;flex-direction:column;gap:12px;align-items:flex-start;margin-bottom:16px}
+  canvas{border:1px solid var(--line);border-radius:8px;background:#fff;touch-action:none;max-width:100%}
+  canvas.click{cursor:crosshair}
+  .placetoggle{display:flex;gap:8px}
+  .ptog{font-family:var(--mono);font-size:12px;padding:7px 11px;border-radius:6px;cursor:pointer;border:1.5px solid var(--line);background:#fff;color:var(--ink-soft)}
+  .ptog[aria-pressed="true"]{border-color:var(--ink);color:var(--ink);font-weight:700}
+  .ptog .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
+  .ptog.ap .dot{background:var(--trace)}
+  .ptog.sp .dot{background:var(--amber)}
+
+  .actions{display:flex;gap:9px;flex-wrap:wrap;padding:14px 18px;border-top:1px solid var(--line);background:#fafbfc}
+  button.act{font-family:var(--sans);font-size:14px;font-weight:600;cursor:pointer;border:1.5px solid var(--ink);border-radius:7px;padding:9px 16px;transition:.12s}
+  .act.primary{background:var(--ink);color:#fff}
+  .act.primary:hover{background:#000}
+  .act.ghost{background:transparent;color:var(--ink)}
+  .act.ghost:hover{background:#eef1f4}
+  .act.amber{border-color:var(--amber);color:var(--amber)}
+  .act.amber:hover{background:var(--amber-bg)}
+  .act:disabled{opacity:.4;cursor:not-allowed}
+
+  .solution{display:none;border-top:1px solid var(--line);padding:18px;background:#fbfcfd}
+  .solution.show{display:block}
+  .solution h3{margin:0 0 12px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+  .steps{display:flex;flex-direction:column;gap:9px}
+  .step{display:grid;grid-template-columns:1fr auto;gap:8px 14px;align-items:baseline;font-family:var(--mono);font-size:13.5px;padding-bottom:9px;border-bottom:1px dashed var(--line)}
+  .step:last-child{border-bottom:none;padding-bottom:0}
+  .step .res{font-weight:700;color:var(--trace-dk);white-space:nowrap;text-align:right}
+  .note{margin-top:14px;font-size:13.5px;color:var(--ink-soft);font-family:var(--sans);border-left:3px solid var(--amber);padding:4px 0 4px 12px}
+  .foot{margin-top:22px;font-size:12px;color:var(--ink-soft);font-family:var(--mono);text-align:center}
+  sub{font-size:.72em}
+  @media(max-width:560px){
+    .brand h1{font-size:22px}
+    .cell{width:110px}
+    .step{grid-template-columns:1fr}
+    .step .res{text-align:left}
+  }
+</style>
+<!-- thema-b2 --><link rel="stylesheet" href="thema.css?v=2"><style id="thema-b2">
+:root{--paper:var(--b2-grund);--panel:var(--b2-schirm);--ink:var(--b2-text);--ink-soft:var(--b2-leise);--soft:var(--b2-leise);
+  --line:var(--b2-raster);--grid:#2c3841;--trace:#7bd389;--trace-dk:#7bd389;--teal:#3fc1d6;--green:#7bd389;
+  --amber:#f4c430;--amber-bg:#3a3420;--red:#ff7b72;--red-bg:#3a2526;--green-bg:#203a2b;--sans:var(--b2-sans)}
+body{font-family:var(--b2-sans)}
+canvas{background:#fff;border-radius:4px}
+input,select,textarea{background:var(--b2-eingabe);color:var(--b2-text);border-color:#5d6f7c}
+.cat[aria-pressed="true"],.act.primary,.primary{background:var(--b2-text);border-color:var(--b2-text);color:#1e262d}
+.readout{background:#11161a;box-shadow:inset 0 0 0 1px var(--b2-raster)}
+.chip,.prompt code{background:var(--b2-eingabe);color:var(--b2-text)}
+.cell,.choice,.ptog,.opt,.btn{background:var(--b2-eingabe);color:var(--b2-text)}
+.opt .kasten{background:var(--b2-grund)}
+.opt[aria-pressed="true"]{background:#1d3640}
+.actions,.solution{background:#1a2127}
+.act.ghost:hover{background:#2b3640}
+.btn.primaer{background:#7bd389;border-color:#7bd389;color:#1e262d}
+.feedback.schlecht,.fehlerliste .fitem{border-color:#6b3a3a}
+a[href*="index.html"]:not(.kanal-leiste a){display:none}
+/* Einheitliche Bausteine */
+:root{--ch:#3fc1d6}
+.eyebrow{display:none!important}
+.cat{font:500 14px/1.3 var(--b2-sans)!important;background:var(--b2-eingabe)!important;color:var(--b2-text)!important;border:1px solid var(--b2-raster)!important;border-radius:5px!important;padding:6px 11px!important;box-shadow:none!important}
+.cat:hover{border-color:var(--ch)!important}
+.cat[aria-pressed="true"],.cat.rng[aria-pressed="true"]{background:var(--ch)!important;border-color:var(--ch)!important;color:#1e262d!important;font-weight:600!important}
+.card{background:var(--b2-schirm)!important;border:1px solid var(--b2-raster)!important;border-radius:6px!important;box-shadow:none!important}
+.card .head .tag{font:600 20px/1.2 var(--b2-kond)!important;color:var(--ch)!important}
+.card .head .pts,.card .head .fortschritt,.foot,footer{font:500 14px/1.3 var(--b2-sans)!important;color:var(--b2-leise)!important}
+button.act,.act,.btn{font:500 15px/1.2 var(--b2-sans)!important;background:var(--b2-eingabe)!important;color:var(--b2-text)!important;border:1px solid #5d6f7c!important;border-radius:6px!important;padding:8px 14px!important;box-shadow:none!important;filter:none!important}
+button.act,.act,.btn:hover{border-color:var(--b2-text)!important}
+button.act.primary,.act.primary,.btn.primaer{background:var(--ch)!important;border-color:var(--ch)!important;color:#14202a!important;font-weight:600!important}
+.act.amber{color:var(--amber)!important}
+.readout .rlabel{font:500 13px var(--b2-sans)!important;color:var(--b2-leise)!important}
+.readout .rval{font:700 22px var(--b2-kond)!important;color:#7bd389!important}
+.chip{font-variant-numeric:tabular-nums}
+.choices.bilder{flex-direction:row;flex-wrap:wrap}
+.choices.bilder .choice{flex:0 1 auto;align-items:center}
+select.cell.sel{width:250px;text-align:left}
+.canvas-wrap svg{max-width:100%}
+</style><!-- /thema-b2 -->
+</head>
+<body>
+<!-- thema-b2 --><nav class="kanal-leiste" style="--ch:#3fc1d6"><a href="../index.html">Zur Studiensammlung</a><span class="kanal-marke"><b>CH2</b>Elektronik</span></nav><!-- /thema-b2 -->
+
+
+
+
+
+
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <p class="eyebrow">HTWK Leipzig · Elektronik Praktikum</p>
+      <h1>Antestat-Trainer V3</h1>
+      <p class="sub">Operationsverstärker — Aufgaben mit frischen Zahlen, beliebig oft. Im OPAL heißt der Test „V4 Antestat“.</p>
+    </div>
+    <div class="readout">
+      <span class="rlabel">Richtig / Versuche</span>
+      <span class="rval" id="score">0<small> / 0</small></span>
+    </div>
+  </header>
+
+  <nav id="nav"></nav>
+
+  <div class="card">
+    <div class="head">
+      <span class="tag" id="cardTag">—</span>
+      <span class="pts" id="cardStreak">Serie: 0</span>
+    </div>
+    <div class="body" id="cardBody"></div>
+    <div class="actions">
+      <button class="act primary" id="btnCheck">Prüfen</button>
+      <button class="act amber" id="btnSolve">Lösung zeigen</button>
+      <button class="act ghost" id="btnNext">Neue Aufgabe</button>
+    </div>
+    <div class="solution" id="solution"></div>
+  </div>
+
+  <p class="foot">Eingabe mit Komma oder Punkt · Toleranz ±1 % · Ergebnisse auf zwei Kommastellen wie im Antestat</p>
+</div>
+
+<script>
+/* ============================================================
+   Hilfsfunktionen
+   ============================================================ */
+const $  = s => document.querySelector(s);
+const el = (t,c,html)=>{const e=document.createElement(t); if(c)e.className=c; if(html!=null)e.innerHTML=html; return e;};
+const rint = (a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const pick = arr=>arr[Math.floor(Math.random()*arr.length)];
+const fmtDE = (x,d=2)=>x.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d});
+const parseNum = s => parseFloat(String(s).trim().replace(/\s/g,'').replace(',','.'));
+function check(user,target,absFloor){
+  if(!isFinite(user)) return false;
+  if(Math.abs(user-target)<=absFloor) return true;
+  if(target===0) return false;
+  return Math.abs(user-target)/Math.abs(target)<=0.01;
+}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const S = s => s.replace(/_([A-Za-zü0-9,]+)/g,'<sub>$1</sub>');
+const lg = x=>Math.log10(x);
+function fmtHz(f){ return f>=1e6? fmtDE(f/1e6,2)+' MHz' : f>=1e3? fmtDE(f/1e3,2)+' kHz' : fmtDE(f,2)+' Hz'; }
+function fmtOhm(r){ return r>=1e6? fmtDE(r/1e6,r%1e6?2:0)+' MΩ' : r>=1e3? fmtDE(r/1e3,r%1e3?1:0)+' kΩ' : r+' Ω'; }
+function mc(tag,pts,prompt,opts,multi,note){ return {tag,pts,type:'mc',multi:!!multi,prompt,choices:shuffle(opts),note}; }
+
+/* ============================================================
+   Schaltbilder als SVG (für „Schaltung erkennen“)
+   ============================================================ */
+const INK='#1a2024';
+function svgWrap(inner,h){ return `<svg viewBox="0 0 262 ${h||150}" width="262" height="${h||150}" style="background:#fff;border-radius:4px;display:block" stroke="${INK}" stroke-width="2" fill="none" font-family="Barlow,system-ui,sans-serif" font-size="13">${inner}</svg>`; }
+const L=(pts)=>`<polyline points="${pts}"/>`;
+const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="3" fill="${INK}"/>`;
+const term=(x,y,t,right)=>`<circle cx="${x}" cy="${y}" r="3.5" fill="#fff"/><text x="${right?x+7:x-8}" y="${y+4}" stroke="none" fill="${INK}" text-anchor="${right?'start':'end'}">${t}</text>`;
+const resH=(x,y,t)=>`<rect x="${x}" y="${y-6}" width="34" height="12" fill="#fff"/><text x="${x+17}" y="${y-10}" stroke="none" fill="${INK}" text-anchor="middle">${t}</text>`;
+const resV=(x,y,t)=>`<rect x="${x-6}" y="${y}" width="12" height="30" fill="#fff"/><text x="${x+10}" y="${y+19}" stroke="none" fill="${INK}">${t}</text>`;
+const gnd=(x,y)=>`<line x1="${x-9}" y1="${y}" x2="${x+9}" y2="${y}"/><line x1="${x-5}" y1="${y+4}" x2="${x+5}" y2="${y+4}"/><line x1="${x-2}" y1="${y+8}" x2="${x+2}" y2="${y+8}"/>`;
+function opamp(topSign){ // Dreieck, oberer Eingang y=55, unterer y=95, Ausgang (170,75)
+  const bot = topSign==='+'?'−':'+';
+  return `<polygon points="100,35 100,115 170,75" fill="#fff"/>`+
+    `<text x="105" y="60" stroke="none" fill="${INK}" font-size="16">${topSign}</text><text x="105" y="100" stroke="none" fill="${INK}" font-size="16">${bot}</text>`;
+}
+const OUT = L('170,75 225,75')+dot(205,75)+term(228,75,'U<tspan baseline-shift="sub" font-size="10">a</tspan>',true);
+const UE  = y=>`<circle cx="21" cy="${y}" r="3.5" fill="#fff"/><text x="14" y="${y-9}" stroke="none" fill="${INK}">U<tspan baseline-shift="sub" font-size="10">e</tspan></text>`;
+const SCH = {
+  folger:   ()=>svgWrap(opamp('+')+UE(55)+L('21,55 100,55')+L('205,75 205,135 80,135 80,95 100,95')+OUT),
+  kurz:     ()=>svgWrap(opamp('+')+UE(55)+L('21,55 100,55')+dot(60,55)+L('60,55 60,95 100,95')+OUT),
+  mitkopp:  ()=>svgWrap(opamp('−')+UE(55)+L('21,55 100,55')+L('205,75 205,135 80,135 80,95 100,95')+OUT),
+  invert:   ()=>svgWrap(opamp('−')+UE(55)+L('21,55 40,55')+resH(40,55,'R₁')+L('74,55 100,55')+dot(85,55)+L('85,55 85,18 125,18')+resH(125,18,'R₂')+L('159,18 205,18 205,75')+L('100,95 85,95 85,125')+gnd(85,125)+OUT),
+  schmitt:  ()=>svgWrap(opamp('+')+UE(55)+L('21,55 40,55')+resH(40,55,'R₁')+L('74,55 100,55')+dot(85,55)+L('85,55 85,18 125,18')+resH(125,18,'R₂')+L('159,18 205,18 205,75')+L('100,95 85,95 85,125')+gnd(85,125)+OUT),
+  nichtinv: ()=>svgWrap(opamp('+')+UE(55)+L('21,55 100,55')+L('205,75 205,85')+resV(205,85,'R₁')+L('205,115 205,128')+dot(205,128)+resV(205,128,'R₂')+L('205,158 205,166')+gnd(205,166)+L('205,128 80,128 80,95 100,95')+OUT,185),
+};
+const SCHNAME = {folger:'Spannungsfolger',kurz:'beide Eingänge an U_e (keine Rückführung)',mitkopp:'Ausgang auf den +-Eingang (Mitkopplung)',
+  invert:'invertierender Verstärker',schmitt:'Rückführung auf + (Schmitt-Trigger)',nichtinv:'nichtinvertierender Verstärker'};
+
+/* ============================================================
+   Rechenaufgaben
+   ============================================================ */
+
+// Komparator: nötige Differenzspannung (OPAL Aufgabe 2)
+function genKomparator(){
+  const vdb = pick([40,60,60,80,100]);
+  const UB  = pick([10,12,12,15]);
+  const vD  = Math.pow(10,vdb/20);
+  const UD  = UB/vD*1000; // mV
+  return {
+    tag:'Komparator · Differenzspannung', pts:'1 Punkt',
+    prompt:`Ein OPV mit <b>v<sub>D</sub> = ${vdb} dB</b> und einer Betriebsspannung von <b>±${UB} V</b> wird als Komparator eingesetzt. Welche Differenzeingangsspannung U<sub>D</sub> ist nötig, damit der Komparator seine maximale Ausgangsspannung U<sub>a,max</sub> = U<sub>B</sub> erreicht? Auf zwei Kommastellen runden.`,
+    given:[['v_D',vdb+' dB'],['U_B','±'+UB+' V']],
+    fields:[{key:'UD',label:'U<sub>D</sub>',unit:'mV',target:UD,abs:0.006,dec:2}],
+    solve:()=>[
+      {lhs:`v_D = 10^(${vdb}/20)`, res:fmtDE(vD,0)},
+      {lhs:`Ohne Gegenkopplung gilt U_a = v_D · U_D → U_D = U_a,max / v_D = ${UB} V / ${fmtDE(vD,0)}`, res:fmtDE(UD,2)+' mV'},
+    ],
+    note:'dB in einen Faktor umrechnen: v = 10^(v_dB/20), weil es ein Spannungsverhältnis ist. Je größer v_D, desto kleiner die nötige Differenzspannung. Deshalb kippt ein Komparator schon bei winzigen Unterschieden zwischen U_P und U_N.'
+  };
+}
+
+// Markante Punkte des Amplitudengangs (OPAL Aufgabe 5a)
+function genMarkant(){
+  const fT  = pick([1e6,1e6,1e7,1e7,1e8]);
+  const exp = pick([4,4,5,5,6]);
+  const vD  = Math.pow(10,exp);
+  const vdb = 20*exp;
+  const fg  = fT/vD;
+  const fig = (cv,reveal)=>drawBode(cv,{vdb,fg,fT},reveal);
+  return {
+    tag:'Frequenzgang · markante Punkte', pts:'2 Punkte',
+    prompt:`Bestimme die markanten Punkte zur Konstruktion des Amplitudenfrequenzganges eines kompensierten OPV. Bekannt sind die <b>Transitfrequenz f<sub>T</sub> = ${fmtHz(fT)}</b> und die <b>Niederfrequenzverstärkung v<sub>D</sub> = 10<sup>${exp}</sup></b>. Im OPAL-Test werden diese Punkte im Diagramm angeklickt.`,
+    given:[['f_T',fmtHz(fT)],['v_D','10^'+exp]],
+    fields:[
+      {key:'vdb',label:'v<sub>D</sub>',unit:'dB',target:vdb,abs:0.05,dec:0},
+      {key:'fg', label:'f<sub>g</sub>',unit:'Hz',target:fg, abs:0.05,dec:0},
+      {key:'fT0',label:'|v| bei f<sub>T</sub>',unit:'dB',target:0,abs:0.05,dec:0},
+    ],
+    figure:cv=>fig(cv,false), figureReveal:cv=>fig(cv,true),
+    solve:()=>[
+      {lhs:`Niederfrequenzverstärkung: 20 · lg(10^${exp})`, res:vdb+' dB'},
+      {lhs:`Grenzfrequenz (Knick): f_g = f_T / v_D = ${fmtHz(fT)} / 10^${exp}`, res:fmtHz(fg)},
+      {lhs:`Transitfrequenz: dort ist |v| = 1`, res:'0 dB bei '+fmtHz(fT)},
+      {lhs:`Dazwischen fällt die Kurve mit −20 dB/Dekade (${exp} Dekaden für ${vdb} dB)`, res:''},
+    ],
+    note:'Die drei Punkte, die OPAL sehen will: waagerechte Linie bei v_D (in dB), der Knick bei f_g und der Nulldurchgang bei f_T. Kontrolle: Von f_g bis f_T müssen es genau so viele Dekaden sein, wie v_D Zehnerpotenzen hat.'
+  };
+}
+function drawBode(cv,o,reveal){
+  const c=cv.getContext('2d'), W=cv.width, H=cv.height;
+  c.clearRect(0,0,W,H); c.fillStyle='#fff'; c.fillRect(0,0,W,H);
+  const x0=52,x1=W-20,y0=H-34,y1=14, dmax=8, vmax=140;
+  const X=f=>x0+(lg(f)/dmax)*(x1-x0), Y=v=>y0-(v/vmax)*(y0-y1);
+  c.strokeStyle='#d4dbe2'; c.lineWidth=1; c.font='12px Barlow, system-ui, sans-serif'; c.fillStyle='#55606a';
+  for(let d=0; d<=dmax; d++){c.beginPath();c.moveTo(X(Math.pow(10,d)),y0);c.lineTo(X(Math.pow(10,d)),y1);c.stroke();c.fillText('10'+['⁰','¹','²','³','⁴','⁵','⁶','⁷','⁸'][d],X(Math.pow(10,d))-8,y0+18);}
+  for(let v=0; v<=vmax; v+=20){c.beginPath();c.moveTo(x0,Y(v));c.lineTo(x1,Y(v));c.stroke();c.fillText(v,x0-26,Y(v)+4);}
+  c.fillText('|v| in dB',x0+6,y1+12); c.fillText('f in Hz',x1-40,y0-6);
+  c.strokeStyle='#1a2024'; c.lineWidth=1.5; c.beginPath(); c.moveTo(x0,y1); c.lineTo(x0,y0); c.lineTo(x1,y0); c.stroke();
+  if(!reveal) return;
+  c.strokeStyle='#0f7c44'; c.lineWidth=2.5; c.beginPath();
+  c.moveTo(X(1),Y(o.vdb)); c.lineTo(X(o.fg),Y(o.vdb)); c.lineTo(X(o.fT),Y(0)); c.lineTo(X(Math.min(o.fT*10,1e8)),Y(-20)<y0?Y(-20):y0); c.stroke();
+  const mk=(x,y,t,dy)=>{c.fillStyle='#d6453d';c.beginPath();c.arc(x,y,5,0,7);c.fill();c.fillText(t,x+8,y+(dy||-8));};
+  mk(X(1),Y(o.vdb),'vD = '+o.vdb+' dB',18); mk(X(o.fg),Y(o.vdb),'fg'); mk(X(o.fT),Y(0),'fT');
+}
+
+// Nichtinvertierender Verstärker: v_u und f_g (OPAL Aufgabe 5b)
+function genVuFg(){
+  const fT  = pick([1e6,1e6,1e7]);
+  const vD  = pick([1e4,1e5,1e5]);
+  const R1  = rint(100,500)*1000;
+  const R2  = pick([150,180,220,250,330,470,560,680,820,1000,1200,1500,1800,2200]);
+  const vu  = 1+R1/R2;
+  const fg  = fT/vu;
+  const vex = 1/(1/vD + R2/(R1+R2));
+  return {
+    tag:'Nichtinvertierend · v_u und f_g', pts:'2 Punkte',
+    prompt:`Gegeben ist ein <b>nichtinvertierender Verstärker</b> (R<sub>1</sub> in der Rückführung, R<sub>2</sub> nach Masse). Der OPV ist durch seinen Amplitudenfrequenzgang charakterisiert: <b>f<sub>T</sub> = ${fmtHz(fT)}</b>, Niederfrequenzverstärkung <b>v<sub>D</sub> = ${fmtDE(vD,0)}</b>. Berechne die Spannungsverstärkung v<sub>u</sub> und die Grenzfrequenz f<sub>g</sub> auf zwei Kommastellen.`,
+    given:[['R_1',fmtOhm(R1)],['R_2',fmtOhm(R2)],['f_T',fmtHz(fT)],['v_D',fmtDE(vD,0)]],
+    fields:[
+      {key:'vu',label:'v<sub>u</sub>',unit:'',  target:vu,alt:vex,abs:0.006,dec:2},
+      {key:'fg',label:'f<sub>g</sub>',unit:'Hz',target:fg,alt:fT/vex,abs:0.006,dec:2},
+    ],
+    solve:()=>[
+      {lhs:`v_u = 1 + R_1/R_2 = 1 + ${fmtOhm(R1)} / ${fmtOhm(R2)}`, res:fmtDE(vu,2)},
+      {lhs:`Verstärkungs-Bandbreite-Produkt bleibt konstant: v_u · f_g = f_T`, res:''},
+      {lhs:`f_g = f_T / v_u = ${fmtDE(fT,0)} Hz / ${fmtDE(vu,2)}`, res:fmtDE(fg,2)+' Hz'},
+    ],
+    note:`Vorlesung Kap. 6: f_B = f_1 · v_D0 / (1 + R_1/R_2) = f_T / v_u. v_D wird für v_u nicht gebraucht, solange v_D ≫ v_u. Mit endlichem v_D wäre v_u = 1/(1/v_D + R_2/(R_1+R_2)) = ${fmtDE(vex,2)}. Der Trainer akzeptiert beide Werte, welchen OPAL erwartet, ist nicht ganz sicher. Achte auf die Benennung: Hier liegt R_1 in der Rückführung.`
+  };
+}
+
+// Invertierender Verstärker
+function genInvert(){
+  const R1 = pick([1,2.2,4.7,10,10,22])*1000;
+  const k  = pick([2,5,10,10,20,47,100]);
+  const R2 = R1*k;
+  const UE = pick([0.05,0.1,0.2,0.5,1]);
+  const vu = -R2/R1;
+  return {
+    tag:'Invertierender Verstärker', pts:'1 Punkt',
+    prompt:`Ein invertierender Verstärker hat den Eingangswiderstand R<sub>1</sub> und den Rückführwiderstand R<sub>2</sub>. Berechne v<sub>u</sub>, |v<sub>u</sub>| in dB und U<sub>a</sub> für U<sub>e</sub> = ${fmtDE(UE*1000,0)} mV (idealer OPV).`,
+    given:[['R_1',fmtOhm(R1)],['R_2',fmtOhm(R2)],['U_e',fmtDE(UE*1000,0)+' mV']],
+    fields:[
+      {key:'vu',label:'v<sub>u</sub>',unit:'',target:vu,abs:0.006,dec:2},
+      {key:'vdb',label:'|v<sub>u</sub>|',unit:'dB',target:20*lg(-vu),abs:0.006,dec:2},
+      {key:'ua',label:'U<sub>a</sub>',unit:'V',target:vu*UE,abs:0.006,dec:2},
+    ],
+    solve:()=>[
+      {lhs:`N ist virtuelle Masse (U_D = 0) → I_e = U_e/R_1 fließt komplett über R_2 (I_N = 0)`, res:''},
+      {lhs:`v_u = −R_2/R_1 = −${fmtOhm(R2)} / ${fmtOhm(R1)}`, res:fmtDE(vu,2)},
+      {lhs:`|v_u| in dB = 20 · lg(${fmtDE(-vu,0)})`, res:fmtDE(20*lg(-vu),2)+' dB'},
+      {lhs:`U_a = v_u · U_e`, res:fmtDE(vu*UE,2)+' V'},
+    ],
+    note:'Das Minus kommt aus der Stromrichtung: Der Strom fließt von N (0 V) über R_2 zum Ausgang, der Ausgang liegt also unter 0 V. dB nur vom Betrag bilden.'
+  };
+}
+
+// Offsetfehler am Ausgang (HA 3.1.1 c)
+function genOffset(){
+  const inv = Math.random()<.5;
+  const Rr = pick([100e3,220e3,470e3,1e6,1e6]);
+  const Rm = pick([1e3,2.2e3,4.7e3,10e3,10e3]);
+  const Uos= pick([0.5,1,1,2,5]);
+  const da = Uos*(1+Rr/Rm);
+  return {
+    tag:'Offsetspannung am Ausgang', pts:'1 Punkt',
+    prompt:`Ein <b>${inv?'invertierender':'nichtinvertierender'}</b> Verstärker mit R<sub>Rück</sub> = ${fmtOhm(Rr)} und ${inv?'R<sub>Ein</sub>':'R<sub>Masse</sub>'} = ${fmtOhm(Rm)} wird mit U<sub>e</sub> = 0 betrieben. Der OPV hat die Offsetspannung U<sub>OS</sub> = ${fmtDE(Uos,1)} mV. Wie groß ist der Fehler ΔU<sub>a</sub> am Ausgang?`,
+    given:[['R_Rück',fmtOhm(Rr)],[inv?'R_Ein':'R_Masse',fmtOhm(Rm)],['U_OS',fmtDE(Uos,1)+' mV']],
+    fields:[{key:'da',label:'ΔU<sub>a</sub>',unit:'mV',target:da,abs:0.006,dec:2}],
+    solve:()=>[
+      {lhs:`U_OS als Quelle in Reihe vor dem P-Eingang, U_e = 0 (Überlagerung)`, res:''},
+      {lhs:`Gegenkopplung → U_N = U_P = U_OS`, res:''},
+      {lhs:`ΔU_a = U_OS · (1 + R_Rück/${inv?'R_Ein':'R_Masse'}) = ${fmtDE(Uos,1)} mV · ${fmtDE(1+Rr/Rm,2)}`, res:fmtDE(da,2)+' mV'},
+    ],
+    note:'Der Offset wirkt immer wie eine Quelle am P-Eingang und wird deshalb mit der „nichtinvertierenden“ Verstärkung 1 + R_Rück/R_Ein verstärkt, egal wo das Nutzsignal eingespeist wird. Beim invertierenden Verstärker ist der Fehler relativ zum Signal deshalb etwas größer.'
+  };
+}
+
+// Slew-Rate
+function genSlew(){
+  if(Math.random()<.5){
+    const SR = pick([0.5,0.5,1,13]);
+    const Uh = pick([1,2,5,7,10]);
+    const f  = SR*1e6/(2*Math.PI*Uh);
+    return {
+      tag:'Slew-Rate · größte Frequenz', pts:'1 Punkt',
+      prompt:`Ein OPV hat die Slew-Rate SR = ${fmtDE(SR,1)} V/µs. Bis zu welcher Frequenz kann er einen Sinus mit der Amplitude Û<sub>a</sub> = ${Uh} V unverzerrt ausgeben?`,
+      given:[['SR',fmtDE(SR,1)+' V/µs'],['Û_a',Uh+' V']],
+      fields:[{key:'f',label:'f<sub>max</sub>',unit:'kHz',target:f/1000,abs:0.006,dec:2}],
+      solve:()=>[
+        {lhs:`Größte Steigung eines Sinus im Nulldurchgang: dU/dt = 2π · f · Û`, res:''},
+        {lhs:`Bedingung SR ≥ 2π · f · Û → f ≤ SR / (2π · Û) = ${fmtDE(SR,1)}·10⁶ V/s / (2π · ${Uh} V)`, res:fmtDE(f/1000,2)+' kHz'},
+      ],
+      note:'Darüber wird aus dem Sinus ein Dreieck: Der Ausgang kann sich nicht schneller ändern als SR. Großes Signal und hohe Frequenz zusammen sind das Problem, nicht eins allein.'
+    };
+  }
+  const dU = pick([4,6,8,8,10]), dt = pick([8,12,16,20,24]);
+  return {
+    tag:'Slew-Rate · aus Oszillogramm', pts:'1 Punkt',
+    prompt:`Am Spannungsfolger wird ein Rechteck angelegt. Am Ausgang liest du an der steigenden Flanke ΔU<sub>a</sub> = ${dU} V in Δt = ${dt} µs ab. Wie groß ist die Slew-Rate?`,
+    given:[['ΔU_a',dU+' V'],['Δt',dt+' µs']],
+    fields:[{key:'sr',label:'SR',unit:'V/µs',target:dU/dt,abs:0.006,dec:2}],
+    solve:()=>[{lhs:`SR = ΔU_a / Δt = ${dU} V / ${dt} µs`, res:fmtDE(dU/dt,2)+' V/µs'}],
+    note:'Gemessen wird beim Spannungsfolger (v_u = 1, maximale Gegenkopplung), so steht es auch im Datenblatt. Die Flanke ist eine Rampe, weil intern ein Kondensator mit begrenztem Strom umgeladen wird.'
+  };
+}
+
+// Addierer
+function genAddierer(){
+  const R  = pick([10e3,10e3,22e3,47e3]);
+  const RR = R*pick([1,1,2,0.5]);
+  const U1 = pick([1,2,3,4,-2]), U2 = pick([2,3,5,-1,4]);
+  const Ua = -(RR/R)*(U1+U2);
+  const sat = Math.abs(Ua)>14;
+  return {
+    tag:'Addierer', pts:'1 Punkt',
+    prompt:`Invertierender Addierer mit R<sub>1</sub> = R<sub>2</sub> = ${fmtOhm(R)} und R<sub>R</sub> = ${fmtOhm(RR)}, Versorgung ±15 V (Begrenzung bei etwa ±14 V). Berechne die Gewichte k und U<sub>a</sub> für U<sub>1</sub> = ${U1} V und U<sub>2</sub> = ${U2} V.`,
+    given:[['R_1 = R_2',fmtOhm(R)],['R_R',fmtOhm(RR)],['U_1',U1+' V'],['U_2',U2+' V']],
+    fields:[
+      {key:'k',label:'k<sub>1</sub> = k<sub>2</sub>',unit:'',target:RR/R,abs:0.006,dec:2},
+      {key:'ua',label:'U<sub>a</sub>',unit:'V',target:sat?Math.sign(Ua)*14:Ua,alt:Ua,abs:sat?0.6:0.006,dec:2},
+    ],
+    solve:()=>[
+      {lhs:`N = virtuelle Masse → I_1 = U_1/R_1, I_2 = U_2/R_2, Summe fließt über R_R`, res:''},
+      {lhs:`U_a = −R_R · (U_1/R_1 + U_2/R_2) = −${fmtDE(RR/R,2)} · (${U1} V + ${U2} V)`, res:fmtDE(Ua,2)+' V'+(sat?' → Begrenzung ≈ '+fmtDE(Math.sign(Ua)*14,0)+' V':'')},
+    ],
+    note:'Die Eingänge beeinflussen sich nicht, weil N auf 0 V festgehalten wird. Eine negative Eingangsspannung zählt negativ: Aus der Addition wird eine Subtraktion. Liegt das Ergebnis über ±14 V, gibt der OPV nur die Begrenzung aus.'
+  };
+}
+
+// dB-Umrechnung
+function genDB(){
+  if(Math.random()<.5){
+    const v = pick([10,50,100,101,200,300,1000,1e4,1e5,2e5]);
+    return {tag:'dB-Umrechnung',pts:'0,5 Punkte',
+      prompt:`Rechne die Spannungsverstärkung v = ${fmtDE(v,0)} in dB um.`, given:[['v',fmtDE(v,0)]],
+      fields:[{key:'d',label:'v',unit:'dB',target:20*lg(v),abs:0.006,dec:2}],
+      solve:()=>[{lhs:`v_dB = 20 · lg(${fmtDE(v,0)})`,res:fmtDE(20*lg(v),2)+' dB'}],
+      note:'20 · lg für Spannungen und Ströme, 10 · lg für Leistungen. Merkwerte: 20 dB = 10, 40 dB = 100, 60 dB = 1000, 6 dB ≈ 2.'};
+  }
+  const d = pick([20,26,34,40,46,60,80,100,106]);
+  return {tag:'dB-Umrechnung',pts:'0,5 Punkte',
+    prompt:`Welche Spannungsverstärkung (Faktor) entspricht ${d} dB?`, given:[['v_dB',d+' dB']],
+    fields:[{key:'v',label:'v',unit:'',target:Math.pow(10,d/20),abs:0.006,dec:2}],
+    solve:()=>[{lhs:`v = 10^(${d}/20)`,res:fmtDE(Math.pow(10,d/20),2)}],
+    note:'Umkehrung von v_dB = 20 · lg(v).'};
+}
+
+/* ============================================================
+   Schaltung erkennen (OPAL Aufgaben 3 und 4a)
+   ============================================================ */
+function genErkennen(){
+  const T = pick([
+    {ziel:'folger',  frage:'Spannungsfolgerschaltung mit OPV', ab:['kurz','mitkopp']},
+    {ziel:'invert',  frage:'invertierenden Verstärker',         ab:['nichtinv','schmitt','folger']},
+    {ziel:'nichtinv',frage:'nichtinvertierenden Verstärker',    ab:['invert','kurz','schmitt']},
+  ]);
+  const ab = shuffle(T.ab).slice(0,2);
+  const opts = [T.ziel,...ab].map(k=>({t:SCH[k](),ok:k===T.ziel,k}));
+  const q = mc('Schaltung erkennen','1 Punkt',`Welche der gegebenen Schaltungen ist der <b>${T.frage}</b>?`,opts,false,'');
+  q.wide=true;
+  q.note = {
+    folger:'Spannungsfolger: U_e direkt an +, Ausgang ohne Widerstand zurück auf −. Gegenkopplung → U_a = U_N = U_P = U_e, also v = 1. Die anderen: Beide Eingänge an U_e heißt U_D = 0 ohne Rückführung, der Ausgang ist undefiniert. Ausgang auf + ist Mitkopplung, der OPV kippt in die Begrenzung.',
+    invert:'Invertierend: U_e über R_1 an −, R_2 vom Ausgang zurück auf −, + an Masse. Merkmal: Rückführung auf den −-Eingang (Gegenkopplung) und das Signal kommt ebenfalls am − an. Geht die Rückführung auf +, ist es Mitkopplung (Schmitt-Trigger).',
+    nichtinv:'Nichtinvertierend: U_e direkt an +, Spannungsteiler R_1/R_2 am Ausgang, Mittelpunkt auf −. Merkmal: Signal am +, Rückführung über einen Teiler auf −.'
+  }[T.ziel];
+  return q;
+}
+
+/* ============================================================
+   Formeln zuordnen (OPAL Aufgabe 4b)
+   ============================================================ */
+function genZuordnen(){
+  const inv = Math.random()<.6;
+  const rows = inv ? [
+    {f:'I_e = I_R2',ok:'Knotensatz'},
+    {f:'v_u = U_a / U_e = −R_2 / R_1',ok:'Spannungsverstärkung'},
+    {f:'U_R2 = −U_a',ok:'Ausgangsmasche'},
+    {f:'U_e = U_R1',ok:'Eingangsmasche'},
+  ] : [
+    {f:'U_N = U_a · R_2 / (R_1 + R_2)',ok:'Spannungsteiler am Ausgang'},
+    {f:'v_u = U_a / U_e = 1 + R_1 / R_2',ok:'Spannungsverstärkung'},
+    {f:'U_e = U_N',ok:'Eingangsmasche'},
+    {f:'I_R1 = I_R2',ok:'Knotensatz'},
+  ];
+  const opts = ['Spannungsteiler am Ausgang','Spannungsverstärkung','Ausgangsmasche','Knotensatz','Eingangsmasche'];
+  return {
+    tag:'Formeln zuordnen', pts:'2 Punkte', type:'match',
+    prompt:`Gegeben ist die Schaltung des <b>${inv?'invertierenden':'nichtinvertierenden'}</b> Verstärkers. Ordne unter Annahme eines idealen Verstärkers (U<sub>D</sub> = 0, I<sub>N</sub> = I<sub>P</sub> = 0, v<sub>D</sub> → ∞) die Formeln den richtigen Ausdrücken zu. Ein Begriff bleibt übrig.`,
+    figureSvg: inv?SCH.invert():SCH.nichtinv(),
+    rows:shuffle(rows), options:opts,
+    note: inv
+      ? 'Knotensatz am N-Knoten: Alles, was über R_1 kommt, fließt über R_2 weiter (I_N = 0). Eingangsmasche: U_e − U_R1 − U_D = 0 mit U_D = 0. Ausgangsmasche: U_R2 + U_a + U_D = 0, also U_R2 = −U_a. Den „Spannungsteiler am Ausgang“ gibt es nur beim nichtinvertierenden Verstärker.'
+      : 'Spannungsteiler: Durch R_1 und R_2 fließt derselbe Strom (I_N = 0), U_N ist der Teil über R_2. Eingangsmasche: U_e − U_D − U_N = 0 mit U_D = 0. Eine „Ausgangsmasche“ mit U_R2 = −U_a gehört zum invertierenden Verstärker.'
+  };
+}
+
+/* ============================================================
+   Konzeptfragen
+   ============================================================ */
+const AUFBAU = ['Differenzverstärker','Hauptverstärkerstufe','Endstufe'];
+function permutations(a){ if(a.length<2) return [a]; return a.flatMap((x,i)=>permutations([...a.slice(0,i),...a.slice(i+1)]).map(p=>[x,...p])); }
+const KONZEPT = [
+  ()=>{const ps=shuffle(permutations(AUFBAU)).filter(p=>p.join()!==AUFBAU.join()).slice(0,3);
+    return mc('Konzept · Aufbau des OPV','1 Punkt','Ein OPV ist aus 3 funktionellen Teilen aufgebaut. Welche Reihenfolge (vom Eingang zum Ausgang) ist richtig?',
+      [{t:AUFBAU.join(' → '),ok:true},...ps.map(p=>({t:p.join(' → '),ok:false}))],false,
+      'Differenzverstärker am Eingang (bildet U_P − U_N, hoher Eingangswiderstand), Hauptverstärkerstufe (hohe Spannungsverstärkung), Endstufe (niederohmiger Ausgang, liefert den Strom).');},
+  ()=>mc('Konzept · Slew-Rate','1 Punkt','Welche Beschreibungen passen zum Begriff <b>Slew-Rate</b>?',
+    [{t:'Gibt an, wie schnell der Ausgang des OPV einer Änderung am Eingang folgen kann',ok:true},
+     {t:'Anstiegs-/Abstiegsgeschwindigkeit eines OPV',ok:true},
+     {t:'Ist die Systemantwort auf einen Sprung',ok:false},
+     {t:'Verstärkung des Operationsverstärkers',ok:false}],true,
+    'SR = dU_a/dt|max, die größte Änderungsgeschwindigkeit der Ausgangsspannung. Die Sprungantwort ist der ganze Kurvenverlauf, die Slew-Rate nur dessen maximale Steigung. Im OPAL-Test gibt es zusätzlich „Dynamik eines Systems“: zu allgemein, im Zweifel nicht ankreuzen.'),
+  ()=>mc('Konzept · idealer OPV','1 Punkt','Welche Eigenschaften hat ein <b>idealer</b> OPV?',
+    [{t:S('v_D → ∞'),ok:true},{t:S('I_P = I_N = 0 (unendlicher Eingangswiderstand)'),ok:true},{t:'Ausgangswiderstand 0',ok:true},
+     {t:S('U_D = 0 auch ohne Gegenkopplung'),ok:false},{t:'Ausgangswiderstand unendlich',ok:false}],true,
+    'U_D = 0 folgt erst aus v_D → ∞ ZUSAMMEN mit einer Gegenkopplung. Ohne Gegenkopplung (Komparator) ist U_D gerade nicht null, der Ausgang läuft in die Begrenzung.'),
+  ()=>mc('Konzept · Gegen- oder Mitkopplung','1 Punkt','Woran erkennst du eine <b>Gegenkopplung</b>?',
+    [{t:'Rückführung vom Ausgang auf den −-Eingang',ok:true},{t:'Rückführung vom Ausgang auf den +-Eingang',ok:false},{t:'Gar keine Rückführung',ok:false}],false,
+    'Gegenkopplung (auf −) wirkt einer Änderung entgegen und stabilisiert: Verstärker. Mitkopplung (auf +) verstärkt die Änderung: Schmitt-Trigger mit Hysterese. Keine Rückführung: Komparator.'),
+  ()=>mc('Konzept · Spannungsfolger','1 Punkt','Wozu benutzt man einen <b>Spannungsfolger</b>?',
+    [{t:'Als Impedanzwandler: Quelle hochohmig entkoppeln, Last niederohmig treiben',ok:true},{t:'Zur Messung der Slew-Rate (v_u = 1)'.replace('v_u','v<sub>u</sub>'),ok:true},{t:'Um die Spannung zu verdoppeln',ok:false},{t:'Um das Signal zu invertieren',ok:false}],true,
+    'v = 1, also keine Spannungsverstärkung, aber Stromverstärkung. Eingang praktisch stromlos, Ausgang belastbar. Bei maximaler Gegenkopplung misst man die Slew-Rate.'),
+  ()=>mc('Konzept · Verstärkungs-Bandbreite-Produkt','1 Punkt','Ein Verstärker mit v<sub>u</sub> = 100 hat f<sub>g</sub> = 10 kHz. Was passiert mit f<sub>g</sub>, wenn man v<sub>u</sub> auf 10 verringert (gleicher OPV)?',
+    [{t:'f_g steigt auf 100 kHz'.replace('f_g','f<sub>g</sub>'),ok:true},{t:'f_g sinkt auf 1 kHz'.replace('f_g','f<sub>g</sub>'),ok:false},{t:'f_g bleibt gleich'.replace('f_g','f<sub>g</sub>'),ok:false}],false,
+    'v_u · f_g = f_T = konstant (hier 1 MHz). Weniger Verstärkung bringt mehr Bandbreite.'),
+  ()=>mc('Konzept · Komparator','1 Punkt','Was gilt für einen OPV als <b>Komparator</b> (ohne Rückführung)?',
+    [{t:S('U_a = +U_sat, wenn U_P > U_N'),ok:true},{t:S('U_a = −U_sat, wenn U_P < U_N'),ok:true},{t:S('U_P = U_N'),ok:false},{t:S('U_a = v_D · U_e im ganzen Bereich'),ok:false}],true,
+    'Ohne Gegenkopplung gilt U_P = U_N nicht. Wegen der riesigen Leerlaufverstärkung reicht ein winziger Unterschied, um den Ausgang in die Begrenzung zu treiben: zwei Zustände.'),
+];
+
+/* Registry */
+const GENS = {
+  konzept:  {name:'Aufbau & Konzept',    fn:()=>pick(KONZEPT)()},
+  erkennen: {name:'Schaltung erkennen',  fn:genErkennen},
+  zuordnen: {name:'Formeln zuordnen',    fn:genZuordnen},
+  komp:     {name:'Komparator',          fn:genKomparator},
+  markant:  {name:'Frequenzgang',        fn:genMarkant},
+  vufg:     {name:'v_u & f_g',           fn:genVuFg},
+  invert:   {name:'Invertierend',        fn:genInvert},
+  slew:     {name:'Slew-Rate',           fn:genSlew},
+  offset:   {name:'Offset',              fn:genOffset},
+  add:      {name:'Addierer',            fn:genAddierer},
+  db:       {name:'dB',                  fn:genDB},
+};
+const ALL = Object.keys(GENS);
+
+/* ============================================================
+   Zustand + UI
+   ============================================================ */
+let state={cat:'random', q:null, answered:false, score:{ok:0,n:0}, streak:0};
+
+function buildNav(){
+  const nav=$('#nav');
+  const rng=el('button','cat rng','🎲 Zufall'); rng.dataset.cat='random'; nav.appendChild(rng);
+  ALL.forEach(k=>{const b=el('button','cat',S(GENS[k].name)); b.dataset.cat=k; nav.appendChild(b);});
+  nav.addEventListener('click',e=>{const b=e.target.closest('.cat'); if(!b)return; state.cat=b.dataset.cat; syncNav(); newQuestion();});
+  syncNav();
+}
+function syncNav(){document.querySelectorAll('.cat').forEach(b=>b.setAttribute('aria-pressed', b.dataset.cat===state.cat));}
+
+function newQuestion(){
+  const key = state.cat==='random' ? pick(ALL) : state.cat;
+  state.q = GENS[key].fn(); state.q._key=key; state.answered=false; render();
+}
+
+function render(){
+  const q=state.q;
+  $('#cardTag').innerHTML=S(q.tag)+' · '+q.pts;
+  $('#cardStreak').textContent='Serie: '+state.streak;
+  $('#solution').classList.remove('show'); $('#solution').innerHTML='';
+  $('#btnCheck').disabled=false; $('#btnSolve').textContent='Lösung zeigen';
+  const body=$('#cardBody'); body.innerHTML='';
+  body.appendChild(el('p','prompt',q.prompt));
+  if(q.given){
+    const g=el('div','given');
+    q.given.forEach(([k,v])=>g.appendChild(el('span','chip', v?`${S(k)} = <b>${v.replace(/\^(\d+)/,'<sup>$1</sup>')}</b>`:`<b>${S(k)}</b>`)));
+    body.appendChild(g);
+  }
+  if(q.type==='mc') renderMC(body,q);
+  else if(q.type==='match') renderMatch(body,q);
+  else renderFields(body,q);
+}
+
+function renderFields(body,q){
+  if(q.figure){
+    const w=el('div','canvas-wrap'); const cv=el('canvas'); cv.width=560; cv.height=300; cv.id='fig';
+    w.appendChild(cv); body.appendChild(w); q.figure(cv);
+  }
+  const wrap=el('div','fields');
+  q.fields.forEach(f=>{
+    if(f.group){wrap.appendChild(el('div','group',f.group));return;}
+    const row=el('div','field');
+    row.innerHTML=`<label>${f.label}</label><span class="eq">=</span>`;
+    const inp=el('input','cell'); inp.id='f_'+f.key; inp.inputMode='decimal'; inp.autocomplete='off';
+    inp.addEventListener('keydown',e=>{if(e.key==='Enter')doCheck();});
+    row.appendChild(inp); row.appendChild(el('span','unit',f.unit)); row.appendChild(el('span','verdict',''));
+    wrap.appendChild(row);
+  });
+  body.appendChild(wrap);
+  setTimeout(()=>{const fi=body.querySelector('.cell'); if(fi)fi.focus({preventScroll:true});},30);
+}
+
+function renderMC(body,q){
+  if(q.multi) body.appendChild(el('p','hint','Mehrfachauswahl möglich'));
+  const wrap=el('div','choices'+(q.wide?' bilder':''));
+  q.choices.forEach((c,i)=>{
+    const ch=el('div','choice'); ch.dataset.i=i; ch.setAttribute('aria-pressed','false');
+    ch.innerHTML=`<span class="box"></span><span>${c.t}</span>`;
+    ch.addEventListener('click',()=>{
+      if(state.answered)return;
+      if(q.multi){const p=ch.getAttribute('aria-pressed')==='true'; ch.setAttribute('aria-pressed',!p); ch.querySelector('.box').textContent=!p?'✓':'';}
+      else{wrap.querySelectorAll('.choice').forEach(x=>{x.setAttribute('aria-pressed','false');x.querySelector('.box').textContent='';}); ch.setAttribute('aria-pressed','true'); ch.querySelector('.box').textContent='✓';}
+    });
+    wrap.appendChild(ch);
+  });
+  body.appendChild(wrap);
+}
+
+function renderMatch(body,q){
+  if(q.figureSvg){const f=el('div','canvas-wrap',q.figureSvg); body.appendChild(f);}
+  const wrap=el('div','fields');
+  q.rows.forEach((r,i)=>{
+    const row=el('div','field');
+    row.innerHTML=`<label style="min-width:230px">${S(r.f)}</label>`;
+    const sel=el('select','cell sel'); sel.id='m_'+i;
+    sel.innerHTML='<option value="">— wählen —</option>'+q.options.map(o=>`<option>${o}</option>`).join('');
+    row.appendChild(sel); row.appendChild(el('span','verdict',''));
+    wrap.appendChild(row);
+  });
+  body.appendChild(wrap);
+}
+
+/* ============================================================
+   Prüfen / Lösung
+   ============================================================ */
+function doCheck(){
+  if(state.answered) return;
+  const q=state.q; let allOk=true;
+  if(q.type==='mc'){
+    const chosen=[...document.querySelectorAll('.choice[aria-pressed="true"]')].map(c=>+c.dataset.i);
+    if(chosen.length===0) return;
+    document.querySelectorAll('.choice').forEach((c,i)=>{
+      const correct=q.choices[i].ok;
+      if(correct) c.classList.add('reveal-ok');
+      if(chosen.includes(i)&&!correct) c.classList.add('reveal-bad');
+    });
+    const want=q.choices.map((c,i)=>c.ok?i:-1).filter(i=>i>=0);
+    allOk = chosen.length===want.length && want.every(i=>chosen.includes(i));
+  }
+  else if(q.type==='match'){
+    q.rows.forEach((r,i)=>{
+      const sel=$('#m_'+i); const ok=sel.value===r.ok;
+      const v=sel.parentElement.querySelector('.verdict');
+      sel.classList.add(ok?'ok':'bad'); v.classList.add(ok?'ok':'bad'); v.textContent=ok?'✓':'✕';
+      if(!ok) allOk=false;
+    });
+  }
+  else {
+    q.fields.forEach(f=>{
+      if(f.group) return;
+      const inp=$('#f_'+f.key); const val=parseNum(inp.value);
+      const ok = check(val,f.target,f.abs) || (f.alt!=null && check(val,f.alt,f.abs));
+      const v=inp.parentElement.querySelector('.verdict');
+      inp.classList.remove('ok','bad'); v.classList.remove('ok','bad');
+      inp.classList.add(ok?'ok':'bad'); v.classList.add(ok?'ok':'bad'); v.textContent=ok?'✓':'✕';
+      if(!ok) allOk=false;
+    });
+    if(q.figureReveal) q.figureReveal($('#fig'));
+  }
+  state.answered=true;
+  state.score.n++; if(allOk){state.score.ok++; state.streak++;} else state.streak=0;
+  $('#score').innerHTML=state.score.ok+'<small> / '+state.score.n+'</small>';
+  $('#cardStreak').textContent='Serie: '+state.streak;
+  $('#btnCheck').disabled=true;
+  showSolution(allOk);
+}
+
+function showSolution(ok){
+  const q=state.q, sol=$('#solution');
+  let h=`<h3>${ok?'✓ Richtig — Rechenweg':'Lösung'}</h3>`;
+  if(q.solve){
+    h+='<div class="steps">';
+    q.solve().forEach(s=>{h+=`<div class="step"><span class="lhs">${S(s.lhs)}</span><span class="res">${s.res}</span></div>`;});
+    h+='</div>';
+  } else if(q.type==='mc'){
+    const corr=q.choices.filter(c=>c.ok).map(c=>q.wide?SCHNAME[c.k]:c.t).join(' · ');
+    h+=`<div class="steps"><div class="step"><span class="lhs">Richtige Auswahl</span><span class="res" style="white-space:normal">${corr}</span></div></div>`;
+  } else if(q.type==='match'){
+    h+='<div class="steps">'+q.rows.map(r=>`<div class="step"><span class="lhs">${S(r.f)}</span><span class="res">${r.ok}</span></div>`).join('')+'</div>';
+  }
+  if(q.note) h+=`<p class="note">${S(q.note)}</p>`;
+  sol.innerHTML=h; sol.classList.add('show');
+}
+
+$('#btnCheck').addEventListener('click',doCheck);
+$('#btnNext').addEventListener('click',newQuestion);
+$('#btnSolve').addEventListener('click',()=>{
+  const sol=$('#solution');
+  if(sol.classList.contains('show')){sol.classList.remove('show'); $('#btnSolve').textContent='Lösung zeigen';}
+  else{ if(state.q.figureReveal) state.q.figureReveal($('#fig')); showSolution(false); $('#btnSolve').textContent='Lösung verbergen'; }
+});
+
+buildNav();
+newQuestion();
+</script>
+</body>
+</html>
