@@ -1,0 +1,1078 @@
+{
+ "id": "uebersicht-automatisierungstechnik",
+ "titel": "Übersicht Automatisierungstechnik",
+ "untertitel": "Teil GAT (Prof. Pretschner): Zahlen, Codes, Boolesche Algebra, KV/QMC, Schaltnetze, Rechenwerke, Bausteine, Schaltwerke – mit gelösten Seminaraufgaben",
+ "stand": "2026-11-30",
+ "abstand": "m",
+ "bloecke": [
+  {
+   "typ": "h2",
+   "html": "0 · So benutzt du diese Übersicht",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Das Modul Automatisierungstechnik besteht aus zwei Teilen. Diese Übersicht deckt den Teil <strong>GAT</strong> von Prof. Pretschner ab (Folien LV 01–07 und Seminarheft „Boolean Fundamentals“, Seminar 1–8). Das Material ist auf Englisch, die Übersicht auf Deutsch. Die englischen Fachbegriffe stehen in Klammern, weil sie so in der Aufgabenstellung vorkommen.",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Was</th><th>Stand</th></tr><tr><td>Klausur</td><td>90 Minuten, deckt GAT <strong>und</strong> die Vorlesung von Prof. Heimbold ab</td></tr><tr><td>Heimbold-Teil</td><td><strong>nicht</strong> in dieser Übersicht, dazu liegt noch kein Material vor</td></tr><tr><td>Altklausuren</td><td>keine vorhanden, deshalb ist die Übersicht nach Themen gegliedert, nicht nach Klausuraufgaben</td></tr><tr><td>Schaltwerke (Flipflops)</td><td>nur im Seminarheft (Seminar 7 und 8), die Folien dazu fehlen noch. Abschnitt 12 beruht deshalb auf dem Seminarheft</td></tr><tr><td>Seminare</td><td>laut Folien „sehr wichtig“, die Aufgaben zeigen den Klausurstil am besten</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "h3",
+   "html": "Schreibweise in dieser Übersicht",
+   "abstand": "m"
+  },
+  {
+   "typ": "liste",
+   "html": "<li><strong>UND</strong>: a·b oder ab (auch a ∧ b). <strong>ODER</strong>: a + b (auch a ∨ b). <strong>NICHT</strong>: ¬a. In den Folien steht dafür ein Strich über der Variablen.</li><li>Rangfolge: <strong>NICHT vor UND vor ODER</strong>. a·b + c heißt (a·b) + c.</li><li>Minterm-Nummer: Die erste Variable ist das höchstwertige Bit. Bei f(a, b, c) ist m<sub>5</sub> = a¬bc (101).</li>",
+   "abstand": "m"
+  },
+  {
+   "typ": "h3",
+   "html": "Wegweiser: Seminar → Abschnitt",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Seminar</th><th>Thema</th><th>Abschnitt</th></tr><tr><td>1 · Number Systems</td><td>Umrechnen, Basis bestimmen, Komplemente, Subtraktion</td><td>1, 2</td></tr><tr><td>1 · Number Codes</td><td>BCD, ASCII, Parität</td><td>3</td></tr><tr><td>1 · Gates / Boolean Algebra</td><td>Vereinfachen, De Morgan, Komplement, NAND/NOR-Umsetzung</td><td>4, 6</td></tr><tr><td>1 · Canonical Forms</td><td>Σ/∏, Umwandeln, SOP/POS</td><td>5</td></tr><tr><td>2.1 · Wahrheitstabellen</td><td>Tabellen aufstellen, algebraisch kürzen</td><td>4, 5</td></tr><tr><td>2.2 · Lampe mit 3 Schaltern</td><td>SOP, kürzen, nur NAND</td><td>13.1</td></tr><tr><td>2.3 / 4.1 · Siebensegment</td><td>Segmente b und c, Don't-cares</td><td>9, 13.2</td></tr><tr><td>3.1 · KV-Diagramm</td><td>4 Variablen</td><td>7</td></tr><tr><td>4.2 · Quine-McCluskey</td><td>5 Variablen</td><td>8, 13.3</td></tr><tr><td>5.1 · Schaltung analysieren</td><td>MUX 8:1 erkennen</td><td>9.3, 11.2</td></tr><tr><td>5.2 / 5.3 · Addierer</td><td>8-Bit-Addierer, Überlauf, 5. Stelle</td><td>10, 13.4</td></tr><tr><td>6.1 · Waschmaschine</td><td>Spezifikation → QMC mit Don't-cares</td><td>13.5</td></tr><tr><td>6.2 / 6.3 · Bitoperationen, ALU</td><td>AND/OR bitweise, SETB/TSTB, Decoder + MUX</td><td>10.5, 11</td></tr><tr><td>7 · Schaltwerke analysieren</td><td>Zustandsgleichungen, -tabelle, -diagramm</td><td>12</td></tr><tr><td>8 · Schaltwerke entwerfen, Zustandsreduktion</td><td>D- und JK-Entwurf, äquivalente Zustände</td><td>12, 13.6</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "h2",
+   "html": "1 · Zahlensysteme und Umrechnung",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Jede Stelle hat eine Wertigkeit (Potenz der Basis b). Der Wert ist die Summe Ziffer × Wertigkeit, auch hinter dem Komma mit negativen Exponenten:",
+   "abstand": "m"
+  },
+  {
+   "typ": "code",
+   "html": "",
+   "sprache": "andere",
+   "text": "(a_n … a_1 a_0 . a_-1 a_-2)_b  =  a_n·b^n + … + a_1·b + a_0 + a_-1·b^-1 + a_-2·b^-2\n\n(465.27)_8 = 4·64 + 6·8 + 5 + 2/8 + 7/64 = 309.359375",
+   "abstand": "m"
+  },
+  {
+   "typ": "h3",
+   "html": "Welche Umrechnung brauchst du?",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Von → nach</th><th>Verfahren</th><th>Warum</th></tr><tr><td>Basis b → dezimal</td><td>Stellenwerte aufsummieren</td><td>direkt aus der Definition</td></tr><tr><td>dezimal → Basis b, <strong>ganzzahlig</strong></td><td>fortgesetzt durch b teilen, Reste von unten nach oben lesen (erster Rest = a<sub>0</sub>)</td><td>n = b·q + Rest, der Rest ist die niedrigste Stelle</td></tr><tr><td>dezimal → Basis b, <strong>Nachkomma</strong></td><td>fortgesetzt mit b multiplizieren, ganzzahlige Teile von oben nach unten lesen (erster = a<sub>−1</sub>)</td><td>·b schiebt die erste Nachkommastelle vor das Komma</td></tr><tr><td>binär ↔ oktal</td><td>Dreiergruppen vom Komma aus bilden</td><td>8 = 2³, eine Oktalziffer = genau 3 Bit</td></tr><tr><td>binär ↔ hex</td><td>Vierergruppen vom Komma aus bilden, mit Nullen auffüllen</td><td>16 = 2⁴, eine Hexziffer = genau 4 Bit</td></tr><tr><td>oktal ↔ hex</td><td>über binär gehen und neu gruppieren</td><td>kein direkter Weg</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "box",
+   "html": "<strong>Kochrezept dezimal → binär (Seminar 1, Aufgabe 8):</strong> Bei großen Zahlen ist der Weg über hex schneller: 431 : 16 = 26 Rest 15 (F), 26 : 16 = 1 Rest 10 (A), 1 : 16 = 0 Rest 1 → 1AF<sub>16</sub> = 0001 1010 1111<sub>2</sub>. Drei Divisionen statt neun.",
+   "variante": "merke",
+   "abstand": "l"
+  },
+  {
+   "typ": "box",
+   "html": "<strong>Gruppieren immer vom Komma aus.</strong> 1.10010<sub>2</sub> wird als 1 . 1001 0(000) gruppiert = 1.9<sub>16</sub>, nicht als 1.1001 0 von links nach rechts ohne Auffüllen. Nachkommastellen rechts mit Nullen auffüllen, Vorkommastellen links.",
+   "variante": "achtung",
+   "abstand": "l"
+  },
+  {
+   "typ": "absatz",
+   "html": "Nicht jeder Dezimalbruch bricht binär ab: 0,1<sub>10</sub> = 0,000110011…<sub>2</sub> (periodisch). 2/3 = 0,10101010…<sub>2</sub>. Nach acht Stellen bleibt ein Rundungsfehler (Seminar 1, Aufgabe 13b).",
+   "abstand": "m"
+  },
+  {
+   "typ": "h3",
+   "html": "Basis aus einer Rechnung bestimmen (Seminar 1, Aufgaben 5 und 6)",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Jede Zahl als Polynom in b schreiben, dann die Gleichung nach b lösen. b muss größer sein als die größte vorkommende Ziffer.",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Aufgabe</th><th>Ansatz</th><th>Basis</th></tr><tr><td>14 / 2 = 5</td><td>(b + 4) / 2 = 5</td><td>b = 6</td></tr><tr><td>54 / 4 = 13</td><td>(5b + 4) / 4 = b + 3</td><td>b = 8</td></tr><tr><td>24 + 17 = 40</td><td>(2b + 4) + (b + 7) = 4b</td><td>b = 11</td></tr><tr><td>x² − 11x + 22 = 0, Lösungen 3 und 6</td><td>Vieta: x₁ + x₂ = 9 = (11)<sub>b</sub> = b + 1, x₁·x₂ = 18 = (22)<sub>b</sub> = 2b + 2</td><td>b = 8</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "h3",
+   "html": "Rechnen im Binärsystem",
+   "abstand": "m"
+  },
+  {
+   "typ": "liste",
+   "html": "<li><strong>Addition:</strong> 1 + 1 = 10 (Übertrag 1), 1 + 1 + 1 = 11.</li><li><strong>Subtraktion</strong> mit Borgen: 0 − 1 geht nicht, aus der nächsthöheren 1 borgen. Die Stellen dazwischen werden zu 1, die geborgte Stelle zählt 10<sub>2</sub>. In der Praxis rechnet man stattdessen mit dem Zweierkomplement (Abschnitt 2).</li><li><strong>Multiplikation:</strong> Jedes Bit des zweiten Faktors wählt eine Zeile: 1 kopiert den ersten Faktor, 0 gibt Nullen. Jede Zeile eine Stelle weiter nach links, dann addieren.</li><li><strong>Division</strong> (Seminar 1, Aufgabe 11): schriftlich wie dezimal, nur dass der Divisor entweder 0- oder 1-mal passt. 111011 : 101 = 1011 Rest 100 (59 : 5 = 11 Rest 4).</li><li><strong>Größte n-Bit-Zahl:</strong> 2<sup>n</sup> − 1. Bei 16 Bit: 65 535 = FFFF<sub>16</sub>.</li><li><strong>Präfixe bei Speicher:</strong> K = 2<sup>10</sup> = 1024, M = 2<sup>20</sup>, G = 2<sup>30</sup>. 32K Byte = 32 768 Byte.</li>",
+   "abstand": "m"
+  },
+  {
+   "typ": "h2",
+   "html": "2 · Vorzeichen und Komplemente",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "In allen drei Formaten ist das linke Bit das Vorzeichen (0 = positiv, 1 = negativ). Positive Zahlen sehen in allen Formaten gleich aus. Sie unterscheiden sich nur bei negativen Zahlen.",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Format</th><th>−N bilden</th><th>Bereich bei n Bit</th><th>n = 4</th><th>n = 8</th><th>Null</th></tr><tr><td>Betrag + Vorzeichen (signed magnitude)</td><td>nur Vorzeichenbit umdrehen</td><td>−(2<sup>n−1</sup>−1) … 2<sup>n−1</sup>−1</td><td>−7 … +7</td><td>−127 … +127</td><td>zweimal (0000, 1000)</td></tr><tr><td>Einerkomplement (1's complement)</td><td>alle Bits invertieren = (2<sup>n</sup>−1) − N</td><td>−(2<sup>n−1</sup>−1) … 2<sup>n−1</sup>−1</td><td>−7 … +7</td><td>−127 … +127</td><td>zweimal (0000, 1111)</td></tr><tr><td><strong>Zweierkomplement (2's complement)</strong></td><td>invertieren, dann +1 = 2<sup>n</sup> − N</td><td>−2<sup>n−1</sup> … 2<sup>n−1</sup>−1</td><td>−8 … +7</td><td>−128 … +127</td><td>einmal</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Bitmuster (4 Bit)</th><th>vorzeichenlos</th><th>Betrag+VZ</th><th>1K</th><th>2K</th></tr><tr><td>0101</td><td>5</td><td>+5</td><td>+5</td><td>+5</td></tr><tr><td>1000</td><td>8</td><td>−0</td><td>−7</td><td>−8</td></tr><tr><td>1011</td><td>11</td><td>−3</td><td>−4</td><td>−5</td></tr><tr><td>1111</td><td>15</td><td>−7</td><td>−0</td><td>−1</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "box",
+   "html": "<strong>Abkürzung Zweierkomplement:</strong> Von rechts alle Bits bis einschließlich der ersten 1 abschreiben, den Rest invertieren. 0110 010<u>1</u> → 1001 101<u>1</u> (hier ist schon das letzte Bit die erste 1). Zweites Beispiel: 0101 1<u>000</u> → 1010 1<u>000</u>.",
+   "variante": "merke",
+   "abstand": "l"
+  },
+  {
+   "typ": "box",
+   "html": "<strong>Typische Frage:</strong> Warum nutzen Rechner das Zweierkomplement?<div><strong>So begründest du:</strong> Es gibt nur eine Null, und die Subtraktion braucht keine eigene Hardware: A − B = A + ¬B + 1. Derselbe Addierer rechnet vorzeichenlos und vorzeichenbehaftet. Dafür hat es eine negative Zahl mehr als positive (−8 … +7).</div>",
+   "variante": "info",
+   "abstand": "l"
+  },
+  {
+   "typ": "h3",
+   "html": "Allgemein: r-Komplement und (r−1)-Komplement",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Die Seminaraufgaben verlangen auch Neuner-, Zehner- und 16er-Komplement. Das Prinzip ist für jede Basis r gleich (N mit n Stellen):",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Komplement</th><th>Formel</th><th>Praktisch</th><th>Beispiel</th></tr><tr><td>(r−1)-Komplement (diminished radix)</td><td>(r<sup>n</sup> − 1) − N</td><td>jede Ziffer von (r−1) abziehen</td><td>9er von 25 478 036 = 74 521 963</td></tr><tr><td>r-Komplement (radix)</td><td>r<sup>n</sup> − N</td><td>(r−1)-Komplement + 1</td><td>10er von 25 478 036 = 74 521 964</td></tr><tr><td>16er-Komplement</td><td>16<sup>n</sup> − N</td><td>jede Ziffer von F abziehen, +1</td><td>16er von C3DF = 3C20 + 1 = 3C21</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Das 16er-Komplement von C3DF ist dasselbe Bitmuster wie das Zweierkomplement von 1100 0011 1101 1111 (Seminar 1, Aufgabe 16). Das Komplement hängt nur am Wert, nicht an der Darstellung.",
+   "abstand": "m"
+  },
+  {
+   "typ": "h3",
+   "html": "Kochrezept: Subtraktion M − N mit dem r-Komplement (Seminar 1, Aufgaben 17 und 18)",
+   "abstand": "m"
+  },
+  {
+   "typ": "liste",
+   "html": "<li>Beide Zahlen auf gleich viele Stellen bringen (führende Nullen).</li><li>r-Komplement des Subtrahenden N bilden und zu M addieren.</li><li><strong>Übertrag aus der höchsten Stelle:</strong> M ≥ N. Übertrag streichen, Rest ist das Ergebnis.</li><li><strong>Kein Übertrag:</strong> M &lt; N. Das Ergebnis ist das r-Komplement von (N − M). Davon noch einmal das r-Komplement bilden und ein Minus davorschreiben.</li>",
+   "abstand": "m",
+   "geordnet": true
+  },
+  {
+   "typ": "box",
+   "html": "<strong>Beispiel 125 − 1800:</strong> 0125 + 8200 (10er-Komplement von 1800) = 8325, kein Übertrag → Ergebnis negativ. 10er-Komplement von 8325 = 1675 → <strong>−1675</strong>.<br><strong>Beispiel 10011 − 10010:</strong> 10011 + 01110 = 1 00001. Übertrag streichen → <strong>00001</strong>.",
+   "variante": "beispiel",
+   "abstand": "l"
+  },
+  {
+   "typ": "h3",
+   "html": "Überlauf (Overflow) im Zweierkomplement",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Überlauf heißt: Das Ergebnis passt nicht in n Bit. Er kann nur entstehen, wenn <strong>beide Operanden dasselbe Vorzeichen</strong> haben und das Ergebnis das andere Vorzeichen hat.",
+   "abstand": "m"
+  },
+  {
+   "typ": "code",
+   "html": "",
+   "sprache": "andere",
+   "text": "OVF = c_n ⊕ c_(n−1)        (Übertrag aus dem MSB  XOR  Übertrag in das MSB)\n\n 0011 (+3)          1101 (−3)\n+0110 (+6)         +1010 (−6)\n=1001 (−7)  OVF    =0111 (+7)  OVF",
+   "abstand": "m"
+  },
+  {
+   "typ": "box",
+   "html": "<strong>Übertrag ≠ Überlauf.</strong> Der Übertrag c<sub>n</sub> ist bei vorzeichenlosen Zahlen wichtig. Beim Zweierkomplement wird er ignoriert, dort zählt nur OVF. −2 + −3 = 1110 + 1101 = 1 1011: Übertrag 1, aber kein Überlauf (−5 ist richtig).",
+   "variante": "achtung",
+   "abstand": "l"
+  },
+  {
+   "typ": "absatz",
+   "html": "Bei vorzeichenbehafteten Zehnerkomplement-Aufgaben (Seminar 1, Aufgaben 19 und 21) ist es genauso: Die Summe +10 627 braucht fünf Ziffern plus Vorzeichen. Deshalb vorher genug Stellen vorsehen.",
+   "abstand": "m"
+  },
+  {
+   "typ": "h2",
+   "html": "3 · Codes",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Code</th><th>Idee</th><th>Wofür</th><th>Merkmal</th></tr><tr><td><strong>BCD</strong> (8-4-2-1)</td><td>jede Dezimalziffer einzeln in 4 Bit</td><td>Anzeigen, Siebensegment</td><td>1010–1111 sind ungültig. 0011 0010 1001 = 329 (nicht (001100101001)<sub>2</sub>)</td></tr><tr><td><strong>Gray-Code</strong></td><td>benachbarte Werte unterscheiden sich in genau einem Bit</td><td>Drehgeber, KV-Diagramm-Achsen</td><td>verhindert Zwischenzustände, wenn mehrere Bits nicht gleichzeitig schalten</td></tr><tr><td><strong>ASCII</strong></td><td>7-Bit-Zeichencode, oft mit 8. Bit als Prüfbit</td><td>Text</td><td>A = 65 (41<sub>16</sub>), a = 97 (61<sub>16</sub>), '0' = 48 (30<sub>16</sub>)</td></tr><tr><td><strong>Paritätsbit</strong></td><td>ein Zusatzbit macht die Zahl der Einsen gerade oder ungerade</td><td>Fehlererkennung</td><td>erkennt jede ungerade Zahl von Bitfehlern, korrigiert nichts</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "h3",
+   "html": "Was du zu ASCII wissen musst",
+   "abstand": "m"
+  },
+  {
+   "typ": "liste",
+   "html": "<li>Groß ↔ klein: Bit mit Wertigkeit 32 (2⁵) umdrehen. A = 100 0001, a = 110 0001.</li><li>Ziffern: '7' = 011 0111. Die unteren 4 Bit sind der Ziffernwert, also '7' = 7 + 30<sub>16</sub>.</li><li>Codes 0–31 sind Steuerzeichen (z. B. Zeilenumbruch 000 1010). Druckbar sind laut Mano 94 Zeichen, davon 52 Buchstaben und 10 Ziffern, also 32 Sonderzeichen.</li><li>Eine Zahl kann drei Bitmuster haben: 2025 = 0111 1110 1001 (binär, 12 Bit), 0010 0000 0010 0101 (BCD, 16 Bit), 32 30 32 35<sub>16</sub> (ASCII, 32 Bit).</li>",
+   "abstand": "m"
+  },
+  {
+   "typ": "h3",
+   "html": "Gray-Code (3 Bit) und Parität",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Dezimal</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr><tr><td>Binär</td><td>000</td><td>001</td><td>010</td><td>011</td><td>100</td><td>101</td><td>110</td><td>111</td></tr><tr><td>Gray</td><td>000</td><td>001</td><td>011</td><td>010</td><td>110</td><td>111</td><td>101</td><td>100</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Umrechnung binär → Gray: g<sub>i</sub> = b<sub>i+1</sub> ⊕ b<sub>i</sub>, das oberste Bit bleibt gleich.",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Zeichen</th><th>ASCII</th><th>ungerade Parität</th><th>gerade Parität</th></tr><tr><td>G</td><td>100 0111</td><td><strong>1</strong>100 0111</td><td><strong>0</strong>100 0111</td></tr><tr><td>H</td><td>100 1000</td><td><strong>1</strong>100 1000</td><td><strong>0</strong>100 1000</td></tr><tr><td>J</td><td>100 1010</td><td><strong>0</strong>100 1010</td><td><strong>1</strong>100 1010</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Gewichtete Codes (Seminar 1, Codes, Aufgabe 3): Bei Gewichten wie 6-3-1-1 ist jede Ziffer die Summe der Gewichte ihrer 1-Bits. Die Zuordnung ist nicht immer eindeutig, man wählt eine feste Regel. Für 52 Spielkarten braucht man ⌈log₂ 52⌉ = 6 Bit.",
+   "abstand": "m"
+  },
+  {
+   "typ": "h2",
+   "html": "4 · Gatter und Boolesche Algebra",
+   "abstand": "m"
+  },
+  {
+   "typ": "h3",
+   "html": "Grundgatter",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Gatter</th><th>Ausdruck</th><th>IEC-Symbol</th><th>Ausgang 1, wenn …</th></tr><tr><td>UND (AND)</td><td>a·b</td><td>&amp;</td><td>alle Eingänge 1</td></tr><tr><td>ODER (OR)</td><td>a + b</td><td>≥1</td><td>mindestens ein Eingang 1</td></tr><tr><td>NICHT (NOT)</td><td>¬a</td><td>1 mit Kreis</td><td>Eingang 0</td></tr><tr><td>NAND</td><td>¬(a·b)</td><td>&amp; mit Kreis</td><td>nicht alle Eingänge 1</td></tr><tr><td>NOR</td><td>¬(a + b)</td><td>≥1 mit Kreis</td><td>alle Eingänge 0</td></tr><tr><td>XOR</td><td>a ⊕ b = a¬b + ¬ab</td><td>=1</td><td>Eingänge verschieden (bei n Eingängen: ungerade Anzahl Einsen)</td></tr><tr><td>XNOR</td><td>a ⊙ b = ab + ¬a¬b</td><td>=1 mit Kreis</td><td>Eingänge gleich</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Ein Gatter mit n Eingängen lässt sich aus n − 1 Gattern mit 2 Eingängen bauen (bei UND, ODER, XOR, weil sie assoziativ sind). Als Kette hat das die Tiefe n − 1, als Baum nur ⌈log₂ n⌉. Bei n Eingängen gibt es 2<sup>2<sup>n</sup></sup> verschiedene Funktionen (bei n = 2 also 16).",
+   "abstand": "m"
+  },
+  {
+   "typ": "h3",
+   "html": "Die Gesetze",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Gesetz</th><th>ODER-Form</th><th>UND-Form (dual)</th></tr><tr><td>Neutrales Element (identity)</td><td>a + 0 = a</td><td>a · 1 = a</td></tr><tr><td>Dominanz</td><td>a + 1 = 1</td><td>a · 0 = 0</td></tr><tr><td>Idempotenz</td><td>a + a = a</td><td>a · a = a</td></tr><tr><td>Komplement</td><td>a + ¬a = 1</td><td>a · ¬a = 0</td></tr><tr><td>Involution</td><td>¬¬a = a</td><td></td></tr><tr><td>Kommutativ</td><td>a + b = b + a</td><td>ab = ba</td></tr><tr><td>Assoziativ</td><td>a + (b + c) = (a + b) + c</td><td>a(bc) = (ab)c</td></tr><tr><td>Distributiv</td><td><strong>a + bc = (a + b)(a + c)</strong></td><td>a(b + c) = ab + ac</td></tr><tr><td>Absorption</td><td>a + ab = a</td><td>a(a + b) = a</td></tr><tr><td>„Kürzen“ (aus Absorption + Distributiv)</td><td>a + ¬ab = a + b</td><td>a(¬a + b) = ab</td></tr><tr><td>Zusammenfassen (Nachbarn)</td><td>ab + a¬b = a</td><td>(a + b)(a + ¬b) = a</td></tr><tr><td><strong>De Morgan</strong></td><td>¬(a + b) = ¬a·¬b</td><td>¬(ab) = ¬a + ¬b</td></tr><tr><td>Konsensus</td><td>ab + ¬ac + bc = ab + ¬ac</td><td>(a + b)(¬a + c)(b + c) = (a + b)(¬a + c)</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "box",
+   "html": "<strong>Dualität:</strong> Gilt eine Gleichung, gilt auch ihre duale: + ↔ ·, 0 ↔ 1 tauschen, Variablen und Klammern bleiben. Deshalb steht jedes Gesetz in zwei Formen. Die erste Form des Distributivgesetzes (a + bc = (a + b)(a + c)) gibt es in der normalen Algebra nicht, sie ist aber genau die, die man oft braucht.",
+   "variante": "merke",
+   "abstand": "l"
+  },
+  {
+   "typ": "box",
+   "html": "<strong>Dual ≠ Komplement.</strong> Beim Komplement werden zusätzlich alle Variablen negiert. Für XOR gilt zufällig beides gleich (Seminar 1, kanonische Formen, Aufgabe 8): dual von a¬b + ¬ab ist (a + ¬b)(¬a + b) = ab + ¬a¬b = ¬(a ⊕ b).",
+   "variante": "achtung",
+   "abstand": "l"
+  },
+  {
+   "typ": "h3",
+   "html": "Kochrezept: Ausdruck algebraisch vereinfachen",
+   "abstand": "m"
+  },
+  {
+   "typ": "liste",
+   "html": "<li>Negationen über Klammern mit De Morgan nach innen schieben, bis nur noch einzelne Variablen negiert sind.</li><li>Ausmultiplizieren bis zur Summe von Produkten.</li><li>Gleiche Terme streichen (a + a = a), dann Paare suchen, die sich nur in einer Variablen unterscheiden: ab + a¬b = a.</li><li>Absorption und „Kürzen“ anwenden: Steht a als eigener Term da, fällt jedes ab weg, und in ¬a·b-Termen fällt ¬a weg (a + ¬ab = a + b).</li><li>Notfalls einen vorhandenen Term duplizieren, um ihn zweimal zum Zusammenfassen zu nutzen (Folie „Reducing“: ABC wird zweimal verwendet).</li>",
+   "abstand": "m",
+   "geordnet": true
+  },
+  {
+   "typ": "box",
+   "html": "<strong>Beispiel (Folie LV 02):</strong> G = ABC + AB¬C + ¬ABC = ABC + ABC + AB¬C + ¬ABC = AB(C + ¬C) + BC(A + ¬A) = <strong>AB + BC</strong> = B(A + C).<br><strong>Beispiel (Seminar 1, Gatter, Aufgabe 4c):</strong> xyz + ¬xy + xy¬z = xy(z + ¬z) + ¬xy = xy + ¬xy = <strong>y</strong>.<br><strong>Beispiel (Aufgabe 4d):</strong> ¬(A + B)·¬(¬A + ¬B) = ¬A¬B·AB = <strong>0</strong>.",
+   "variante": "beispiel",
+   "abstand": "l"
+  },
+  {
+   "typ": "box",
+   "html": "<strong>Typische Frage:</strong> Warum ist a ⊕ b ⊕ c nicht die Mehrheitsfunktion?<div><strong>So begründest du:</strong> XOR ist 1 bei einer ungeraden Zahl von Einsen. Bei 001 gibt XOR 1, die Mehrheit 0. Bei 011 gibt XOR 0, die Mehrheit 1. XOR erkennt Parität, keine Mehrheit.</div>",
+   "variante": "info",
+   "abstand": "l"
+  },
+  {
+   "typ": "absatz",
+   "html": "Rangfolge prüfen: A·B + C und A·(B + C) unterscheiden sich in genau zwei Zeilen (A = 0, C = 1). Klammern ändern die Funktion.",
+   "abstand": "m"
+  },
+  {
+   "typ": "h2",
+   "html": "5 · Kanonische Formen: Minterme und Maxterme",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Eine Funktion lässt sich als Ausdruck, Wahrheitstabelle, Schaltung oder Zeitverlauf darstellen. Alle vier sind gleichwertig. Von der Tabelle zum Ausdruck kommst du immer über die kanonischen Formen.",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th></th><th>Minterm m<sub>i</sub></th><th>Maxterm M<sub>i</sub></th></tr><tr><td>Aufbau</td><td>UND aller Variablen</td><td>ODER aller Variablen</td></tr><tr><td>ist … für genau eine Zeile</td><td>1</td><td>0</td></tr><tr><td>Variable mit Bit 0 erscheint</td><td>negiert</td><td><strong>nicht</strong> negiert</td></tr><tr><td>Beispiel i = 4 (100)</td><td>a¬b¬c</td><td>¬a + b + c</td></tr><tr><td>Zusammenhang</td><td>M<sub>i</sub> = ¬m<sub>i</sub></td><td></td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th></th><th>DNF / SOP</th><th>KNF / POS</th></tr><tr><td>Englisch</td><td>sum of products</td><td>product of sums</td></tr><tr><td>Aufbau</td><td>ODER von UND-Termen</td><td>UND von ODER-Termen</td></tr><tr><td>kanonisch</td><td>Summe der Minterme aller <strong>1-Zeilen</strong>: F = Σm(…)</td><td>Produkt der Maxterme aller <strong>0-Zeilen</strong>: F = ∏M(…)</td></tr><tr><td>Schaltung</td><td>UND–ODER → NAND–NAND</td><td>ODER–UND → NOR–NOR</td></tr><tr><td>günstig, wenn</td><td>wenige Einsen in der Tabelle</td><td>wenige Nullen in der Tabelle</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "box",
+   "html": "<strong>Umwandeln ohne Rechnen:</strong> Σ und ∏ verwenden die <strong>komplementären</strong> Indexmengen. Bei 3 Variablen: F = Σm(3, 6, 7) = ∏M(0, 1, 2, 4, 5). Das Komplement ¬F hat die übrigen Minterme: ¬F = Σm(0, 1, 2, 4, 5) = ∏M(3, 6, 7).",
+   "variante": "merke",
+   "abstand": "l"
+  },
+  {
+   "typ": "box",
+   "html": "<strong>Kanonisch heißt nicht minimal.</strong> Kanonisch ist eindeutig (jede Variable in jedem Term genau einmal). Damit kannst du zwei Funktionen vergleichen. Minimal ist es fast nie, dafür gibt es KV-Diagramm und Quine-McCluskey.",
+   "variante": "achtung",
+   "abstand": "l"
+  },
+  {
+   "typ": "h3",
+   "html": "Kochrezept: Ausdruck → Σ und ∏ (Seminar 1, kanonische Formen, Aufgaben 1, 3, 5)",
+   "abstand": "m"
+  },
+  {
+   "typ": "liste",
+   "html": "<li>Wahrheitstabelle aufstellen (2<sup>n</sup> Zeilen, erste Variable = MSB). Bei Termen mit fehlenden Variablen: der Term deckt alle Zeilen ab, in denen die fehlenden Variablen beliebig sind.</li><li>Nummern der 1-Zeilen → Σm(…), Nummern der 0-Zeilen → ∏M(…).</li><li>Alternativ algebraisch: fehlende Variable x mit (x + ¬x) multiplizieren (SOP) bzw. x·¬x addieren (POS).</li>",
+   "abstand": "m",
+   "geordnet": true
+  },
+  {
+   "typ": "box",
+   "html": "<strong>Beispiel F(A, B, C, D) = ¬BD + ¬AD + BD:</strong> ¬BD + BD = D, also F = D + ¬AD = D. Alle Zeilen mit D = 1: F = Σm(1, 3, 5, 7, 9, 11, 13, 15) = ∏M(0, 2, 4, 6, 8, 10, 12, 14).",
+   "variante": "beispiel",
+   "abstand": "l"
+  },
+  {
+   "typ": "h3",
+   "html": "Stufen und Aufwand",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Form</th><th>Stufen</th><th>Gatter</th><th>Gattereingänge</th></tr><tr><td>flach: AC + AD + BC + BD + E</td><td>2</td><td>5</td><td>13</td></tr><tr><td>faktorisiert: (A + B)(C + D) + E</td><td>3</td><td>4</td><td>8</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Ausklammern spart Gatter und Eingänge, jede zusätzliche Stufe kostet aber eine Gatterlaufzeit. Unterschiedlich lange Pfade können kurze Fehlimpulse (Glitches, Hazards) erzeugen. Die zweistufige Form ist schneller, braucht aber breite Gatter.",
+   "abstand": "m"
+  },
+  {
+   "typ": "h2",
+   "html": "6 · NAND, NOR und XOR",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "<strong>NAND und NOR sind universell:</strong> Aus jedem der beiden lässt sich NICHT, UND und ODER bauen, also jede Funktion.",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Funktion</th><th>nur NAND</th><th>nur NOR</th></tr><tr><td>¬a</td><td>NAND(a, a)</td><td>NOR(a, a)</td></tr><tr><td>a·b</td><td>NAND(NAND(a, b), NAND(a, b))</td><td>NOR(¬a, ¬b) = NOR(NOR(a, a), NOR(b, b))</td></tr><tr><td>a + b</td><td>NAND(¬a, ¬b) = NAND(NAND(a, a), NAND(b, b))</td><td>NOR(NOR(a, b), NOR(a, b))</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "h3",
+   "html": "Kochrezept: zweistufig auf NAND bzw. NOR umbauen",
+   "abstand": "m"
+  },
+  {
+   "typ": "liste",
+   "html": "<li>Für NAND: minimale <strong>SOP</strong> aufstellen. Für NOR: minimale <strong>POS</strong>.</li><li>Doppelte Negation über die ganze Funktion setzen und die innere mit De Morgan auflösen: ab + cd = ¬(¬(ab)·¬(cd)).</li><li>Jedes UND der ersten Stufe wird ein NAND, das ODER der zweiten Stufe ebenfalls ein NAND.</li><li>Einzelne Literale, die direkt ins ODER gehen, brauchen einen Inverter (NAND mit verbundenen Eingängen), weil das Ausgangs-NAND sie sonst falsch herum sieht.</li>",
+   "abstand": "m",
+   "geordnet": true
+  },
+  {
+   "typ": "box",
+   "html": "<strong>Blasen-Methode (bubble pushing):</strong> Auf derselben Leitung zwei Inversionen einfügen ändert nichts. Ein ODER mit invertierten Eingängen ist ein NAND (¬a + ¬b = ¬(ab)), ein UND mit invertierten Eingängen ein NOR. Jede Leitung muss am Ende <strong>dieselbe Polarität</strong> haben wie vorher. Bleibt eine Blase übrig, gehört an genau diese Stelle ein Inverter.",
+   "variante": "merke",
+   "abstand": "l"
+  },
+  {
+   "typ": "box",
+   "html": "<strong>Verzweigte Signale:</strong> Geht ein Signal an zwei Stellen, wird nur der Zweig invertiert, der die falsche Polarität sieht (Folie „Shared Signal“). Und: NAND ist <strong>nicht assoziativ</strong>. NAND(NAND(a, b), c) ist nicht dasselbe wie ein NAND mit drei Eingängen.",
+   "variante": "achtung",
+   "abstand": "l"
+  },
+  {
+   "typ": "box",
+   "html": "<strong>Beispiel Mehrheit mit NAND (LV 05):</strong> M = ab + ac + bc = ¬(¬(ab)·¬(ac)·¬(bc)). Mit einem 3-Eingangs-NAND am Ausgang: 4 Gatter. Nur mit 2-Eingangs-NANDs: S = NAND(¬(ab), ¬(ac)) = ab + ac, dann S erst invertieren (S̄ = NAND(S, S)) und M = NAND(S̄, ¬(bc)). Zusammen 6 Gatter.<br><strong>Lüfter (LV 03):</strong> F = M + AT = NAND(NAND(A, T), NAND(M, M)). Drei NAND-Gatter.",
+   "variante": "beispiel",
+   "abstand": "l"
+  },
+  {
+   "typ": "absatz",
+   "html": "Auch Gatter selbst lassen sich umdeuten: Ein physisches ODER mit invertierten Eingängen und invertiertem Ausgang ist ein UND. Und dasselbe Bauteil ist in positiver Logik (H = 1) ein UND, in negativer Logik (H = 0) ein ODER. Ein NAND in positiver Logik ist ein NOR in negativer Logik (Seminar 1, Gatter, Aufgabe 19).",
+   "abstand": "m"
+  },
+  {
+   "typ": "h3",
+   "html": "XOR erkennen und nutzen",
+   "abstand": "m"
+  },
+  {
+   "typ": "liste",
+   "html": "<li>a¬b + ¬ab = a ⊕ b, ab + ¬a¬b = ¬(a ⊕ b). Im KV-Diagramm ist XOR ein <strong>Schachbrettmuster</strong>, das sich nicht zusammenfassen lässt.</li><li>XOR ist assoziativ: a ⊕ b ⊕ c = 1 bei ungerader Zahl von Einsen = Σm(1, 2, 4, 7).</li><li>Nützliche Regeln: x ⊕ 0 = x, x ⊕ 1 = ¬x, x ⊕ x = 0. Deshalb wirkt ein XOR als <strong>steuerbarer Inverter</strong> (Addierer-Subtrahierer).</li><li>XOR aus 4 NANDs: N = NAND(a, b), Y = NAND(NAND(a, N), NAND(b, N)).</li>",
+   "abstand": "m"
+  },
+  {
+   "typ": "h3",
+   "html": "Paritätsgenerator und -prüfer",
+   "abstand": "m"
+  },
+  {
+   "typ": "code",
+   "html": "",
+   "sprache": "andere",
+   "text": "Sender (gerade Parität):   P = D3 ⊕ D2 ⊕ D1 ⊕ D0\nEmpfänger:                E = D3' ⊕ D2' ⊕ D1' ⊕ D0' ⊕ P'     E = 1 → Fehler erkannt",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Erkannt wird jede ungerade Zahl von Bitfehlern. Zwei gekippte Bits heben sich auf und bleiben unbemerkt.",
+   "abstand": "m"
+  },
+  {
+   "typ": "h2",
+   "html": "7 · KV-Diagramm (Karnaugh map)",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Jedes Feld ist eine Zeile der Wahrheitstabelle. Die Achsen sind im <strong>Gray-Code</strong> beschriftet (00, 01, 11, 10). Dadurch unterscheiden sich benachbarte Felder in genau einer Variablen, auch über den Rand hinweg (oben–unten, links–rechts, die vier Ecken).",
+   "abstand": "m"
+  },
+  {
+   "typ": "code",
+   "html": "",
+   "sprache": "andere",
+   "text": "4 Variablen, Zeilen AB, Spalten CD, Feldnummer = 8A + 4B + 2C + D\n\n        CD=00  01  11  10\nAB=00     0    1   3   2\nAB=01     4    5   7   6\nAB=11    12   13  15  14\nAB=10     8    9  11  10",
+   "abstand": "m"
+  },
+  {
+   "typ": "box",
+   "html": "<strong>Die Folien zeichnen die Achsen teilweise anders</strong> (z. B. Variable am Rand statt Bitpaar). Schreib dir deshalb immer zuerst die Feldnummern ins Diagramm, dann trägst du die Einsen ohne Verwechslung ein.",
+   "variante": "achtung",
+   "abstand": "l"
+  },
+  {
+   "typ": "h3",
+   "html": "Kochrezept: minimale DNF aus dem KV-Diagramm",
+   "abstand": "m"
+  },
+  {
+   "typ": "liste",
+   "html": "<li>Einsen (und X für Don't-cares) eintragen.</li><li>Blöcke bilden: nur <strong>Rechtecke mit 1, 2, 4, 8, 16 Feldern</strong>, so groß wie möglich. Ränder gehören zusammen.</li><li>Zuerst die Einsen suchen, die nur in <strong>einen</strong> größtmöglichen Block passen. Diese Blöcke sind essentiell und müssen rein.</li><li>Mit möglichst wenigen weiteren Blöcken die restlichen Einsen abdecken. Überlappen ist erlaubt.</li><li>Pro Block den Term ablesen: Variablen, die im Block konstant sind, bleiben stehen (1 → x, 0 → ¬x). Variablen, die wechseln, fallen weg.</li><li>Prüfen: Ist ein Block komplett von anderen abgedeckt, ist er überflüssig und fliegt raus.</li>",
+   "abstand": "m",
+   "geordnet": true
+  },
+  {
+   "typ": "box",
+   "html": "<strong>Typische Frage:</strong> Warum dürfen Blöcke nur 2<sup>k</sup> Felder haben?<div><strong>So begründest du:</strong> Zwei Nachbarfelder unterscheiden sich in einer Variablen, die mit x + ¬x = 1 wegfällt. Jedes weitere Zusammenfassen verdoppelt den Block und streicht eine Variable. Durch Verdoppeln erreicht man nur 1, 2, 4, 8 … Felder. Drei Felder sind nie ein einzelner Term, sondern zwei überlappende Zweierblöcke.</div>",
+   "variante": "info",
+   "abstand": "l"
+  },
+  {
+   "typ": "h3",
+   "html": "Begriffe",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Begriff</th><th>Bedeutung</th></tr><tr><td>Implikant</td><td>jeder Produktterm, der nur Einsen (oder X) abdeckt</td></tr><tr><td>Primimplikant</td><td>Implikant, der sich nicht mehr vergrößern lässt (größtmöglicher Block)</td></tr><tr><td>essentieller Primimplikant</td><td>Primimplikant, der als einziger eine bestimmte 1 abdeckt, er muss in jede minimale Lösung</td></tr><tr><td>minimale Überdeckung</td><td>essentielle Primimplikanten + so wenige weitere wie nötig. Nicht immer eindeutig</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "h3",
+   "html": "Don't-cares (X)",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "X steht für Eingänge, die nie vorkommen, oder bei denen der Ausgang egal ist. Ein X darf in einen Block, wenn er ihn größer macht, muss aber nicht abgedeckt werden.",
+   "abstand": "m"
+  },
+  {
+   "typ": "box",
+   "html": "<strong>Beispiel (LV 04):</strong> Einsen bei 4, 5, 6, 12, 13, X bei 3, 7, 9. Ohne X: f = b¬c + ¬ab¬d (5 Literale). Mit X in Feld 7 wird aus (4, 6) der Viererblock (4, 5, 6, 7): f = b¬c + ¬ab (4 Literale). X 3 und 9 bleiben ungenutzt.",
+   "variante": "beispiel",
+   "abstand": "l"
+  },
+  {
+   "typ": "box",
+   "html": "<strong>Ein Don't-care bleibt in der Schaltung kein X.</strong> Die fertige Schaltung gibt für jeden Eingang einen festen Wert aus. Siebensegment-Segment a mit F<sub>a</sub> = y + w + xz + ¬x¬z leuchtet bei der ungültigen Eingabe 1010. Welcher Wert herauskommt, hängt davon ab, wie du die X gruppiert hast.",
+   "variante": "achtung",
+   "abstand": "l"
+  },
+  {
+   "typ": "absatz",
+   "html": "Die Nullen lassen sich genauso zu Blöcken zusammenfassen. Das liefert die minimale KNF: Jeder Nullblock gibt einen ODER-Term mit den <strong>negierten</strong> Belegungen (Bit 1 → ¬x, Bit 0 → x).",
+   "abstand": "m"
+  },
+  {
+   "typ": "h2",
+   "html": "8 · Quine-McCluskey (QMC)",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Liefert dasselbe wie das KV-Diagramm, aber als Tabellenverfahren. Ab 5 Variablen ist das KV-Diagramm unübersichtlich, QMC funktioniert für beliebig viele Variablen und ist programmierbar.",
+   "abstand": "m"
+  },
+  {
+   "typ": "h3",
+   "html": "Kochrezept",
+   "abstand": "m"
+  },
+  {
+   "typ": "liste",
+   "html": "<li>Alle Minterme <strong>und Don't-cares</strong> binär hinschreiben und nach der Anzahl der Einsen gruppieren.</li><li>Jeden Term mit jedem Term der <strong>nächsten</strong> Gruppe vergleichen. Unterscheiden sie sich in genau einem Bit, zusammenfassen (Bit durch – ersetzen) und beide abhaken.</li><li>Mit den neuen Termen wiederholen. Dabei nur Terme kombinieren, deren Striche an derselben Stelle stehen. Doppelte Ergebnisse nur einmal aufschreiben.</li><li>Alle Terme, die nie abgehakt wurden, sind <strong>Primimplikanten</strong>.</li><li><strong>Primimplikantentabelle:</strong> Zeilen = Primimplikanten, Spalten = nur die echten Minterme (Don't-cares <strong>nicht</strong> als Spalte). Kreuz, wo der Primimplikant den Minterm abdeckt.</li><li>Spalten mit nur einem Kreuz → dieser Primimplikant ist essentiell. Essentielle nehmen, ihre Spalten streichen, den Rest mit möglichst wenigen weiteren (möglichst kurzen) Primimplikanten abdecken.</li>",
+   "abstand": "m",
+   "geordnet": true
+  },
+  {
+   "typ": "box",
+   "html": "<strong>Beispiel aus LV 07:</strong> F(A, B, C, D) = Σm(4, 8, 9, 10, 11, 12, 15). Primimplikanten: –100, 1–00, 10––, 1–11. Essentiell: –100 (einziger für m4), 10–– (einziger für m9, m10), 1–11 (einziger für m15). 1–00 deckt nur m8 und m12, die schon abgedeckt sind. <strong>F = B¬C¬D + A¬B + ACD</strong>.",
+   "variante": "beispiel",
+   "abstand": "l"
+  },
+  {
+   "typ": "box",
+   "html": "Don't-cares dürfen beim Zusammenfassen mitspielen, aber nicht in die Primimplikantentabelle als Spalte. Ein Primimplikant, der nur Don't-cares abdeckt, wird nie gebraucht.",
+   "variante": "achtung",
+   "abstand": "l"
+  },
+  {
+   "typ": "h2",
+   "html": "9 · Entwurf und Analyse von Schaltnetzen",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Ein <strong>Schaltnetz</strong> (combinational circuit) hat kein Gedächtnis: Der Ausgang hängt nur von den aktuellen Eingängen ab. Brauchst du einen Zustand (z. B. „Schranke ist noch offen“), ist es ein Schaltwerk (Abschnitt 12).",
+   "abstand": "m"
+  },
+  {
+   "typ": "h3",
+   "html": "Kochrezept Entwurf (fünf Schritte)",
+   "abstand": "m"
+  },
+  {
+   "typ": "liste",
+   "html": "<li><strong>Spezifizieren:</strong> Was bedeutet jeder Eingang und Ausgang? Welcher Pegel ist aktiv? Unklare Formulierungen klären („zwei Sensoren aktiv“: genau zwei oder mindestens zwei?).</li><li><strong>Aufzählen:</strong> Wahrheitstabelle mit allen 2<sup>n</sup> Zeilen. Unmögliche oder egal-Zeilen als X markieren, aber nur, wenn die Anforderung das erlaubt.</li><li><strong>Vereinfachen:</strong> KV-Diagramm (bis 4 Variablen) oder QMC. Jeder Ausgang bekommt sein eigenes Diagramm.</li><li><strong>Umsetzen:</strong> Gatter wählen (AND/OR, nur NAND, MUX, Decoder …) und verbinden.</li><li><strong>Prüfen:</strong> Schaltung gegen die Anforderung testen, nicht nur gegen die Gleichung.</li>",
+   "abstand": "m",
+   "geordnet": true
+  },
+  {
+   "typ": "box",
+   "html": "<strong>Ungültig heißt nicht automatisch Don't-care.</strong> Die Eingabe 1010 ist kein BCD. Trotzdem gilt je nach Aufgabe:<br>1. Ein BCD-Fehlerdetektor <em>muss</em> E = 1 ausgeben → kein X.<br>2. Eine Anzeige für 8 und 9, wenn ungültige Codes nie ankommen → X erlaubt, L = a.<br>3. Eine Anzeige für 8 und 9, die sonst immer aus sein muss → L = 0, also L = a¬b¬c.<br>Die Anforderung entscheidet, nicht das Bitmuster.",
+   "variante": "achtung",
+   "abstand": "l"
+  },
+  {
+   "typ": "h3",
+   "html": "Beispiele aus LV 05",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Aufgabe</th><th>Ergebnis</th><th>Kernidee</th></tr><tr><td>Mehrheit 2 aus 3</td><td>M = ab + ac + bc</td><td>drei überlappende Zweierblöcke im KV-Diagramm</td></tr><tr><td>Ungleichheit zweier 2-Bit-Zahlen</td><td>Q = (a<sub>1</sub> ⊕ b<sub>1</sub>) + (a<sub>0</sub> ⊕ b<sub>0</sub>)</td><td>Problem pro Bitpaar zerlegen. Ein Unterschied reicht → ODER. a<sub>1</sub>⊕b<sub>1</sub>⊕a<sub>0</sub>⊕b<sub>0</sub> wäre falsch (A = 00, B = 11 ergibt 0)</td></tr><tr><td>BCD-Fehler (Codes 10–15)</td><td>E = ab + ac = a(b + c)</td><td>d fällt weg, weil es für die Gültigkeit egal ist. V = ¬E markiert gültige Ziffern</td></tr><tr><td>Maschinenfreigabe (LV 04)</td><td>F = ab + ac = a(b + c)</td><td>Schutzhaube a muss zu sein, dann Automatik b oder Hand c</td></tr><tr><td>Schranke (LV 02)</td><td>R = Q, L = ¬Q¬C</td><td>aus SOP vereinfacht. Für Q = 0, C = 1 sind beide 0, „Schranke offen halten“ braucht einen Speicher</td></tr><tr><td>Lüfter (LV 02)</td><td>F = M + AT</td><td>Σm(1, 3, 5, 6, 7) mit Bitfolge ATM</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "h3",
+   "html": "Siebensegment-Decoder (LV 04, Seminar 2.3 und 4.1)",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Ziffer</th><th>Segmente an</th></tr><tr><td>0</td><td>a b c d e f</td></tr><tr><td>1</td><td>b c</td></tr><tr><td>2</td><td>a b d e g</td></tr><tr><td>3</td><td>a b c d g</td></tr><tr><td>4</td><td>b c f g</td></tr><tr><td>5</td><td>a c d f g</td></tr><tr><td>6</td><td>a c d e f g</td></tr><tr><td>7</td><td>a b c</td></tr><tr><td>8</td><td>a b c d e f g</td></tr><tr><td>9</td><td>a b c d f g</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Eingang wxyz (w = MSB). Pro Segment ein eigenes KV-Diagramm, Felder 10–15 als X oder als 0, je nach Aufgabe. Mit X: F<sub>a</sub> = w + y + xz + ¬x¬z. Die Ergebnisse für b und c stehen in Abschnitt 13.2.",
+   "abstand": "m"
+  },
+  {
+   "typ": "h3",
+   "html": "Kochrezept Analyse (gegebene Schaltung → Funktion)",
+   "abstand": "m"
+  },
+  {
+   "typ": "liste",
+   "html": "<li>Alle Gatterausgänge benennen, von den Eingängen zum Ausgang hin (R, S, T …).</li><li><strong>Weg 1, Gleichungen:</strong> für jedes Gatter die Gleichung aufschreiben und von innen nach außen einsetzen. Am Ende ausmultiplizieren zur SOP.</li><li><strong>Weg 2, Tabelle:</strong> Wahrheitstabelle mit einer Spalte pro Zwischensignal, Spalte für Spalte füllen.</li><li>Ergebnis mit KV-Diagramm vereinfachen und die Funktion in Worten benennen (z. B. „das ist ein MUX“, „das ist eine Mehrheit“).</li>",
+   "abstand": "m",
+   "geordnet": true
+  },
+  {
+   "typ": "box",
+   "html": "<strong>Beispiel (LV 04):</strong> R = abc, S = a + b, T = ¬c·S, Out = R + T = abc + ¬c(a + b) = abc + a¬c + b¬c.",
+   "variante": "beispiel",
+   "abstand": "l"
+  },
+  {
+   "typ": "box",
+   "html": "<strong>Typische Frage:</strong> Seminar 5.1: Welche Funktion hat die Schaltung mit s2 s1 s0 und d7 … d0?<div><strong>So begründest du:</strong> Drei Steuereingänge wählen einen von acht Dateneingängen aus. Das ist ein <strong>8:1-Multiplexer</strong>: y = Σ m<sub>i</sub>(s2, s1, s0)·d<sub>i</sub>. Anwendung: Datenauswahl auf einem Bus, Parallel-seriell-Wandlung (s zählt hoch), Funktionsgenerator (Abschnitt 11.2).</div>",
+   "variante": "info",
+   "abstand": "l"
+  },
+  {
+   "typ": "h2",
+   "html": "10 · Rechenschaltungen",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Baustein</th><th>Summe</th><th>Übertrag</th></tr><tr><td>Halbaddierer (a, b)</td><td>s = a ⊕ b</td><td>c = ab</td></tr><tr><td>Volladdierer (a, b, c<sub>in</sub>)</td><td>s = a ⊕ b ⊕ c<sub>in</sub></td><td>c<sub>out</sub> = ab + c<sub>in</sub>(a ⊕ b) = ab + ac<sub>in</sub> + bc<sub>in</sub></td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Ein Volladdierer besteht aus zwei Halbaddierern und einem ODER. Die Form c<sub>out</sub> = ab + c<sub>in</sub>(a ⊕ b) ist nicht minimal, nutzt aber a ⊕ b doppelt (für Summe und Übertrag).",
+   "abstand": "m"
+  },
+  {
+   "typ": "h3",
+   "html": "Ripple-Carry-Addierer",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "n Volladdierer in Reihe, c<sub>out</sub> jeder Stufe an c<sub>in</sub> der nächsten, c<sub>0</sub> = 0. Einfach, aber langsam: Der Übertrag läuft durch alle Stufen, die Laufzeit wächst linear mit n.",
+   "abstand": "m"
+  },
+  {
+   "typ": "h3",
+   "html": "Carry-Lookahead (Zusatzstoff, „EXTRA“)",
+   "abstand": "m"
+  },
+  {
+   "typ": "code",
+   "html": "",
+   "sprache": "andere",
+   "text": "g_i = a_i·b_i   (generate: Stufe erzeugt Übertrag)\np_i = a_i ⊕ b_i (propagate: Stufe reicht Übertrag weiter)\nc_(i+1) = g_i + p_i·c_i        s_i = p_i ⊕ c_i\nc2 = g1 + p1·g0 + p1·p0·c0   … alle Überträge zweistufig parallel",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th></th><th>Ripple-Carry (4 Bit)</th><th>Carry-Lookahead (4 Bit)</th></tr><tr><td>c<sub>4</sub> nach</td><td>1t + 4·2t = 9t</td><td>1t + 2t = 3t</td></tr><tr><td>s<sub>3</sub> nach</td><td>8t</td><td>4t</td></tr><tr><td>Aufwand</td><td>2 Gatter pro Stufe</td><td>mehr Gatter, mehr Eingänge</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "h3",
+   "html": "Addierer-Subtrahierer",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Vor jeden b-Eingang ein XOR mit dem Steuersignal s, und c<sub>0</sub> = s:",
+   "abstand": "m"
+  },
+  {
+   "typ": "liste",
+   "html": "<li>s = 0: b<sub>i</sub> ⊕ 0 = b<sub>i</sub>, c<sub>0</sub> = 0 → A + B.</li><li>s = 1: b<sub>i</sub> ⊕ 1 = ¬b<sub>i</sub> (Einerkomplement), c<sub>0</sub> = 1 addiert die fehlende 1 → A + ¬B + 1 = A − B.</li><li>Überlauf: OVF = c<sub>n</sub> ⊕ c<sub>n−1</sub> (ein XOR an den beiden Überträgen des MSB).</li>",
+   "abstand": "m"
+  },
+  {
+   "typ": "h3",
+   "html": "ALU",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Rein kombinatorisch: zwei n-Bit-Dateneingänge, Funktionsauswahl (z. B. S2 S1 S0), n-Bit-Ergebnis und Statusbits (Übertrag, Überlauf). Innen stecken mehrere Rechenblöcke, ein Multiplexer wählt das Ergebnis aus. Beispiel 74HC382: S = 010 subtrahiert (0100 − 0001 = 0011), S = 101 bildet ODER (0100 + 0001 = 0101). Breitere ALUs: Carry-out der unteren an Carry-in der oberen.",
+   "abstand": "m"
+  },
+  {
+   "typ": "box",
+   "html": "<strong>Seminar 6.2 / 6.3 (ALU mit AND, OR, SETB, TSTB):</strong><br>• AND/OR bitweise: 8 Gatter nebeneinander, y<sub>i</sub> = a<sub>i</sub>b<sub>i</sub> bzw. a<sub>i</sub> + b<sub>i</sub>.<br>• Bitindex k = (b<sub>2</sub>b<sub>1</sub>b<sub>0</sub>)<sub>2</sub> mit einem <strong>3-zu-8-Decoder</strong> in eine Maske D<sub>7</sub> … D<sub>0</sub> umwandeln (genau ein D<sub>k</sub> = 1).<br>• SETB: y<sub>i</sub> = a<sub>i</sub> + D<sub>i</sub> (ODER mit der Maske setzt genau Bit k).<br>• TSTB: y<sub>8</sub> = Σ a<sub>i</sub>·D<sub>i</sub> (das ist ein 8:1-MUX mit Steuerung k), y<sub>7…0</sub> = 0.<br>• ALU: pro Bit ein 4:1-MUX mit Steuerung f<sub>1</sub>f<sub>0</sub> wählt zwischen a<sub>i</sub>b<sub>i</sub>, a<sub>i</sub> + b<sub>i</sub>, a<sub>i</sub> + D<sub>i</sub> und 0. r<sub>8</sub> = f<sub>1</sub>f<sub>0</sub>·a<sub>k</sub>. Den Decoder teilen sich SETB und TSTB.",
+   "variante": "info",
+   "abstand": "l"
+  },
+  {
+   "typ": "h2",
+   "html": "11 · Bausteine: Komparator, MUX, Tristate, Decoder, Encoder",
+   "abstand": "m"
+  },
+  {
+   "typ": "h3",
+   "html": "11.1 Größenkomparator (magnitude comparator)",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Eine Wahrheitstabelle für 2 × 4 Bit hätte 2⁸ = 256 Zeilen. Stattdessen nutzt man die Regelmäßigkeit: Das höchste Bit, in dem sich A und B unterscheiden, entscheidet.",
+   "abstand": "m"
+  },
+  {
+   "typ": "code",
+   "html": "",
+   "sprache": "andere",
+   "text": "c_i = a_i ⊙ b_i = a_i·b_i + ¬a_i·¬b_i        (Bit i gleich, XNOR)\n(A = B) = c3·c2·c1·c0\n(A > B) = a3¬b3 + c3·a2¬b2 + c3·c2·a1¬b1 + c3·c2·c1·a0¬b0\n(A < B) = ¬a3b3 + c3·¬a2b2 + c3·c2·¬a1b1 + c3·c2·c1·¬a0b0",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Baustein 74HC85, kaskadierbar. Anwendung: Thermostat. Ist-Temperatur (ADC) mit Sollwert (Tastatur) vergleichen, A &gt; B setzt die Heizung zurück, A &lt; B setzt sie, A = B hält den Zustand über ein SR-Latch.",
+   "abstand": "m"
+  },
+  {
+   "typ": "h3",
+   "html": "11.2 Multiplexer (MUX)",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Wählt mit n Steuerbits einen von 2<sup>n</sup> Dateneingängen aus: y = Σ m<sub>i</sub>(s)·d<sub>i</sub>. Ein Enable-Eingang setzt den Ausgang auf 0, wenn er inaktiv ist.",
+   "abstand": "m"
+  },
+  {
+   "typ": "h3",
+   "html": "Kochrezept: Funktion mit n Variablen über einen MUX mit n − 1 Steuereingängen",
+   "abstand": "m"
+  },
+  {
+   "typ": "liste",
+   "html": "<li>Die ersten n − 1 Variablen an die Steuereingänge legen, die letzte (z) bleibt übrig.</li><li>Jede Steuerkombination wählt zwei Zeilen der Wahrheitstabelle (z = 0 und z = 1).</li><li>F in diesen beiden Zeilen vergleichen: 0 0 → Eingang <strong>0</strong>, 1 1 → <strong>1</strong>, 0 1 → <strong>z</strong>, 1 0 → <strong>¬z</strong>.</li>",
+   "abstand": "m",
+   "geordnet": true
+  },
+  {
+   "typ": "box",
+   "html": "<strong>Beispiel (LV 07):</strong> F(x, y, z) = Σm(0, 3, 6, 7) mit 4:1-MUX, Steuerung x y: Eingang 0 = ¬z, 1 = z, 2 = 0, 3 = 1. Ein 4:1-MUX statt 8:1.",
+   "variante": "beispiel",
+   "abstand": "l"
+  },
+  {
+   "typ": "h3",
+   "html": "11.3 Tristate-Treiber und aktiv-low",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Steuerpin</th><th>Ausgang aktiv bei</th><th>hochohmig (Z) bei</th></tr><tr><td>aktiv-high E (74LS126)</td><td>E = 1</td><td>E = 0</td></tr><tr><td>aktiv-low ¬E (74LS125)</td><td>¬E = 0</td><td>¬E = 1</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Drei Zustände: 0, 1 und Z (hochohmig, wie abgeklemmt). So können mehrere Quellen an einem Bus hängen, solange immer nur eine aktiv ist. Ein Kreis am Pin oder ein Name mit Strich bzw. „_n“ heißt aktiv-low. Ein Decoder, der die Tristate-Treiber freigibt, ergibt einen MUX.",
+   "abstand": "m"
+  },
+  {
+   "typ": "h3",
+   "html": "11.4 Decoder",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "n Eingänge, 2<sup>n</sup> Ausgänge, genau ein Ausgang aktiv. Jeder Ausgang ist ein <strong>Minterm</strong> der Eingänge.",
+   "abstand": "m"
+  },
+  {
+   "typ": "liste",
+   "html": "<li><strong>Funktion mit Decoder:</strong> Decoder n → 2<sup>n</sup> plus ein ODER pro Ausgangsfunktion, das die passenden Minterme sammelt. Lohnt sich bei vielen Ausgängen mit wenigen Mintermen.</li><li>Volladdierer mit 3-zu-8-Decoder: S = f<sub>1</sub> + f<sub>2</sub> + f<sub>4</sub> + f<sub>7</sub>, C = f<sub>3</sub> + f<sub>5</sub> + f<sub>6</sub> + f<sub>7</sub>.</li><li>Bei <strong>aktiv-low-Ausgängen</strong> (z. B. 74LS138, mit NAND aufgebaut) statt ODER ein NAND nehmen (De Morgan).</li><li>Kaskadieren: 4-zu-16 aus zwei 3-zu-8. Das oberste Bit w gibt über die Enables entweder den einen oder den anderen frei.</li><li>Anwendung: Adressdecodierung bei Speichern, Bitmaske für SETB/TSTB.</li>",
+   "abstand": "m"
+  },
+  {
+   "typ": "h3",
+   "html": "11.5 Encoder und Prioritätsencoder",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Umkehrung des Decoders: 2<sup>n</sup> Eingänge, n-Bit-Code. Der einfache Encoder setzt voraus, dass genau ein Eingang aktiv ist:",
+   "abstand": "m"
+  },
+  {
+   "typ": "code",
+   "html": "",
+   "sprache": "andere",
+   "text": "Y0 = I1 + I3 + I5 + I7\nY1 = I2 + I3 + I6 + I7\nY2 = I4 + I5 + I6 + I7",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Der <strong>Prioritätsencoder</strong> gibt bei mehreren aktiven Eingängen den Code des höchstwertigen aus und meldet mit Idle, dass keiner aktiv ist. Dazu erst eine Prioritätsstufe, die alle niedrigeren Eingänge ausblendet: h<sub>7</sub> = I<sub>7</sub>, h<sub>6</sub> = I<sub>6</sub>¬I<sub>7</sub>, h<sub>5</sub> = I<sub>5</sub>¬I<sub>6</sub>¬I<sub>7</sub> …, Idle = ¬I<sub>0</sub>¬I<sub>1</sub> … ¬I<sub>7</sub>. Dann die h<sub>i</sub> in den normalen Encoder. Anwendung: Interrupt-Anforderungen am Mikroprozessor.",
+   "abstand": "m"
+  },
+  {
+   "typ": "h2",
+   "html": "12 · Schaltwerke (Seminar 7 und 8)",
+   "abstand": "m"
+  },
+  {
+   "typ": "box",
+   "html": "Die Folien zu Flipflops und Schaltwerken liegen noch nicht vor. Dieser Abschnitt stützt sich auf das Seminarheft und den Standardstoff aus Mano/Ciletti, nach dem die Vorlesung aufgebaut ist. Ergänzen, sobald die Folien da sind.",
+   "variante": "info",
+   "abstand": "l"
+  },
+  {
+   "typ": "absatz",
+   "html": "Ein <strong>Schaltwerk</strong> (sequential circuit) hat Speicher (Flipflops). Ausgang und Folgezustand hängen von den Eingängen <strong>und</strong> vom aktuellen Zustand ab. Beim getakteten Schaltwerk ändert sich der Zustand nur mit der Taktflanke.",
+   "abstand": "m"
+  },
+  {
+   "typ": "h3",
+   "html": "Flipflops",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Typ</th><th>Verhalten</th><th>Charakteristische Gleichung</th><th>Ansteuerung für Q → Q⁺</th></tr><tr><td>D</td><td>Q⁺ = D</td><td>Q⁺ = D</td><td>D = Q⁺</td></tr><tr><td>T</td><td>T = 0 halten, T = 1 umschalten</td><td>Q⁺ = T ⊕ Q</td><td>T = Q ⊕ Q⁺</td></tr><tr><td>JK</td><td>00 halten, 01 rücksetzen, 10 setzen, 11 umschalten</td><td>Q⁺ = J¬Q + ¬KQ</td><td>siehe Tabelle unten</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Q → Q⁺</th><th>J</th><th>K</th><th>T</th><th>D</th></tr><tr><td>0 → 0</td><td>0</td><td>X</td><td>0</td><td>0</td></tr><tr><td>0 → 1</td><td>1</td><td>X</td><td>1</td><td>1</td></tr><tr><td>1 → 0</td><td>X</td><td>1</td><td>1</td><td>0</td></tr><tr><td>1 → 1</td><td>X</td><td>0</td><td>0</td><td>1</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "box",
+   "html": "Im Seminarheft ist die JK-Gleichung durch die Formatierung verstümmelt („D = JQ′ + K′Q“, „Q⁺ = JQ + KQ“). Gemeint ist <strong>Q⁺ = J·¬Q + ¬K·Q</strong>. Ein JK-Flipflop mit J = K = T ist ein T-Flipflop.",
+   "variante": "achtung",
+   "abstand": "l"
+  },
+  {
+   "typ": "h3",
+   "html": "Kochrezept Analyse (Seminar 7)",
+   "abstand": "m"
+  },
+  {
+   "typ": "liste",
+   "html": "<li><strong>Eingangsgleichungen</strong> aus der Schaltung ablesen: D<sub>A</sub>, D<sub>B</sub> bzw. J<sub>A</sub>, K<sub>A</sub>, J<sub>B</sub>, K<sub>B</sub> als Funktion von Zustand (A, B) und Eingang x. Dazu die Ausgangsgleichung y.</li><li><strong>Zustandsgleichungen</strong>: in die charakteristische Gleichung einsetzen. Beim D-FF ist A⁺ = D<sub>A</sub>, beim JK-FF A⁺ = J<sub>A</sub>¬A + ¬K<sub>A</sub>A.</li><li><strong>Zustandstabelle</strong>: alle Kombinationen von A, B, x durchgehen (2<sup>Anzahl FF + Eingänge</sup> Zeilen), Folgezustand und Ausgang eintragen.</li><li><strong>Zustandsdiagramm</strong>: Kreise = Zustände, Pfeile = Übergänge. Beschriftung x/y (Mealy, Ausgang hängt von x ab) oder y im Kreis (Moore, Ausgang nur vom Zustand).</li><li>Verhalten in Worten beschreiben, z. B. „zählt bei x = 1 hoch“, „erkennt die Folge 11“.</li>",
+   "abstand": "m",
+   "geordnet": true
+  },
+  {
+   "typ": "h3",
+   "html": "Kochrezept Entwurf (Seminar 8.1)",
+   "abstand": "m"
+  },
+  {
+   "typ": "liste",
+   "html": "<li>Zustandsdiagramm → Zustandstabelle (aktueller Zustand, Eingang → Folgezustand, Ausgang).</li><li>Zustände binär codieren (Seminar 8.1: schon vorgegeben, 3 Flipflops A B C).</li><li>Für jedes Flipflop aus Q → Q⁺ die Ansteuerung ablesen (D = Q⁺, beim JK aus der Ansteuertabelle).</li><li><strong>Unbenutzte Zustände</strong> (bei 3 FF und 5 Zuständen: 3 Codes) als Don't-cares eintragen.</li><li>KV-Diagramme für jeden Flipflop-Eingang und den Ausgang, minimieren, Schaltung zeichnen.</li><li><strong>Unbenutzte Zustände prüfen:</strong> Was macht die fertige Schaltung, wenn sie zufällig (z. B. nach dem Einschalten) in einem davon startet? Landet sie nach ein paar Takten im normalen Ablauf, ist sie selbstkorrigierend. Bleibt sie in einer Schleife hängen (lock-out), muss man nachbessern.</li>",
+   "abstand": "m",
+   "geordnet": true
+  },
+  {
+   "typ": "box",
+   "html": "<strong>Typische Frage:</strong> Warum braucht der JK-Entwurf meist weniger Gatter als der D-Entwurf?<div><strong>So begründest du:</strong> Die Ansteuertabelle des JK-Flipflops hat in jeder Zeile ein X. Jede Funktion J und K hat also doppelt so viele Don't-cares wie D, die KV-Blöcke werden größer. Dafür braucht jedes JK-FF zwei Eingangsfunktionen statt einer.</div>",
+   "variante": "info",
+   "abstand": "l"
+  },
+  {
+   "typ": "h3",
+   "html": "Zustandsreduktion (Seminar 8.2)",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Zwei Zustände sind <strong>äquivalent</strong>, wenn sie für jeden Eingang denselben Ausgang liefern und in äquivalente Folgezustände gehen. Dann wird einer gestrichen und überall durch den anderen ersetzt. Das so lange wiederholen, bis sich nichts mehr ändert. Ergebnis in 13.6.",
+   "abstand": "m"
+  },
+  {
+   "typ": "h2",
+   "html": "13 · Durchgerechnete Seminaraufgaben",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Alle Ergebnisse habe ich mit einem Programm gegengeprüft. Die Herleitung steht so da, wie du sie in der Klausur aufschreiben würdest.",
+   "abstand": "m"
+  },
+  {
+   "typ": "h3",
+   "html": "13.1 Seminar 2.2 · Lampe mit drei Schaltern",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Lampe an bei: alle aus (000), nur a an (100), a und b an, c aus (110). Bitfolge abc, a = MSB.",
+   "abstand": "m"
+  },
+  {
+   "typ": "code",
+   "html": "",
+   "sprache": "andere",
+   "text": "SOP kanonisch:  F = ¬a¬b¬c + a¬b¬c + ab¬c = Σm(0, 4, 6)\nKürzen:         ¬a¬b¬c + a¬b¬c = ¬b¬c        a¬b¬c + ab¬c = a¬c\n                F = ¬b¬c + a¬c = ¬c·(a + ¬b)\nNur NAND:       F = ¬( ¬(¬b·¬c) · ¬(a·¬c) )\n                ¬b = NAND(b,b), ¬c = NAND(c,c)\n                F = NAND( NAND(¬b,¬c), NAND(a,¬c) )    → 5 NAND-Gatter",
+   "abstand": "m"
+  },
+  {
+   "typ": "box",
+   "html": "a¬b¬c wird für beide Zusammenfassungen gebraucht. Das darfst du, weil x + x = x (Term doppelt hinschreiben).",
+   "variante": "merke",
+   "abstand": "l"
+  },
+  {
+   "typ": "h3",
+   "html": "13.2 Seminar 2.3 und 4.1 · Siebensegment, Segmente b und c",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Segment c ist nur bei 2 aus, Segment b nur bei 5 und 6. Eingang wxyz.",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Fall</th><th>Segment c</th><th>Segment b</th></tr><tr><td>10–15 als <strong>Don't-care</strong></td><td>c = x + ¬y + z</td><td>b = ¬x + yz + ¬y¬z = ¬x + (y ⊙ z)</td></tr><tr><td>10–15 <strong>dunkel</strong> (= 0)</td><td>c = ¬wx + ¬wz + ¬x¬y</td><td>b = ¬w¬x + ¬x¬y + ¬wyz + ¬w¬y¬z</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Ohne Don't-cares werden die Terme länger, weil die großen Blöcke über die Zeilen 11 und 10 (wx = 11, 10) nicht mehr gehen. Das ist die Antwort auf 4.1 b: Die Don't-cares machen die Gleichung kürzer.",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Seminar 2.3 d: Mit c = x + ¬y + z liefert der Decoder für 10 (1010) c = 0 und für 11 bis 15 c = 1. Die Werte kommen aus der gewählten Gruppierung, nicht aus der Spezifikation.",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Seminar 4.1 d, c nur mit NAND: c = x + ¬y + z = ¬(¬x·y·¬z) = NAND(¬x, y, ¬z). Dazu zwei Inverter für ¬x und ¬z.",
+   "abstand": "m"
+  },
+  {
+   "typ": "h3",
+   "html": "13.3 Seminar 4.2 · Quine-McCluskey mit 5 Variablen",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "X(E, D, C, B, A), E = MSB: Minterme 5, 7, 9, 11, 14, 21, 23, 25, 27, 30, 31.",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Primimplikant</th><th>Term</th><th>deckt ab</th><th>essentiell?</th></tr><tr><td>–01–1</td><td>¬D·C·A</td><td>5, 7, 21, 23</td><td>ja (einziger für 5, 7, 21)</td></tr><tr><td>–10–1</td><td>D·¬C·A</td><td>9, 11, 25, 27</td><td>ja (einziger für 9, 11, 25)</td></tr><tr><td>–1110</td><td>D·C·B·¬A</td><td>14, 30</td><td>ja (einziger für 14)</td></tr><tr><td>1–111</td><td>E·C·B·A</td><td>23, 31</td><td>nein</td></tr><tr><td>11–11</td><td>E·D·B·A</td><td>27, 31</td><td>nein</td></tr><tr><td>1111–</td><td>E·D·C·B</td><td>30, 31</td><td>nein</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Nach den drei essentiellen ist nur m31 offen. Jeder der drei übrigen Primimplikanten deckt ihn mit 4 Literalen ab, es gibt also <strong>drei gleich gute Lösungen</strong>:",
+   "abstand": "m"
+  },
+  {
+   "typ": "code",
+   "html": "",
+   "sprache": "andere",
+   "text": "X = ¬DCA + D¬CA + DCB¬A + EDCB        (oder + ECBA, oder + EDBA)\n  = A·(C ⊕ D) + DCB¬A + EDCB",
+   "abstand": "m"
+  },
+  {
+   "typ": "h3",
+   "html": "13.4 Seminar 5.3 · 4-Bit-Addierer im Zweierkomplement mit Überlauf",
+   "abstand": "m"
+  },
+  {
+   "typ": "liste",
+   "html": "<li>Vier Volladdierer als Ripple-Carry, c<sub>0</sub> = 0 (bzw. c<sub>0</sub> = s beim Addierer-Subtrahierer).</li><li>OV = c<sub>4</sub> ⊕ c<sub>3</sub>: Überlauf genau dann, wenn Übertrag in das MSB und aus dem MSB verschieden sind.</li><li><strong>Fünfte Stelle gewinnen:</strong> Beide Operanden um ein Bit mit Vorzeichenerweiterung verlängern (a<sub>4</sub> = a<sub>3</sub>, b<sub>4</sub> = b<sub>3</sub>). Dann ist s<sub>4</sub> = a<sub>3</sub> ⊕ b<sub>3</sub> ⊕ c<sub>4</sub>. Gleichwertig: s<sub>4</sub> = s<sub>3</sub> ⊕ OV. Ohne Überlauf ist s<sub>4</sub> = s<sub>3</sub>, mit Überlauf das umgekehrte Vorzeichen.</li>",
+   "abstand": "m"
+  },
+  {
+   "typ": "box",
+   "html": "<strong>Probe:</strong> (+6) + (+3) = 0110 + 0011 = 1001, c<sub>3</sub> = 1, c<sub>4</sub> = 0 → OV = 1. s<sub>4</sub> = 1 ⊕ 1 = 0 → 01001 = +9 ✓.",
+   "variante": "beispiel",
+   "abstand": "l"
+  },
+  {
+   "typ": "h3",
+   "html": "13.5 Seminar 6.1 · Waschmaschine (QMC mit Don't-cares)",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>a b</th><th>Phase</th><th>Motor M an, wenn …</th></tr><tr><td>0 0</td><td>Stopp</td><td>nie</td></tr><tr><td>0 1</td><td>Vorwäsche</td><td>¬c·d (kalt, Wasser mindestens h<sub>0</sub>)</td></tr><tr><td>1 0</td><td>Hauptwäsche</td><td>¬c·d·¬e + c·¬d (kalt und h<sub>0</sub> ≤ Wasser &lt; h<sub>1</sub>, oder warm und Wasser &lt; h<sub>0</sub>)</td></tr><tr><td>1 1</td><td>Spülen</td><td>¬c·d</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Sensoren: c = 1 bei T ≥ T<sub>0</sub>, d = 1 bei Wasser ≥ h<sub>0</sub>, e = 1 bei Wasser ≥ h<sub>1</sub>. Weil h<sub>1</sub> &gt; h<sub>0</sub>, ist <strong>e = 1 und d = 0 unmöglich</strong> (über der oberen, aber unter der unteren Marke). Das sind in jeder Phase und bei jedem c Don't-cares.",
+   "abstand": "m"
+  },
+  {
+   "typ": "code",
+   "html": "",
+   "sprache": "andere",
+   "text": "M(a,b,c,d,e), a = MSB\nEinsen:      10, 11, 18, 20, 26, 27\nDon't-cares: 1, 5, 9, 13, 17, 21, 25, 29   (alle mit d = 0, e = 1)\n\nPrimimplikanten (nur die, die Einsen abdecken):\n  -101-   b·¬c·d        10, 11, 26, 27   essentiell\n  1-010   a·¬c·d·¬e     18, 26           essentiell\n  1010-   a·¬b·c·¬d     20               essentiell (nutzt Don't-care 21)\n  -10-1   b·¬c·e        11, 27           überflüssig\n\nM = b·¬c·d + a·¬c·d·¬e + a·¬b·c·¬d",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Die Schaltung: drei UND-Gatter (3, 4 und 4 Eingänge) und ein ODER mit 3 Eingängen, dazu Inverter für ¬b, ¬c, ¬d, ¬e. Der erste Term deckt Vorwäsche und Spülen ab, die anderen beiden die Hauptwäsche (und überlappen mit Spülen).",
+   "abstand": "m"
+  },
+  {
+   "typ": "h3",
+   "html": "13.6 Seminar 8.2 · Zustandsreduktion",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Schritt</th><th>Vergleich</th><th>Ergebnis</th></tr><tr><td>1</td><td>d und h: beide → g / a, Ausgang 1 / 0</td><td>h = d</td></tr><tr><td>2</td><td>b und e: beide → d / c, Ausgang 0 / 0</td><td>e = b</td></tr><tr><td>3</td><td>c: → f / e = f / b, Ausgang 0 / 0, genau wie a</td><td>c = a</td></tr><tr><td>4</td><td>a ↔ b? Folgezustände f bzw. d, f hat Ausgang 1 / 1, d hat 1 / 0</td><td>nicht äquivalent</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Zustand</th><th>x = 0 →</th><th>x = 1 →</th><th>y bei x = 0</th><th>y bei x = 1</th></tr><tr><td>a</td><td>f</td><td>b</td><td>0</td><td>0</td></tr><tr><td>b</td><td>d</td><td>a</td><td>0</td><td>0</td></tr><tr><td>d</td><td>g</td><td>a</td><td>1</td><td>0</td></tr><tr><td>f</td><td>f</td><td>b</td><td>1</td><td>1</td></tr><tr><td>g</td><td>g</td><td>d</td><td>0</td><td>1</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Aus 8 Zuständen werden 5. Für 5 Zustände braucht man immer noch 3 Flipflops, es bleiben aber 3 Codes als Don't-cares für den Entwurf.",
+   "abstand": "m"
+  },
+  {
+   "typ": "h2",
+   "html": "14 · Glossar Englisch – Deutsch",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Englisch</th><th>Deutsch</th></tr><tr><td>radix, base</td><td>Basis</td></tr><tr><td>1's / 2's complement</td><td>Einer- / Zweierkomplement</td></tr><tr><td>signed magnitude</td><td>Betrag und Vorzeichen</td></tr><tr><td>overflow / carry / borrow</td><td>Überlauf / Übertrag / Borgen</td></tr><tr><td>parity bit</td><td>Paritätsbit</td></tr><tr><td>truth table</td><td>Wahrheitstabelle</td></tr><tr><td>literal</td><td>Literal (Variable oder ihre Negation)</td></tr><tr><td>sum of products (SOP)</td><td>disjunktive Normalform (DNF)</td></tr><tr><td>product of sums (POS)</td><td>konjunktive Normalform (KNF)</td></tr><tr><td>minterm / maxterm</td><td>Minterm / Maxterm</td></tr><tr><td>K-map</td><td>KV-Diagramm</td></tr><tr><td>(essential) prime implicant</td><td>(essentieller) Primimplikant</td></tr><tr><td>don't-care condition</td><td>nicht festgelegter Funktionswert, Don't-care</td></tr><tr><td>logic diagram, function plan</td><td>Logikplan, Schaltplan</td></tr><tr><td>half / full adder</td><td>Halb- / Volladdierer</td></tr><tr><td>ripple carry / carry lookahead</td><td>Übertragskette / Übertragsvorausberechnung</td></tr><tr><td>multiplexer / decoder / encoder</td><td>Multiplexer / Decoder / Encoder (Codierer)</td></tr><tr><td>three-state buffer</td><td>Tristate-Treiber</td></tr><tr><td>asserted / active-low</td><td>aktiv / low-aktiv</td></tr><tr><td>requirement</td><td>Anforderung</td></tr><tr><td>majority decision</td><td>Mehrheitsentscheidung</td></tr><tr><td>combinational / sequential circuit</td><td>Schaltnetz / Schaltwerk</td></tr><tr><td>flip-flop, latch</td><td>Flipflop, Latch</td></tr><tr><td>state table / state diagram</td><td>Zustandstabelle / Zustandsdiagramm</td></tr><tr><td>state reduction</td><td>Zustandsreduktion</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "h2",
+   "html": "15 · Checkliste vor der Klausur",
+   "abstand": "m"
+  },
+  {
+   "typ": "liste",
+   "html": "<li>Zahlen: dezimal ↔ binär/oktal/hex inklusive Nachkommastellen, Basis aus einer Gleichung bestimmen.</li><li>Komplemente: 1K, 2K, 9er, 10er, 16er bilden. Subtraktion mit Komplement, Fall „kein Übertrag = negativ“. Überlauf mit c<sub>n</sub> ⊕ c<sub>n−1</sub>.</li><li>Codes: BCD, Gray, ASCII-Grundwerte, Paritätsbit gerade/ungerade setzen.</li><li>Algebra: alle Gesetze in beiden dualen Formen, De Morgan sicher, a + ¬ab = a + b.</li><li>Kanonische Formen: Σ/∏ aus der Tabelle, ineinander umwandeln über die komplementären Indizes.</li><li>NAND/NOR: SOP → NAND–NAND, POS → NOR–NOR, Polarität jeder Leitung prüfen.</li><li>KV-Diagramm bis 4 Variablen mit Don't-cares, Primimplikanten und essentielle benennen können.</li><li>QMC: Gruppieren, Kombinieren, Primimplikantentabelle. Don't-cares nicht als Spalte.</li><li>Entwurf: Anforderung präzisieren, entscheiden ob X erlaubt ist, gegen die Anforderung prüfen.</li><li>Analyse: Zwischensignale benennen, Gleichungen einsetzen oder Tabelle füllen.</li><li>Addierer: HA, VA, Ripple-Carry, Addierer-Subtrahierer mit XOR, 5. Stelle per Vorzeichenerweiterung.</li><li>Bausteine: Komparator-Gleichungen, Funktion mit MUX (0/1/z/¬z), Funktion mit Decoder + ODER, Prioritätsencoder.</li><li>Schaltwerke: FF-Gleichungen und Ansteuertabellen, Analyse- und Entwurfsablauf, unbenutzte Zustände prüfen, Zustandsreduktion.</li>",
+   "abstand": "m"
+  }
+ ],
+ "modul": "Automatisierungstechnik"
+}

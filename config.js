@@ -15,6 +15,7 @@ window.SAMMLUNG_CONFIG = {
   // Module = Kanäle im Portal: Reihenfolge und Kanalfarbe.
   // Ein Modul, das hier fehlt, erscheint trotzdem (am Ende, in Grau).
   module: [
+    { name: "Automatisierungstechnik", farbe: "#ff5c6c" },
     { name: "Regelungstechnik", farbe: "#f4c430" },
     { name: "Elektronik",       farbe: "#3fc1d6" },
     { name: "GET",              farbe: "#e05fb5" },

@@ -1,6 +1,13 @@
 {
  "docs": [
   {
+   "id": "uebersicht-automatisierungstechnik",
+   "titel": "Übersicht Automatisierungstechnik",
+   "untertitel": "Teil GAT (Prof. Pretschner): Zahlen, Codes, Boolesche Algebra, KV/QMC, Schaltnetze, Rechenwerke, Bausteine, Schaltwerke – mit gelösten Seminaraufgaben",
+   "stand": "2026-11-30",
+   "modul": "Automatisierungstechnik"
+  },
+  {
    "id": "uebersicht-regelungstechnik",
    "titel": "Übersicht Regelungstechnik",
    "untertitel": "Kochrezepte für die vier Klausuraufgaben – mit Lösungen der Altklausuren 2022 und 2025",
