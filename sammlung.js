@@ -176,8 +176,9 @@
       await ghSchreiben(`docs-data/${doc.id}.json`, JSON.stringify(doc, null, 1), `Übersicht: ${doc.titel}`);
       const idxRaw = await ghLesen("docs-data/index.json");
       const idx = idxRaw ? JSON.parse(idxRaw.text) : { docs: [] };
-      const eintrag = { id:doc.id, titel:doc.titel, untertitel:doc.untertitel||"", stand:doc.stand };
       const i = idx.docs.findIndex(d=>d.id===doc.id);
+      const modul = doc.modul || (i>=0 ? idx.docs[i].modul : "") || "";
+      const eintrag = { id:doc.id, titel:doc.titel, untertitel:doc.untertitel||"", stand:doc.stand, modul };
       if (i>=0) idx.docs[i] = eintrag; else idx.docs.unshift(eintrag);
       await ghSchreiben("docs-data/index.json", JSON.stringify(idx, null, 1), `Index: ${doc.titel}`);
       lokalLoeschen(doc.id); // Entwurf ist jetzt veröffentlicht
@@ -201,7 +202,7 @@
   }
 
   /* ---------- Trainer per Browser hochladen ---------- */
-  async function trainerHochladen(datei, titel, beschreibung){
+  async function trainerHochladen(datei, titel, beschreibung, modul, art){
     if (schreibmodus() !== "github") throw new Error("Dafür bitte einloggen (GitHub-Modus).");
     const name = datei.name.replace(/[^\w.\-äöüÄÖÜß]/g,"_");
     const b64 = await new Promise((res,rej)=>{
@@ -214,7 +215,9 @@
     if (!titel) return; // Begleitdatei (z. B. .js): nur ablegen, nicht ins Manifest
     const mRaw = await ghLesen("trainer/manifest.json");
     const m = mRaw ? JSON.parse(mRaw.text) : { trainer: [] };
-    m.trainer.push({ datei:`trainer/${name}`, titel: titel||name, beschreibung: beschreibung||"" });
+    const eintrag = { datei:`trainer/${name}`, modul: modul||"", art: art||"trainer", titel: titel||name, beschreibung: beschreibung||"" };
+    const j = m.trainer.findIndex(t=>t.datei===eintrag.datei);
+    if (j>=0) m.trainer[j] = eintrag; else m.trainer.push(eintrag);
     await ghSchreiben("trainer/manifest.json", JSON.stringify(m, null, 1), `Manifest: ${titel||name}`);
   }
 

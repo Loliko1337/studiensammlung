@@ -3,77 +3,41 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Studiensammlung · Portal</title>
-<link rel="stylesheet" href="stil.css?v=9">
-<script src="config.js?v=9"></script>
-<script src="sammlung.js?v=9" defer></script>
+<title>Studiensammlung</title>
+<link rel="preload" href="schrift/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stil.css?v=10">
+<script src="config.js?v=10"></script>
+<script src="sammlung.js?v=10" defer></script>
 </head>
 <body>
 <div class="wrap">
 
   <header class="top">
     <div class="brand">
-      <p class="eyebrow">Laborregal · Semestermaterial</p>
       <h1 id="portalTitel">Studiensammlung</h1>
       <div class="sub" id="portalUntertitel"></div>
     </div>
-    <div class="kopf-aktionen">
-      <div class="readout aus" id="statusReadout">
-        <span class="rlabel">Modus</span>
-        <span class="rval" id="statusWert">GAST</span>
-      </div>
-      <button class="btn" id="btnLogin">Anmelden</button>
-      <a class="btn primaer" id="btnNeu" href="editor.html" hidden>+ Neue Übersicht</a>
-    </div>
+    <label class="suche"><span>Suchen</span><input type="search" id="suche" placeholder="z. B. Bode, Routh, Transistor" autocomplete="off"></label>
   </header>
 
-  <!-- Übersichten -->
-  <section class="abschnitt">
-    <div class="abschnitt-kopf">
-      <h2>Übersichten &amp; Zusammenfassungen</h2>
-      <span class="zaehler" id="zaehlerDocs"></span>
-    </div>
-    <div class="raster" id="rasterDocs"></div>
-    <div class="leer" id="leerDocs" hidden>
-      Noch keine Übersichten veröffentlicht.
-      <span class="nur-admin" hidden> Melde dich an und klicke auf <strong>+ Neue Übersicht</strong>, um die erste zu bauen.</span>
-    </div>
-  </section>
+  <nav class="legende" id="legende" aria-label="Module"></nav>
 
-  <!-- Lokale Entwürfe (nur sichtbar wenn vorhanden) -->
-  <section class="abschnitt" id="abschnittEntwuerfe" hidden>
-    <div class="abschnitt-kopf">
-      <h2>Entwürfe auf diesem Gerät</h2>
-      <span class="zaehler" id="zaehlerEntwuerfe"></span>
-    </div>
-    <div class="raster" id="rasterEntwuerfe"></div>
-  </section>
+  <main class="kanaele" id="kanaele"></main>
+  <p class="leer" id="keineTreffer" hidden>Nichts gefunden. Probier einen anderen Begriff, z. B. ein Bauteil oder ein Verfahren.</p>
+  <p class="leer" id="hostHinweis" hidden>
+    Diese Seite wurde direkt als Datei geöffnet. Inhalte aus <code>docs-data/</code> und <code>trainer/manifest.json</code>
+    lassen sich so nicht laden. Öffne die Sammlung über GitHub Pages oder starte lokal einen kleinen Webserver.
+  </p>
 
-  <!-- Trainer -->
-  <section class="abschnitt">
-    <div class="abschnitt-kopf">
-      <h2>Interaktive Trainer</h2>
-      <div style="display:flex;gap:10px;align-items:baseline">
-        <span class="zaehler" id="zaehlerTrainer"></span>
-        <button class="btn klein nur-admin" id="btnTrainerUpload" hidden>+ Trainer hochladen</button>
-      </div>
-    </div>
-    <div class="raster" id="rasterTrainer"></div>
-    <div class="leer" id="leerTrainer" hidden>
-      Keine Trainer gefunden. Lege HTML-Dateien im Ordner <code>trainer/</code> ab und
-      trage sie in <code>trainer/manifest.json</code> ein — oder lade sie nach dem Anmelden direkt hier hoch.
-    </div>
-  </section>
-
-  <div class="hinweis kein-druck" id="hostHinweis" hidden>
-    Diese Seite wurde direkt als Datei geöffnet — Inhalte aus <code>docs-data/</code> und
-    <code>trainer/manifest.json</code> können so nicht geladen werden. Öffne die Sammlung über den
-    Hosting-Link (z.&nbsp;B. GitHub Pages) oder starte lokal einen Mini-Server.
-  </div>
-
+  <footer class="fusszeile">
+    <div class="readout aus" id="statusReadout"><span class="rlabel">Modus</span><span class="rval" id="statusWert">Gast</span></div>
+    <button class="btn" id="btnLogin">Anmelden</button>
+    <a class="btn primaer nur-admin" id="btnNeu" href="editor.html" hidden>Neue Übersicht</a>
+    <button class="btn nur-admin" id="btnTrainerUpload" hidden>Datei hochladen</button>
+  </footer>
 </div>
 
-<!-- Login-Dialog -->
+<!-- Login -->
 <dialog id="dlgLogin">
   <h2>Anmelden</h2>
   <p id="loginText"></p>
@@ -81,8 +45,8 @@
   <input type="password" id="tokenInput" placeholder="github_pat_…" autocomplete="off">
   <div class="hinweis">
     Token erstellen: GitHub → Settings → Developer settings → <strong>Fine-grained tokens</strong> →
-    „Generate new token" → nur dieses Repository auswählen → Berechtigung
-    <strong>Contents: Read and write</strong>. Der Token bleibt ausschließlich in diesem Browser gespeichert.
+    „Generate new token“ → nur dieses Repository auswählen → Berechtigung
+    <strong>Contents: Read and write</strong>. Der Token bleibt nur in diesem Browser gespeichert.
   </div>
   <div class="hinweis fehler" id="loginFehler" hidden></div>
   <div class="dialog-fuss">
@@ -92,18 +56,27 @@
   </div>
 </dialog>
 
-<!-- Trainer-Upload-Dialog -->
+<!-- Upload -->
 <dialog id="dlgUpload">
-  <h2>Trainer hochladen</h2>
-  <p>Die HTML-Datei wird in den Ordner <code>trainer/</code> des Repositorys übernommen und
-     erscheint danach automatisch im Portal. Gehören mehrere Dateien zusammen (z.&nbsp;B. eine
-     <code>.js</code>-Datei), lade sie nacheinander hoch — nur die HTML-Datei braucht Titel und Beschreibung.</p>
+  <h2>Datei hochladen</h2>
+  <p>Die Datei landet im Ordner <code>trainer/</code> und erscheint danach im Portal. Begleitdateien (z. B. <code>.js</code>)
+     lädst du einzeln hoch, nur die HTML-Datei braucht Titel, Modul und Art.</p>
   <label for="uplDatei">Datei</label>
   <input type="file" id="uplDatei" accept=".html,.htm,.js,.css,.json,.svg,.png">
-  <label for="uplTitel">Titel (für die Kachel)</label>
-  <input type="text" id="uplTitel" placeholder="z. B. Antestat-Trainer V2">
+  <label for="uplTitel">Titel</label>
+  <input type="text" id="uplTitel" placeholder="z. B. Antestat V3 · Operationsverstärker">
   <label for="uplBeschreibung">Kurzbeschreibung</label>
-  <input type="text" id="uplBeschreibung" placeholder="Worum geht's?">
+  <input type="text" id="uplBeschreibung" placeholder="Worum geht es?">
+  <label for="uplModul">Modul</label>
+  <input type="text" id="uplModul" list="modulListe" placeholder="z. B. Elektronik">
+  <datalist id="modulListe"></datalist>
+  <label for="uplArt">Art</label>
+  <select id="uplArt">
+    <option value="trainer">Trainer (Aufgaben mit Auswertung)</option>
+    <option value="werkzeug">Werkzeug (interaktiv, ohne Aufgaben)</option>
+    <option value="zusammenfassung">Zusammenfassung / Formelsammlung</option>
+    <option value="klausur">Probeklausur</option>
+  </select>
   <div class="hinweis fehler" id="uplFehler" hidden></div>
   <div class="hinweis ok-meldung" id="uplOk" hidden></div>
   <div class="dialog-fuss">
@@ -112,98 +85,142 @@
   </div>
 </dialog>
 
+<style>
+  .fusszeile{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:40px;padding-top:18px;border-top:1px solid var(--raster)}
+</style>
+
 <script defer>
-document.addEventListener("DOMContentLoaded", async () => {
+document.addEventListener("DOMContentLoaded", () => {
   const S = window.Sammlung, C = S.CFG;
   const $ = id => document.getElementById(id);
-
+  const esc = S.esc;
   $("portalTitel").textContent = C.titel || "Studiensammlung";
   $("portalUntertitel").textContent = C.untertitel || "";
-  document.title = (C.titel || "Studiensammlung") + " · Portal";
-
   if (location.protocol === "file:") $("hostHinweis").hidden = false;
+
+  const ART = { uebersicht:"Übersicht", zusammenfassung:"Zusammenfassung", klausur:"Probeklausur", trainer:"Trainer", werkzeug:"Werkzeug" };
+  const ART_ORDNUNG = Object.keys(ART);
+  const MODULE = (C.module || []).map(m => m.name);
+  const FARBE = Object.fromEntries((C.module || []).map(m => [m.name, m.farbe]));
+  const OHNE_MODUL = "Ohne Modul";
+
+  let docs = [], trainer = [];
+
+  /* ---------- Hilfen ---------- */
+  function datum(s){ return s ? `${s.slice(8,10)}.${s.slice(5,7)}.` : ""; }
+  function welle(n){            // kleine Messkurve im Kanalkopf, je Kanal leicht anders
+    let d = "M0 12";
+    for (let x = 5; x <= 200; x += 5){
+      const a = 0.4 + 0.6 * ((x*7 + n*13) % 10) / 10;
+      d += ` L${x} ${(12 + 8 * ((Math.floor(x/10) + n) % 2 ? -1 : 1) * a).toFixed(1)}`;
+    }
+    return d;
+  }
+  function eintraege(){
+    const e = docs.map(d => ({ titel:d.titel, text:d.untertitel||"", modul:d.modul||OHNE_MODUL, art:"uebersicht",
+                               stand:d.stand||"", href:"viewer.html?doc="+encodeURIComponent(d.id), id:d.id }))
+      .concat(trainer.map(t => ({ titel:t.titel, text:t.beschreibung||"", modul:t.modul||OHNE_MODUL, art:t.art||"trainer",
+                               stand:"", href:t.datei })));
+    const entwuerfe = Object.values(S.lokaleDocs()).filter(d => !docs.some(x => x.id === d.id))
+      .map(d => ({ titel:d.titel||"Ohne Titel", text:"Nur in diesem Browser gespeichert", modul:"Entwürfe", art:"entwurf",
+                   stand:d.stand||"", href:"editor.html?doc="+encodeURIComponent(d.id), entwurf:true }));
+    return entwuerfe.concat(e);
+  }
+  function modulReihenfolge(liste){
+    const vorhanden = [...new Set(liste.map(e => e.modul))];
+    const bekannt = MODULE.filter(m => vorhanden.includes(m));
+    const rest = vorhanden.filter(m => !MODULE.includes(m) && m !== "Entwürfe").sort();
+    return (vorhanden.includes("Entwürfe") ? ["Entwürfe"] : []).concat(bekannt, rest);
+  }
+
+  /* ---------- Zeichnen ---------- */
+  function zeichnen(){
+    const liste = eintraege();
+    const module = modulReihenfolge(liste);
+    const ziel = $("kanaele"), leg = $("legende");
+    ziel.innerHTML = ""; leg.innerHTML = "";
+    let kanalNr = 0;
+    module.forEach((m, n) => {
+      const farbe = m === "Entwürfe" ? "#f4c430" : (FARBE[m] || "#8796a2");
+      const kennung = m === "Entwürfe" ? "ENT" : "CH" + (++kanalNr);
+      const anker = "modul-" + S.slug(m);
+      const zeilen = liste.filter(e => e.modul === m)
+        .sort((a,b) => (ART_ORDNUNG.indexOf(a.art) - ART_ORDNUNG.indexOf(b.art)) || a.titel.localeCompare(b.titel, "de"));
+
+      const sek = document.createElement("section");
+      sek.className = "kanal"; sek.id = anker; sek.style.setProperty("--ch", farbe);
+      sek.innerHTML = `
+        <div class="kanalkopf">
+          <span class="ch">${kennung}</span><h2>${esc(m)}</h2>
+          <svg viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true"><path d="${welle(n)}"/></svg>
+          <span class="zahl" title="Einträge">${zeilen.length}</span>
+        </div>`;
+      zeilen.forEach(e => {
+        const a = document.createElement("a");
+        a.className = "zeile" + (e.entwurf ? " entwurf" : "");
+        a.href = e.href;
+        a.dataset.s = [e.titel, e.text, e.modul, ART[e.art] || "Entwurf"].join(" ").toLowerCase();
+        a.innerHTML = `<span class="art">${e.entwurf ? "Entwurf" : ART[e.art]}</span>
+          <span class="t">${esc(e.titel)}</span><span class="d">${esc(e.text)}</span><span class="st">${datum(e.stand)}</span>`;
+        if (e.id){
+          const w = document.createElement("span");
+          w.className = "werkzeug-knopf nur-admin"; w.hidden = true;
+          w.innerHTML = `<a class="btn klein" href="editor.html?doc=${encodeURIComponent(e.id)}">Bearbeiten</a>`;
+          w.addEventListener("click", ev => ev.stopPropagation());
+          a.appendChild(w);
+        }
+        sek.appendChild(a);
+      });
+      ziel.appendChild(sek);
+
+      const l = document.createElement("a");
+      l.href = "#" + anker; l.style.setProperty("--ch", farbe);
+      l.innerHTML = `<b>${kennung}</b>${esc(m)}`;
+      leg.appendChild(l);
+    });
+    $("modulListe").innerHTML = MODULE.map(m => `<option value="${esc(m)}">`).join("");
+    filtern(); statusZeigen();
+  }
+
+  /* ---------- Suche ---------- */
+  function filtern(){
+    const woerter = $("suche").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let treffer = 0;
+    document.querySelectorAll(".kanal").forEach(k => {
+      let n = 0;
+      k.querySelectorAll(".zeile").forEach(z => {
+        const ok = woerter.every(w => z.dataset.s.includes(w));
+        z.hidden = !ok; if (ok) n++;
+      });
+      k.hidden = n === 0; treffer += n;
+      const l = document.querySelector(`.legende a[href="#${k.id}"]`);
+      if (l) l.hidden = n === 0;
+    });
+    $("keineTreffer").hidden = treffer > 0 || !document.querySelector(".kanal");
+  }
+  $("suche").addEventListener("input", filtern);
+  document.addEventListener("keydown", e => {
+    if (e.key === "/" && document.activeElement.tagName !== "INPUT"){ e.preventDefault(); $("suche").focus(); }
+  });
+
+  S.lebendLaden("docs-data/index.json", idx => { docs = idx.docs || []; zeichnen(); });
+  S.lebendLaden("trainer/manifest.json", man => { trainer = man.trainer || []; zeichnen(); });
 
   /* ---------- Status / Adminmodus ---------- */
   function statusZeigen(){
     const admin = S.eingeloggt();
-    $("statusWert").textContent = admin ? (S.repoKonfiguriert() ? "ADMIN" : "LOKAL") : "GAST";
+    $("statusWert").textContent = admin ? (S.repoKonfiguriert() ? "Admin" : "Lokal") : "Gast";
     $("statusReadout").classList.toggle("aus", !admin);
-    $("btnLogin").textContent = admin ? "Angemeldet ✓" : "Anmelden";
-    $("btnNeu").hidden = !admin;
+    $("btnLogin").textContent = admin ? "Angemeldet" : "Anmelden";
     document.querySelectorAll(".nur-admin").forEach(e => e.hidden = !admin);
   }
-
-  /* ---------- Übersichten: sofort anzeigen, im Hintergrund auffrischen ---------- */
-  function renderDocs(idx){
-    const rD = $("rasterDocs");
-    rD.innerHTML = "";
-    idx.docs.forEach(d => {
-      const a = document.createElement("a");
-      a.className = "karte doc";
-      a.href = "viewer.html?doc=" + encodeURIComponent(d.id);
-      a.innerHTML = `
-        <span class="modul">Übersicht</span>
-        <h3>${S.esc(d.titel)}</h3>
-        <p>${S.esc(d.untertitel || "")}</p>
-        <div class="fuss"><span>Stand ${S.esc(d.stand || "")}</span><span class="led"></span></div>
-        <div class="karten-werkzeuge nur-admin" hidden>
-          <a class="btn klein" href="editor.html?doc=${encodeURIComponent(d.id)}">Bearbeiten</a>
-        </div>`;
-      a.querySelectorAll(".karten-werkzeuge a").forEach(x => x.addEventListener("click", e => e.stopPropagation()));
-      rD.appendChild(a);
-    });
-    $("zaehlerDocs").textContent = idx.docs.length + " veröffentlicht";
-    $("leerDocs").hidden = idx.docs.length > 0;
-
-    // Lokale Entwürfe (nur die, die nicht veröffentlicht sind)
-    const entwuerfe = Object.values(S.lokaleDocs()).filter(d => !idx.docs.some(x => x.id === d.id));
-    $("abschnittEntwuerfe").hidden = !entwuerfe.length;
-    if (entwuerfe.length){
-      $("zaehlerEntwuerfe").textContent = entwuerfe.length + " nur in diesem Browser";
-      const rE = $("rasterEntwuerfe");
-      rE.innerHTML = "";
-      entwuerfe.forEach(d => {
-        const a = document.createElement("a");
-        a.className = "karte doc entwurf";
-        a.href = "editor.html?doc=" + encodeURIComponent(d.id);
-        a.innerHTML = `
-          <span class="modul">Entwurf</span>
-          <h3>${S.esc(d.titel || "Ohne Titel")}</h3>
-          <p>${S.esc(d.untertitel || "")}</p>
-          <div class="fuss"><span>Stand ${S.esc(d.stand || "")}</span><span class="led"></span></div>`;
-        rE.appendChild(a);
-      });
-    }
-    statusZeigen(); // .nur-admin-Sichtbarkeit nach jedem Neuzeichnen anwenden
-  }
-  S.lebendLaden("docs-data/index.json", renderDocs);
-
-  /* ---------- Trainer: sofort anzeigen, im Hintergrund auffrischen ---------- */
-  function renderTrainer(man){
-    const rT = $("rasterTrainer");
-    rT.innerHTML = "";
-    man.trainer.forEach(t => {
-      const a = document.createElement("a");
-      a.className = "karte";
-      a.href = t.datei;
-      a.innerHTML = `
-        <span class="modul">Trainer</span>
-        <h3>${S.esc(t.titel)}</h3>
-        <p>${S.esc(t.beschreibung || "")}</p>
-        <div class="fuss"><span>interaktiv</span><span class="led"></span></div>`;
-      rT.appendChild(a);
-    });
-    $("zaehlerTrainer").textContent = man.trainer.length + " Module";
-    $("leerTrainer").hidden = man.trainer.length > 0;
-  }
-  S.lebendLaden("trainer/manifest.json", renderTrainer);
 
   /* ---------- Login ---------- */
   const dlg = $("dlgLogin");
   $("btnLogin").addEventListener("click", () => {
     $("loginText").textContent = S.repoKonfiguriert()
-      ? `Repository: ${C.owner}/${C.repo}. Mit deinem Token kannst du Übersichten veröffentlichen und Trainer hochladen.`
-      : "Es ist noch kein Repository in config.js eingetragen — du kannst dich trotzdem anmelden und im Lokal-Modus Entwürfe bauen.";
+      ? `Repository: ${C.owner}/${C.repo}. Mit deinem Token kannst du Übersichten veröffentlichen und Dateien hochladen.`
+      : "In config.js ist noch kein Repository eingetragen. Du kannst dich trotzdem anmelden und Entwürfe lokal bauen.";
     $("btnLogout").hidden = !S.eingeloggt();
     $("loginFehler").hidden = true;
     $("tokenInput").value = "";
@@ -213,7 +230,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   $("btnLogout").addEventListener("click", () => { S.setToken(""); statusZeigen(); dlg.close(); });
   $("btnLoginOk").addEventListener("click", async () => {
     const t = $("tokenInput").value.trim();
-    if (!t){ zeigFehler("Bitte Token einfügen."); return; }
+    if (!t){ zeigFehler("Bitte den Token einfügen."); return; }
     if (S.repoKonfiguriert()){
       $("btnLoginOk").disabled = true;
       const chk = await S.tokenPruefen(t).catch(e => ({ok:false, grund:String(e)}));
@@ -224,24 +241,23 @@ document.addEventListener("DOMContentLoaded", async () => {
   });
   function zeigFehler(msg){ const f = $("loginFehler"); f.textContent = msg; f.hidden = false; }
 
-  /* ---------- Trainer-Upload ---------- */
+  /* ---------- Upload ---------- */
   const dlgU = $("dlgUpload");
-  $("btnTrainerUpload").addEventListener("click", () => {
-    $("uplFehler").hidden = true; $("uplOk").hidden = true;
-    dlgU.showModal();
-  });
+  $("btnTrainerUpload").addEventListener("click", () => { $("uplFehler").hidden = true; $("uplOk").hidden = true; dlgU.showModal(); });
   $("btnUplAbbruch").addEventListener("click", () => dlgU.close());
   $("btnUplOk").addEventListener("click", async () => {
     const f = $("uplDatei").files[0];
     if (!f){ $("uplFehler").textContent = "Bitte eine Datei auswählen."; $("uplFehler").hidden = false; return; }
+    const istHtml = /\.html?$/i.test(f.name);
+    if (istHtml && !$("uplModul").value.trim()){ $("uplFehler").textContent = "Bitte ein Modul angeben, damit die Datei im richtigen Kanal landet."; $("uplFehler").hidden = false; return; }
     $("btnUplOk").disabled = true; $("uplFehler").hidden = true;
     try{
-      const istHtml = /\.html?$/i.test(f.name);
-      await S.trainerHochladen(f, istHtml ? ($("uplTitel").value.trim() || f.name) : null,
-                               istHtml ? $("uplBeschreibung").value.trim() : null);
-      // Nicht-HTML-Dateien nur ablegen, nicht ins Manifest — trainerHochladen trägt immer ein,
-      // daher für Begleitdateien Hinweis geben:
-      $("uplOk").textContent = `„${f.name}" wurde hochgeladen. GitHub Pages braucht 1–2 Minuten, bis es live ist.`;
+      await S.trainerHochladen(f,
+        istHtml ? ($("uplTitel").value.trim() || f.name) : null,
+        istHtml ? $("uplBeschreibung").value.trim() : null,
+        istHtml ? $("uplModul").value.trim() : null,
+        istHtml ? $("uplArt").value : null);
+      $("uplOk").textContent = `„${f.name}“ wurde hochgeladen. GitHub Pages braucht 1–2 Minuten, bis sie online ist.`;
       $("uplOk").hidden = false;
     }catch(e){
       $("uplFehler").textContent = e.message; $("uplFehler").hidden = false;

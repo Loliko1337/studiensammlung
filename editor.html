@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Übersichts-Editor</title>
-<link rel="stylesheet" href="stil.css?v=9">
-<script src="config.js?v=9"></script>
-<script src="sammlung.js?v=9" defer></script>
+<link rel="stylesheet" href="stil.css?v=10">
+<script src="config.js?v=10"></script>
+<script src="sammlung.js?v=10" defer></script>
 <style>
   /* ---------- Editor-spezifisch ---------- */
   .werkbank{position:sticky;top:0;z-index:40;background:var(--paper);padding:10px 0 12px;border-bottom:1px solid var(--line);margin-bottom:22px}
   .leiste{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:8px 10px}
   .leiste .sep{width:1px;height:20px;background:var(--line);margin:0 4px}
-  .fbtn{font-family:var(--mono);font-size:12.5px;min-width:30px;border:1px solid var(--line);background:#fbfcfd;border-radius:6px;padding:5px 8px;cursor:pointer}
-  .fbtn:hover{background:#f2f6f8;border-color:#b9c2cc}
+  .fbtn{font-family:var(--sans);font-size:14px;min-width:30px;border:1px solid var(--line);background:var(--eingabe);color:var(--ink);border-radius:6px;padding:4px 8px;cursor:pointer}
+  .fbtn:hover{border-color:#5d6f7c}
   .fbtn b{font-weight:800} .fbtn i{font-style:italic} .fbtn u{text-decoration:underline}
   .leiste .frei{flex:1}
   .speicher-status{font-family:var(--mono);font-size:11px;color:var(--ink-soft)}
@@ -93,13 +93,12 @@ window.addEventListener("error", function(e){
 
   <header class="top kein-druck">
     <div class="brand">
-      <p class="eyebrow">Editor</p>
       <h1>Übersicht bauen</h1>
-      <div class="sub">Blöcke einfügen, Text direkt im Blatt schreiben — wie in Word, nur fürs Labor.</div>
+      <div class="sub">Blöcke einfügen und den Text direkt im Blatt schreiben.</div>
     </div>
     <div class="kopf-aktionen">
       <div class="readout" id="modusReadout"><span class="rlabel">Speicherziel</span><span class="rval" id="modusWert">–</span></div>
-      <a class="btn" href="index.html">← Portal</a>
+      <a class="btn" href="index.html">Zur Studiensammlung</a>
       <button class="btn" id="btnVorschau">PDF-Vorschau</button>
       <button class="btn gruen" id="btnSpeichern">Speichern</button>
     </div>
@@ -122,12 +121,18 @@ window.addEventListener("error", function(e){
       <span class="sep"></span>
       <button class="fbtn" id="btnSonder" title="Sonderzeichen einfügen">Ω μ °</button>
       <span class="sep"></span>
-      <label style="display:flex;align-items:center;gap:5px;font-family:var(--mono);font-size:11px;color:var(--ink-soft)" title="Standard-Abstand zwischen allen Blöcken (pro Block über ⇕ am Block überschreibbar)">
+      <label style="display:flex;align-items:center;gap:5px;font-size:14px;color:var(--ink-soft)" title="Standard-Abstand zwischen allen Blöcken (pro Block über ⇕ am Block überschreibbar)">
         Abstand
-        <select id="selStandardAbstand" style="font:inherit;border:1px solid var(--line);border-radius:6px;padding:4px 5px;background:#fbfcfd">
+        <select id="selStandardAbstand" style="font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 5px;background:var(--eingabe)">
           <option value="0">kein</option><option value="s">eng</option>
           <option value="m" selected>normal</option><option value="l">weit</option><option value="xl">sehr weit</option>
         </select>
+      </label>
+      <span class="sep"></span>
+      <label style="display:flex;align-items:center;gap:6px;font-size:14px;color:var(--ink-soft)" title="In welchem Modul (Kanal) die Übersicht im Portal erscheint">
+        Modul
+        <input id="edModul" list="edModulListe" placeholder="z. B. Elektronik" style="font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 8px;background:var(--eingabe);width:170px">
+        <datalist id="edModulListe"></datalist>
       </label>
       <span class="frei"></span>
       <span class="speicher-status" id="speicherStatus"></span>
@@ -175,6 +180,14 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (geladen){ doc = geladen; $("btnLoeschen").hidden = false; }
   }
   if (!doc.bloecke.length) doc.bloecke = [{typ:"h2", html:"Erster Abschnitt"}, {typ:"absatz", html:""}];
+
+  /* ---------- Modul (Kanal im Portal) ---------- */
+  $("edModulListe").innerHTML = (S.CFG.module||[]).map(m => `<option value="${S.esc(m.name)}">`).join("");
+  $("edModul").value = doc.modul || "";
+  if (!doc.modul && doc.id){
+    S.indexLaden().then(idx => { const e = (idx.docs||[]).find(d => d.id === doc.id); if (e && e.modul && !$("edModul").value) $("edModul").value = e.modul; });
+  }
+  $("edModul").addEventListener("input", () => { doc.modul = $("edModul").value.trim(); markiereGeaendert(); });
 
   /* ============================================================
      Editor-Rendering
@@ -487,6 +500,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   function sichern(){
     doc.titel = $("edTitel") ? $("edTitel").textContent.trim() : doc.titel;
     doc.untertitel = $("edUntertitel") ? $("edUntertitel").textContent.trim() : doc.untertitel;
+    doc.modul = $("edModul").value.trim();
     halter.querySelectorAll(".eblock").forEach((w, i) => {
       const b = doc.bloecke[i]; if (!b) return;
       w.querySelectorAll("[data-feld]").forEach(el => {

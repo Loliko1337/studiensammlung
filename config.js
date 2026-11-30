@@ -9,6 +9,18 @@ window.SAMMLUNG_CONFIG = {
   branch: "main",
 
   // Anzeige
-  titel:     "E-Technik · Studiensammlung",
-  untertitel:"Trainer, Übersichten & Formelsammlungen fürs Semester",
+  titel:     "Studiensammlung",
+  untertitel:"Übersichten, Probeklausuren und Trainer für das E-Technik-Studium an der HTWK",
+
+  // Module = Kanäle im Portal: Reihenfolge und Kanalfarbe.
+  // Ein Modul, das hier fehlt, erscheint trotzdem (am Ende, in Grau).
+  module: [
+    { name: "Regelungstechnik", farbe: "#f4c430" },
+    { name: "Elektronik",       farbe: "#3fc1d6" },
+    { name: "GET",              farbe: "#e05fb5" },
+    { name: "Systemtheorie",    farbe: "#6e8bff" },
+    { name: "GIT",              farbe: "#7bd389" },
+    { name: "Mathematik",       farbe: "#ff8a4c" },
+    { name: "Machine Learning", farbe: "#b59cff" },
+  ],
 };
