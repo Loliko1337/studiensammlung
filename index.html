@@ -193,6 +193,7 @@ document.addEventListener("DOMContentLoaded", () => {
         z.hidden = !ok; if (ok) n++;
       });
       k.hidden = n === 0; treffer += n;
+      const z = k.querySelector(".zahl"); if (z) z.textContent = n;
       const l = document.querySelector(`.legende a[href="#${k.id}"]`);
       if (l) l.hidden = n === 0;
     });
