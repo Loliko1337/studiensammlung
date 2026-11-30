@@ -94,8 +94,22 @@ figcaption{font-size:13.5px; color:var(--soft); margin-top:6px; font-style:itali
 .satzwahl button[aria-pressed="true"]{font-weight:700;text-decoration:underline}
 .satz[hidden]{display:none}
 </style>
+<!-- thema-b2 --><link rel="stylesheet" href="thema.css?v=1"><style id="thema-b2">
+body{background:var(--b2-grund)}
+.bar{background:var(--b2-grund);border-bottom:1px solid var(--b2-raster);color:var(--b2-text);font-family:var(--b2-sans);top:0}
+.bar .t{color:var(--b2-text)}
+.bar button{font:500 14px var(--b2-sans);background:var(--b2-eingabe);color:var(--b2-text);border:1px solid var(--b2-raster);border-radius:5px;padding:5px 10px;cursor:pointer}
+.satzwahl button[aria-pressed="true"]{border-color:#e05fb5;text-decoration:none}
+.sheet{box-shadow:0 4px 28px rgba(0,0,0,.45);border-color:transparent}
+.foot{color:var(--b2-leise)}
+</style><!-- /thema-b2 -->
 </head>
 <body>
+<!-- thema-b2 --><nav class="kanal-leiste" style="--ch:#e05fb5"><a href="../index.html">Zur Studiensammlung</a><span class="kanal-marke"><b>CH3</b>GET</span></nav><!-- /thema-b2 -->
+
+
+
+
 <div class="bar"><div class="bar-in">
   <span class="t">Probeklausuren GET II</span>
   <div class="satzwahl"><button data-satz="1" aria-pressed="true">Satz 1</button><button data-satz="2" aria-pressed="false">Satz 2</button></div>

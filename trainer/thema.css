@@ -1,0 +1,29 @@
+/* ============================================================
+   thema.css · gemeinsames Design der Trainer („Kanalliste“)
+   Wird von jeder Trainer-Seite NACH ihrem eigenen <style> geladen.
+   Regel: Bedienung dunkel, Plots und Blätter bleiben hell.
+   ============================================================ */
+@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(../schrift/barlow-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:500;font-display:swap;src:url(../schrift/barlow-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:600;font-display:swap;src:url(../schrift/barlow-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:700;font-display:swap;src:url(../schrift/barlow-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:500;font-display:swap;src:url(../schrift/barlow-condensed-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(../schrift/barlow-condensed-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(../schrift/barlow-condensed-latin-700-normal.woff2) format("woff2")}
+
+:root{
+  --b2-grund:#1e262d; --b2-schirm:#252f37; --b2-raster:#33404a; --b2-eingabe:#151b20;
+  --b2-text:#e4eaee; --b2-leise:#97a6b1;
+  --b2-sans:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --b2-kond:"Barlow Condensed","Barlow",system-ui,sans-serif;
+}
+
+/* Kopfleiste: Rückweg + Kanal (Modul) */
+.kanal-leiste{display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  font:500 14px/1.3 var(--b2-sans);color:var(--b2-text);background:var(--b2-grund);
+  border-bottom:2px solid var(--ch,#8796a2);padding:9px 20px;position:relative;z-index:30}
+.kanal-leiste a{color:var(--b2-text);text-decoration:none;border:1px solid var(--b2-raster);border-radius:5px;padding:4px 10px}
+.kanal-leiste a:hover{border-color:var(--ch,#8796a2)}
+.kanal-leiste .kanal-marke{display:flex;gap:7px;align-items:center;color:var(--b2-leise)}
+.kanal-leiste .kanal-marke b{font:700 12px var(--b2-kond);background:var(--ch,#8796a2);color:#1e262d;padding:2px 5px;border-radius:3px}
+@media print{.kanal-leiste{display:none}}
