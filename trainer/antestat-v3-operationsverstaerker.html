@@ -354,7 +354,7 @@ function genMarkant(){
     solve:()=>[
       {lhs:`Niederfrequenzverstärkung: 20 · lg(10^${exp})`, res:vdb+' dB'},
       {lhs:`Grenzfrequenz (Knick): f_g = f_T / v_D = ${fmtHz(fT)} / 10^${exp}`, res:fmtHz(fg)},
-      {lhs:`Transitfrequenz: dort ist |v| = 1`, res:'0 dB bei '+fmtHz(fT)},
+      {lhs:`Transitfrequenz: per Definition |v| = 1 → 20 · lg(1) = 0 dB (Probe: ab f_g ${exp} Dekaden × 20 dB = ${vdb} dB abwärts → f_g · 10^${exp} = f_T)`, res:'0 dB bei '+fmtHz(fT)},
       {lhs:`Dazwischen fällt die Kurve mit −20 dB/Dekade (${exp} Dekaden für ${vdb} dB)`, res:''},
     ],
     note:'Die drei Punkte, die OPAL sehen will: waagerechte Linie bei v_D (in dB), der Knick bei f_g und der Nulldurchgang bei f_T. Kontrolle: Von f_g bis f_T müssen es genau so viele Dekaden sein, wie v_D Zehnerpotenzen hat.'
@@ -496,9 +496,10 @@ function genAddierer(){
     ],
     solve:()=>[
       {lhs:`N = virtuelle Masse → I_1 = U_1/R_1, I_2 = U_2/R_2, Summe fließt über R_R`, res:''},
+      {lhs:`Gewichte: U_a = −(k_1·U_1 + k_2·U_2) mit k_i = R_R / R_i = ${fmtOhm(RR)} / ${fmtOhm(R)}`, res:fmtDE(RR/R,2)},
       {lhs:`U_a = −R_R · (U_1/R_1 + U_2/R_2) = −${fmtDE(RR/R,2)} · (${U1} V + ${U2} V)`, res:fmtDE(Ua,2)+' V'+(sat?' → Begrenzung ≈ '+fmtDE(Math.sign(Ua)*14,0)+' V':'')},
     ],
-    note:'Die Eingänge beeinflussen sich nicht, weil N auf 0 V festgehalten wird. Eine negative Eingangsspannung zählt negativ: Aus der Addition wird eine Subtraktion. Liegt das Ergebnis über ±14 V, gibt der OPV nur die Begrenzung aus.'
+    note:'Jeder Eingang ist für sich ein invertierender Verstärker mit v = −R_R/R_i, das Gewicht k_i ist dessen Betrag. Das Minus steckt im Ergebnis: U_a ist bei positiven Eingängen negativ. Die Eingänge beeinflussen sich nicht, weil N auf 0 V festgehalten wird. Eine negative Eingangsspannung zählt negativ: Aus der Addition wird eine Subtraktion. Liegt das Ergebnis über ±14 V, gibt der OPV nur die Begrenzung aus.'
   };
 }
 
