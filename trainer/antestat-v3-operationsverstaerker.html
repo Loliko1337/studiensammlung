@@ -290,8 +290,8 @@ const SCHNAME = {folger:'Spannungsfolger',kurz:'beide Eingänge an U_e (keine R�
 
 // Komparator: nötige Differenzspannung (OPAL Aufgabe 2)
 function genKomparator(){
-  const vdb = pick([40,60,60,80,100]);
-  const UB  = pick([10,12,12,15]);
+  const vdb = pick([40,46,54,60,66,74,80,86,94,100]);
+  const UB  = pick([5,9,10,12,15]);
   const vD  = Math.pow(10,vdb/20);
   const UD  = UB/vD*1000; // mV
   return {
@@ -309,8 +309,8 @@ function genKomparator(){
 
 // Markante Punkte des Amplitudengangs (OPAL Aufgabe 5a)
 function genMarkant(){
-  const fT  = pick([1e6,1e6,1e7,1e7,1e8]);
-  const exp = pick([4,4,5,5,6]);
+  const fT  = pick([1e6,2e6,3e6,5e6,1e7,2e7,5e7,1e8]);
+  const exp = pick([4,5,6]);
   const vD  = Math.pow(10,exp);
   const vdb = 20*exp;
   const fg  = fT/vD;
@@ -479,14 +479,14 @@ function genAddierer(){
 // dB-Umrechnung
 function genDB(){
   if(Math.random()<.5){
-    const v = pick([10,50,100,101,200,300,1000,1e4,1e5,2e5]);
+    const v = pick([2,5,10,20,50,100,101,150,200,300,500,1000,2000,5000,1e4,5e4,1e5,2e5]);
     return {tag:'dB-Umrechnung',pts:'0,5 Punkte',
       prompt:`Rechne die Spannungsverstärkung v = ${fmtDE(v,0)} in dB um.`, given:[['v',fmtDE(v,0)]],
       fields:[{key:'d',label:'v',unit:'dB',target:20*lg(v),abs:0.006,dec:2}],
       solve:()=>[{lhs:`v_dB = 20 · lg(${fmtDE(v,0)})`,res:fmtDE(20*lg(v),2)+' dB'}],
       note:'20 · lg für Spannungen und Ströme, 10 · lg für Leistungen. Merkwerte: 20 dB = 10, 40 dB = 100, 60 dB = 1000, 6 dB ≈ 2.'};
   }
-  const d = pick([20,26,34,40,46,60,80,100,106]);
+  const d = pick([6,12,14,20,26,30,34,40,46,52,60,66,80,86,100,106]);
   return {tag:'dB-Umrechnung',pts:'0,5 Punkte',
     prompt:`Welche Spannungsverstärkung (Faktor) entspricht ${d} dB?`, given:[['v_dB',d+' dB']],
     fields:[{key:'v',label:'v',unit:'',target:Math.pow(10,d/20),abs:0.006,dec:2}],
@@ -497,12 +497,13 @@ function genDB(){
 /* ============================================================
    Schaltung erkennen (OPAL Aufgaben 3 und 4a)
    ============================================================ */
-function genErkennen(){
-  const T = pick([
+function genErkennen(z){
+  const TT = ([
     {ziel:'folger',  frage:'Spannungsfolgerschaltung mit OPV', ab:['kurz','mitkopp']},
     {ziel:'invert',  frage:'invertierenden Verstärker',         ab:['nichtinv','schmitt','folger']},
     {ziel:'nichtinv',frage:'nichtinvertierenden Verstärker',    ab:['invert','kurz','schmitt']},
   ]);
+  const T = z ? TT.find(x=>x.ziel===z) : pick(TT);
   const ab = shuffle(T.ab).slice(0,2);
   const opts = [T.ziel,...ab].map(k=>({t:SCH[k](),ok:k===T.ziel,k}));
   const q = mc('Schaltung erkennen','1 Punkt',`Welche der gegebenen Schaltungen ist der <b>${T.frage}</b>?`,opts,false,'');
@@ -518,8 +519,8 @@ function genErkennen(){
 /* ============================================================
    Formeln zuordnen (OPAL Aufgabe 4b)
    ============================================================ */
-function genZuordnen(){
-  const inv = Math.random()<.6;
+function genZuordnen(v){
+  const inv = v ? v==='inv' : Math.random()<.6;
   const rows = inv ? [
     {f:'I_e = I_R2',ok:'Knotensatz'},
     {f:'v_u = U_a / U_e = −R_2 / R_1',ok:'Spannungsverstärkung'},
@@ -687,7 +688,8 @@ function drawBodeKlick(cv,q,reveal){
   if(reveal) q.ziele(cv).forEach(z=>{c.strokeStyle='#d6453d';c.lineWidth=2;c.beginPath();c.arc(z.x,z.y,z.r,0,7);c.stroke();});
 }
 function genBodeKlick(){
-  const exp=pick([4,5,5]), vdb=20*exp, fT=pick([1e6,1e6,1e7]), fg=fT/Math.pow(10,exp);
+  let exp,fT; do{ exp=pick([4,5,6]); fT=pick([1e6,2e6,3e6,5e6,1e7]); }while(fT/Math.pow(10,exp)<3);
+  const vdb=20*exp, fg=fT/Math.pow(10,exp);
   const art=pick(['fT','fg','nf']);
   const txt={fT:'Markiere die <b>Transitfrequenz</b> durch Mausklick.',
              fg:'Markiere die <b>Grenzfrequenz</b>. Markiere alle Punkte im Amplituden- UND Phasengang, die mit der Grenzfrequenz in Verbindung stehen (2 Klicks).',
@@ -721,8 +723,13 @@ function genFgOpv(){
 const MERK_KEY='antestat-v3-opv-gemeistert';
 const merk=(()=>{let d={an:false,ids:[]}; try{const s=JSON.parse(localStorage.getItem(MERK_KEY)); if(s&&Array.isArray(s.ids)) d={an:!!s.an,ids:s.ids};}catch(e){} return {an:d.an,ids:new Set(d.ids)};})();
 function merkSpeichern(){ try{localStorage.setItem(MERK_KEY,JSON.stringify({an:merk.an,ids:[...merk.ids]}));}catch(e){} }
-const POOLS={konzept:KONZEPT, opal:OPAL};          // nur Fragen ohne Zufallswerte
-const POOL_IDS={}; for(const k in POOLS) POOL_IDS[k]=POOLS[k].map(f=>k+':'+f().tag);
+const variante=(fn,id)=>{const f=()=>fn(id); f.mid=id; return f;};
+const POOLS={                                      // nur Fragen ohne Zufallswerte bzw. mit festen Varianten
+  konzept:KONZEPT, opal:OPAL,
+  erkennen:['folger','invert','nichtinv'].map(z=>variante(genErkennen,z)),
+  zuordnen:['inv','nichtinv'].map(v=>variante(genZuordnen,v)),
+};
+const POOL_IDS={}; for(const k in POOLS) POOL_IDS[k]=POOLS[k].map(f=>k+':'+(f.mid||f().tag));
 function offen(k){ return POOL_IDS[k].filter(id=>!merk.ids.has(id)).length; }
 function ausPool(k){
   const ids=POOL_IDS[k]; let idx=ids.map((_,i)=>i);
@@ -733,8 +740,8 @@ function ausPool(k){
 }
 const GENS = {
   konzept:  {name:'Aufbau & Konzept',    fn:()=>ausPool('konzept')},
-  erkennen: {name:'Schaltung erkennen',  fn:genErkennen},
-  zuordnen: {name:'Formeln zuordnen',    fn:genZuordnen},
+  erkennen: {name:'Schaltung erkennen',  fn:()=>ausPool('erkennen')},
+  zuordnen: {name:'Formeln zuordnen',    fn:()=>ausPool('zuordnen')},
   komp:     {name:'Komparator',          fn:genKomparator},
   markant:  {name:'Frequenzgang',        fn:()=>pick([genMarkant,genFgOpv])()},
   bode:     {name:'Bode ablesen',        fn:genBodeKlick},
