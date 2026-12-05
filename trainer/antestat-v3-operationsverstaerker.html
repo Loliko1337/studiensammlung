@@ -170,6 +170,19 @@ select.cell.sel{width:250px;text-align:left}
 .gridtab .box{display:inline-grid;place-items:center;width:22px;height:22px;border:1.5px solid #5d6f7c;border-radius:4px;cursor:pointer;font-weight:700}
 .gridtab .box.rok{border-color:#7bd389;background:#203a2b}
 .gridtab .box.rbad{border-color:#ff7b72;background:#3a2526}
+.merkleiste{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:-4px 0 14px;font:500 14px/1.3 var(--b2-sans);color:var(--b2-leise)}
+.merkleiste .schalter{display:inline-flex;align-items:center;gap:8px;font:500 14px/1.3 var(--b2-sans);background:var(--b2-eingabe);color:var(--b2-text);border:1px solid var(--b2-raster);border-radius:5px;padding:6px 11px;cursor:pointer}
+.merkleiste .schalter:hover,.merkleiste .klein:hover{border-color:var(--ch)}
+.merkleiste .schalter .knopf{position:relative;width:28px;height:16px;border-radius:8px;background:#3a4650;transition:background .15s}
+.merkleiste .schalter .knopf::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:var(--b2-leise);transition:left .15s,background .15s}
+.merkleiste .schalter[aria-pressed="true"] .knopf{background:var(--ch)}
+.merkleiste .schalter[aria-pressed="true"] .knopf::after{left:14px;background:#14202a}
+.merkleiste .zahl{font-variant-numeric:tabular-nums;color:var(--b2-text)}
+.merkleiste .klein{font:500 13px/1.2 var(--b2-sans);background:transparent;color:var(--b2-leise);border:1px solid var(--b2-raster);border-radius:5px;padding:5px 10px;cursor:pointer}
+.merkleiste .klein:disabled{opacity:.4;cursor:not-allowed}
+.cat .gm{margin-left:6px;font-size:12px;font-variant-numeric:tabular-nums;opacity:.75}
+.fertig{font-size:15px;line-height:1.5}
+.merkhinweis{flex-basis:100%;font-size:12.5px;color:var(--b2-leise)}
 </style><!-- /thema-b2 -->
 </head>
 <body>
@@ -195,6 +208,12 @@ select.cell.sel{width:250px;text-align:left}
   </header>
 
   <nav id="nav"></nav>
+  <div class="merkleiste" id="merk">
+    <button class="schalter" id="merkSchalter" aria-pressed="false" title="Feste Fragen (ohne Zufallswerte), die du richtig beantwortet hast, kommen nicht mehr dran. Gespeichert nur in diesem Browser."><span class="knopf"></span>Richtig beantwortete feste Fragen ausblenden</button>
+    <span>Gemeistert: <span class="zahl" id="merkZahl">0 / 0</span></span>
+    <button class="klein" id="merkReset">Zurücksetzen</button>
+    <span class="merkhinweis">Nur wenn eingeschaltet: Fortschritt wird lokal in deinem Browser gespeichert (keine Cookies, nichts wird übertragen). Ausschalten löscht ihn.</span>
+  </div>
 
   <div class="card">
     <div class="head">
@@ -698,14 +717,28 @@ function genFgOpv(){
 }
 
 /* Registry */
+/* Feste Fragen merken (localStorage, nur dieser Browser) */
+const MERK_KEY='antestat-v3-opv-gemeistert';
+const merk=(()=>{let d={an:false,ids:[]}; try{const s=JSON.parse(localStorage.getItem(MERK_KEY)); if(s&&Array.isArray(s.ids)) d={an:!!s.an,ids:s.ids};}catch(e){} return {an:d.an,ids:new Set(d.ids)};})();
+function merkSpeichern(){ try{localStorage.setItem(MERK_KEY,JSON.stringify({an:merk.an,ids:[...merk.ids]}));}catch(e){} }
+const POOLS={konzept:KONZEPT, opal:OPAL};          // nur Fragen ohne Zufallswerte
+const POOL_IDS={}; for(const k in POOLS) POOL_IDS[k]=POOLS[k].map(f=>k+':'+f().tag);
+function offen(k){ return POOL_IDS[k].filter(id=>!merk.ids.has(id)).length; }
+function ausPool(k){
+  const ids=POOL_IDS[k]; let idx=ids.map((_,i)=>i);
+  if(merk.an) idx=idx.filter(i=>!merk.ids.has(ids[i]));
+  if(!idx.length) return {tag:GENS[k].name+' · alles gemeistert',pts:'',type:'info',
+    prompt:`<p class="fertig">Alle ${ids.length} Fragen dieser Kategorie hast du schon richtig beantwortet. Nimm eine andere Kategorie, setz den Fortschritt zurück oder schalte das Ausblenden ab.</p>`};
+  const i=pick(idx), q=POOLS[k][i](); q._mid=ids[i]; return q;
+}
 const GENS = {
-  konzept:  {name:'Aufbau & Konzept',    fn:()=>pick(KONZEPT)()},
+  konzept:  {name:'Aufbau & Konzept',    fn:()=>ausPool('konzept')},
   erkennen: {name:'Schaltung erkennen',  fn:genErkennen},
   zuordnen: {name:'Formeln zuordnen',    fn:genZuordnen},
   komp:     {name:'Komparator',          fn:genKomparator},
   markant:  {name:'Frequenzgang',        fn:()=>pick([genMarkant,genFgOpv])()},
   bode:     {name:'Bode ablesen',        fn:genBodeKlick},
-  opal:     {name:'OPAL-Wissensfragen',  fn:()=>pick(OPAL)()},
+  opal:     {name:'OPAL-Wissensfragen',  fn:()=>ausPool('opal')},
   vufg:     {name:'v_u & f_g',           fn:genVuFg},
   invert:   {name:'Invertierend',        fn:genInvert},
   slew:     {name:'Slew-Rate',           fn:genSlew},
@@ -723,20 +756,31 @@ let state={cat:'random', q:null, answered:false, score:{ok:0,n:0}, streak:0};
 function buildNav(){
   const nav=$('#nav');
   const rng=el('button','cat rng','🎲 Zufall'); rng.dataset.cat='random'; nav.appendChild(rng);
-  ALL.forEach(k=>{const b=el('button','cat',S(GENS[k].name)); b.dataset.cat=k; nav.appendChild(b);});
+  ALL.forEach(k=>{const b=el('button','cat',S(GENS[k].name)+(POOLS[k]?'<span class="gm"></span>':'')); b.dataset.cat=k; nav.appendChild(b);});
   nav.addEventListener('click',e=>{const b=e.target.closest('.cat'); if(!b)return; state.cat=b.dataset.cat; syncNav(); newQuestion();});
   syncNav();
 }
-function syncNav(){document.querySelectorAll('.cat').forEach(b=>b.setAttribute('aria-pressed', b.dataset.cat===state.cat));}
+function syncNav(){document.querySelectorAll('.cat').forEach(b=>b.setAttribute('aria-pressed', b.dataset.cat===state.cat)); syncMerk();}
+function syncMerk(){
+  let n=0,g=0; for(const k in POOLS){ n+=POOL_IDS[k].length; g+=POOL_IDS[k].length-offen(k);
+    const s=document.querySelector(`.cat[data-cat="${k}"] .gm`); if(s) s.textContent=merk.an?`${POOL_IDS[k].length-offen(k)}/${POOL_IDS[k].length}`:''; }
+  $('#merkSchalter').setAttribute('aria-pressed',merk.an); $('#merkZahl').textContent=g+' / '+n; $('#merkReset').disabled=g===0;
+}
+function initMerk(){
+  $('#merkSchalter').addEventListener('click',()=>{ merk.an=!merk.an; if(merk.an) merkSpeichern(); else { try{localStorage.removeItem(MERK_KEY);}catch(e){} merk.ids.clear(); } syncMerk(); if(merk.an&&state.q&&state.q._mid&&merk.ids.has(state.q._mid)&&!state.answered) newQuestion(); if(!merk.an&&state.q&&state.q.type==='info') newQuestion(); });
+  $('#merkReset').addEventListener('click',()=>{ merk.ids.clear(); merkSpeichern(); syncMerk(); if(state.q&&state.q.type==='info') newQuestion(); });
+}
 
 function newQuestion(){
-  const key = state.cat==='random' ? pick(ALL) : state.cat;
+  let key = state.cat;
+  if(key==='random'){ const frei=ALL.filter(k=>!(merk.an&&POOLS[k]&&offen(k)===0)); key=pick(frei); }
+  state.peek=false;
   state.q = GENS[key].fn(); state.q._key=key; state.answered=false; render();
 }
 
 function render(){
   const q=state.q;
-  $('#cardTag').innerHTML=S(q.tag)+' · '+q.pts;
+  $('#cardTag').innerHTML=S(q.tag)+(q.pts?' · '+q.pts:'');
   $('#cardStreak').textContent='Serie: '+state.streak;
   $('#solution').classList.remove('show'); $('#solution').innerHTML='';
   $('#btnCheck').disabled=false; $('#btnSolve').textContent='Lösung zeigen';
@@ -751,7 +795,9 @@ function render(){
   else if(q.type==='match') renderMatch(body,q);
   else if(q.type==='grid') renderGrid(body,q);
   else if(q.type==='klick') renderKlick(body,q);
+  else if(q.type==='info') body.innerHTML=q.prompt;
   else renderFields(body,q);
+  $('#btnCheck').disabled=$('#btnSolve').disabled=(q.type==='info');
 }
 
 function renderFields(body,q){
@@ -823,7 +869,7 @@ function renderMatch(body,q){
    Prüfen / Lösung
    ============================================================ */
 function doCheck(){
-  if(state.answered) return;
+  if(state.answered||state.q.type==='info') return;
   const q=state.q; let allOk=true;
   if(q.type==='mc'){
     const chosen=[...document.querySelectorAll('.choice[aria-pressed="true"]')].map(c=>+c.dataset.i);
@@ -870,6 +916,7 @@ function doCheck(){
   }
   state.answered=true;
   state.score.n++; if(allOk){state.score.ok++; state.streak++;} else state.streak=0;
+  if(q._mid&&merk.an){ if(allOk&&!state.peek) merk.ids.add(q._mid); else if(!allOk) merk.ids.delete(q._mid); merkSpeichern(); syncMerk(); }
   $('#score').innerHTML=state.score.ok+'<small> / '+state.score.n+'</small>';
   $('#cardStreak').textContent='Serie: '+state.streak;
   $('#btnCheck').disabled=true;
@@ -902,9 +949,10 @@ $('#btnNext').addEventListener('click',newQuestion);
 $('#btnSolve').addEventListener('click',()=>{
   const sol=$('#solution');
   if(sol.classList.contains('show')){sol.classList.remove('show'); $('#btnSolve').textContent='Lösung zeigen';}
-  else{ if(state.q.figureReveal) state.q.figureReveal($('#fig')); if(state.q.type==='klick') drawBodeKlick($('#bk'),state.q,true); showSolution(false); $('#btnSolve').textContent='Lösung verbergen'; }
+  else{ if(state.q.type==='info') return; if(!state.answered) state.peek=true; if(state.q.figureReveal) state.q.figureReveal($('#fig')); if(state.q.type==='klick') drawBodeKlick($('#bk'),state.q,true); showSolution(false); $('#btnSolve').textContent='Lösung verbergen'; }
 });
 
+initMerk();
 buildNav();
 newQuestion();
 </script>
