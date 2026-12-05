@@ -183,6 +183,24 @@ select.cell.sel{width:250px;text-align:left}
 .cat .gm{margin-left:6px;font-size:12px;font-variant-numeric:tabular-nums;opacity:.75}
 .fertig{font-size:15px;line-height:1.5}
 .merkhinweis{flex-basis:100%;font-size:12.5px;color:var(--b2-leise)}
+.seite{margin-top:22px;background:var(--b2-schirm);border:1px solid var(--b2-raster);border-radius:6px;padding:14px 14px 10px;font-family:var(--b2-sans)}
+.seite h2{margin:0 0 2px;font:600 18px/1.2 var(--b2-kond);color:var(--ch)}
+.seite .unter{margin:0 0 10px;font-size:12.5px;color:var(--b2-leise)}
+.seite .gesamt{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0 10px;border-bottom:1px solid var(--b2-raster);margin-bottom:6px}
+.seite .gesamt b{font:700 22px var(--b2-kond);color:#7bd389;font-variant-numeric:tabular-nums}
+.seite .gesamt span{font-size:13px;color:var(--b2-leise)}
+.srow{display:block;width:100%;text-align:left;background:transparent;border:1px solid transparent;border-radius:5px;padding:4px 6px 5px;cursor:pointer;color:var(--b2-text);font:inherit}
+.srow:hover{border-color:var(--b2-raster)}
+.srow.aktiv{border-color:var(--ch)}
+.srow .kopf{display:flex;justify-content:space-between;gap:8px;font-size:13.5px}
+.srow .kopf .wert{font-variant-numeric:tabular-nums;color:var(--b2-leise);white-space:nowrap}
+.srow .balken{height:5px;border-radius:3px;background:#2c3841;margin-top:4px;overflow:hidden}
+.srow .balken i{display:block;height:100%;border-radius:3px}
+.srow .info{font-size:11.5px;color:var(--b2-leise);margin-top:2px;font-variant-numeric:tabular-nums}
+.seite .klein{margin-top:8px;font:500 12.5px/1.2 var(--b2-sans);background:transparent;color:var(--b2-leise);border:1px solid var(--b2-raster);border-radius:5px;padding:5px 10px;cursor:pointer}
+.seite .klein:hover{border-color:var(--ch)}
+@media(min-width:600px) and (max-width:1379px){#stListe{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}}
+@media(min-width:1380px){.seite{position:fixed;top:96px;left:calc(50% + 410px);width:270px;margin:0;max-height:calc(100vh - 116px);overflow:auto}}
 </style><!-- /thema-b2 -->
 </head>
 <body>
@@ -212,7 +230,7 @@ select.cell.sel{width:250px;text-align:left}
     <button class="schalter" id="merkSchalter" aria-pressed="false" title="Feste Fragen (ohne Zufallswerte), die du richtig beantwortet hast, kommen nicht mehr dran. Gespeichert nur in diesem Browser."><span class="knopf"></span>Richtig beantwortete feste Fragen ausblenden</button>
     <span>Gemeistert: <span class="zahl" id="merkZahl">0 / 0</span></span>
     <button class="klein" id="merkReset">Zurücksetzen</button>
-    <span class="merkhinweis">Nur wenn eingeschaltet: Fortschritt wird lokal in deinem Browser gespeichert (keine Cookies, nichts wird übertragen). Ausschalten löscht ihn.</span>
+    <span class="merkhinweis">Nur wenn eingeschaltet: gemeisterte Fragen und dein Stand werden lokal in deinem Browser gespeichert (keine Cookies, nichts wird übertragen). Ausschalten löscht den Speicher, ausgeschaltet zählt der Stand nur bis zum Neuladen.</span>
   </div>
 
   <div class="card">
@@ -228,6 +246,14 @@ select.cell.sel{width:250px;text-align:left}
     </div>
     <div class="solution" id="solution"></div>
   </div>
+
+  <aside class="seite" id="seite">
+    <h2>Dein Stand</h2>
+    <p class="unter">Balken = Trefferquote der letzten 10 Versuche je Kategorie</p>
+    <div class="gesamt"><span>Gesamt</span><b id="stGesamt">–</b></div>
+    <div id="stListe"></div>
+    <button class="klein" id="stReset">Statistik zurücksetzen</button>
+  </aside>
 
   <p class="foot">Eingabe mit Komma oder Punkt · Toleranz ±1 % · Ergebnisse auf zwei Kommastellen wie im Antestat</p>
 </div>
@@ -721,8 +747,8 @@ function genFgOpv(){
 /* Registry */
 /* Feste Fragen merken (localStorage, nur dieser Browser) */
 const MERK_KEY='antestat-v3-opv-gemeistert';
-const merk=(()=>{let d={an:false,ids:[]}; try{const s=JSON.parse(localStorage.getItem(MERK_KEY)); if(s&&Array.isArray(s.ids)) d={an:!!s.an,ids:s.ids};}catch(e){} return {an:d.an,ids:new Set(d.ids)};})();
-function merkSpeichern(){ try{localStorage.setItem(MERK_KEY,JSON.stringify({an:merk.an,ids:[...merk.ids]}));}catch(e){} }
+const merk=(()=>{let d={an:false,ids:[],st:{}}; try{const s=JSON.parse(localStorage.getItem(MERK_KEY)); if(s&&Array.isArray(s.ids)) d={an:!!s.an,ids:s.ids,st:(s.st&&typeof s.st==='object')?s.st:{}};}catch(e){} return {an:d.an,ids:new Set(d.ids),st:d.st};})();
+function merkSpeichern(){ if(!merk.an) return; try{localStorage.setItem(MERK_KEY,JSON.stringify({an:merk.an,ids:[...merk.ids],st:merk.st}));}catch(e){} }
 const variante=(fn,id)=>{const f=()=>fn(id); f.mid=id; return f;};
 const POOLS={                                      // nur Fragen ohne Zufallswerte bzw. mit festen Varianten
   konzept:KONZEPT, opal:OPAL,
@@ -771,7 +797,26 @@ function syncNav(){document.querySelectorAll('.cat').forEach(b=>b.setAttribute('
 function syncMerk(){
   let n=0,g=0; for(const k in POOLS){ n+=POOL_IDS[k].length; g+=POOL_IDS[k].length-offen(k);
     const s=document.querySelector(`.cat[data-cat="${k}"] .gm`); if(s) s.textContent=merk.an?`${POOL_IDS[k].length-offen(k)}/${POOL_IDS[k].length}`:''; }
-  $('#merkSchalter').setAttribute('aria-pressed',merk.an); $('#merkZahl').textContent=g+' / '+n; $('#merkReset').disabled=g===0;
+  $('#merkSchalter').setAttribute('aria-pressed',merk.an); $('#merkZahl').textContent=g+' / '+n; $('#merkReset').disabled=g===0; syncStand();
+}
+function quoteFarbe(x){ return x>=.8?'#7bd389':x>=.5?'#f4c430':'#ff7b72'; }
+function syncStand(){
+  let n=0,ok=0; const L=$('#stListe'); L.innerHTML='';
+  ALL.forEach(k=>{
+    const s=merk.st[k]||{n:0,ok:0,last:[]}; n+=s.n; ok+=s.ok;
+    const r=el('button','srow'+(state.cat===k?' aktiv':'')); r.dataset.cat=k;
+    const q=s.last.length?s.last.reduce((a,b)=>a+b,0)/s.last.length:0;
+    const pool=POOLS[k]?` · gemeistert ${POOL_IDS[k].length-offen(k)}/${POOL_IDS[k].length}`:'';
+    r.innerHTML=`<div class="kopf"><span>${S(GENS[k].name)}</span><span class="wert">${s.last.length?Math.round(q*100)+' %':'–'}</span></div>`+
+      `<div class="balken"><i style="width:${s.last.length?Math.max(4,q*100):0}%;background:${quoteFarbe(q)}"></i></div>`+
+      `<div class="info">${s.n?s.ok+' / '+s.n+' richtig':'noch nicht geübt'}${merk.an?pool:''}</div>`;
+    L.appendChild(r);
+  });
+  $('#stGesamt').innerHTML=n?`${Math.round(ok/n*100)} %<span> · ${ok} / ${n}</span>`:'–';
+}
+function initStand(){
+  $('#stListe').addEventListener('click',e=>{const r=e.target.closest('.srow'); if(!r)return; state.cat=r.dataset.cat; syncNav(); newQuestion();});
+  $('#stReset').addEventListener('click',()=>{ merk.st={}; merkSpeichern(); syncStand(); });
 }
 function initMerk(){
   $('#merkSchalter').addEventListener('click',()=>{ merk.an=!merk.an; if(merk.an) merkSpeichern(); else { try{localStorage.removeItem(MERK_KEY);}catch(e){} merk.ids.clear(); } syncMerk(); if(merk.an&&state.q&&state.q._mid&&merk.ids.has(state.q._mid)&&!state.answered) newQuestion(); if(!merk.an&&state.q&&state.q.type==='info') newQuestion(); });
@@ -923,6 +968,7 @@ function doCheck(){
   }
   state.answered=true;
   state.score.n++; if(allOk){state.score.ok++; state.streak++;} else state.streak=0;
+  { const s=merk.st[q._key]||(merk.st[q._key]={n:0,ok:0,last:[]}); s.n++; if(allOk)s.ok++; s.last.push(allOk?1:0); if(s.last.length>10)s.last.shift(); merkSpeichern(); syncStand(); }
   if(q._mid&&merk.an){ if(allOk&&!state.peek) merk.ids.add(q._mid); else if(!allOk) merk.ids.delete(q._mid); merkSpeichern(); syncMerk(); }
   $('#score').innerHTML=state.score.ok+'<small> / '+state.score.n+'</small>';
   $('#cardStreak').textContent='Serie: '+state.streak;
@@ -960,6 +1006,7 @@ $('#btnSolve').addEventListener('click',()=>{
 });
 
 initMerk();
+initStand();
 buildNav();
 newQuestion();
 </script>
