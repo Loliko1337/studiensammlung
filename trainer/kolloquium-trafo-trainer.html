@@ -79,6 +79,15 @@
   .pad-wrap{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;
     background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
   canvas{display:block;width:100%;height:380px;touch-action:none;cursor:crosshair}
+  .pad-tools .sep{width:1px;height:24px;background:var(--line);margin:0 2px}
+  .pad-tools button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .only-full{display:none}
+  .padbox.vollbild{position:fixed;inset:0;z-index:1000;background:var(--panel);padding:10px 12px;display:flex;flex-direction:column}
+  .padbox.vollbild .only-full{display:inline-block}
+  .padbox.vollbild .pad-wrap{flex:1;min-height:0}
+  .padbox.vollbild canvas{height:100%}
+  body.noscroll{overflow:hidden}
+  sub,sup{font-size:.72em;line-height:0}
   .compare{display:grid;grid-template-columns:1fr;gap:10px}
   /* ordnen */
   .pool,.chosen{display:flex;flex-direction:column;gap:6px}
@@ -139,6 +148,8 @@ textarea{background:var(--b2-eingabe);color:var(--b2-text);border-color:#5d6f7c}
 .prog .card-body{background:transparent}
 .bar{background:#2c3841}
 a.reset{color:var(--b2-leise)}
+.pad-tools button.on{background:var(--ch);border-color:var(--ch);color:#14202a}
+.pad-tools .sep{background:var(--b2-raster)}
 </style><!-- /thema-b2 -->
 </head>
 <body>
@@ -214,7 +225,7 @@ const Q = [
  p:[{t:"Verlustfrei: keine Wicklungswiderstände, keine Eisenverluste",k:["verlust","r\\s*=\\s*0|widerst.*(null|0|kein)|kein.*widerst"]},{t:"Keine Streuung, Kopplung k = 1",k:["streu","k\\s*=\\s*1|kopplung"]},{t:"μ → ∞, kein Magnetisierungsstrom",k:["μ|mu|permeab","unendlich|∞|magnetisierungs"]}],
  m:`<ul><li><span class="f">R₁ = R₂ = 0</span>, keine Eisenverluste → verlustfrei</li><li>keine Streuung → <span class="f">k = 1</span></li><li><span class="f">μ → ∞</span> → kein Magnetisierungsstrom</li></ul>`},
 {id:"u-uebers", th:1, typ:"frei", q:"Leite die Spannungsübersetzung des idealen Trafos her.",
- p:[{t:"Beide Wicklungen werden vom selben Fluss durchsetzt",k:["selbe|gleiche|gemeinsam"]},{t:"u₁ = N₁·dΦ/dt und u₂ = N₂·dΦ/dt",k:["n1.*d|n₁.*d|dΦ|dφ|dphi|induktionsgesetz"]},{t:"Dividieren, dΦ/dt kürzt sich",k:["divid|teil|kürz|kuerz"]},{t:"U₁/U₂ = N₁/N₂ = ü",k:["n1\\s*/\\s*n2|n₁\\s*/\\s*n₂|=\\s*ü"]}],
+ p:[{t:"Beide Wicklungen werden vom selben Fluss durchsetzt",k:["selbe|gleiche|gemeinsam"]},{t:"u₁ = N₁·dΦ/dt und u₂ = N₂·dΦ/dt",k:["n1.*d|n₁.*d|dΦ|dφ|dphi|induktionsgesetz"]},{t:"Dividieren, dΦ/dt kürzt sich",k:["divid|teil|kürz|kuerz"]},{t:"U₁/U₂ = N₁/N₂ = ü",k:["n1\\s*/\\s*n2|n₁\\s*/\\s*n₂|ü|ue"]}],
  m:`<p>Gleicher Fluss in beiden Wicklungen: <span class="f">u₁ = N₁·dΦ/dt</span>, <span class="f">u₂ = N₂·dΦ/dt</span>. Dividieren, dΦ/dt kürzt sich: <span class="f">U₁/U₂ = N₁/N₂ = ü</span>.</p>`},
 {id:"i-uebers", th:1, typ:"frei", q:"Leite die Stromübersetzung des idealen Trafos her.",
  p:[{t:"Durchflutungssatz: mit μ → ∞ ist die Gesamtdurchflutung null (oder: Leistung bleibt gleich)",k:["durchflutung|θ|theta|leistung|s1\\s*=\\s*s2"]},{t:"N₁·I₁ = N₂·I₂",k:["n1\\s*\\*?\\s*i1|n₁\\s*·?\\s*i₁|u1\\s*\\*?\\s*i1\\s*=|u₁\\s*·?\\s*i₁"]},{t:"I₁/I₂ = N₂/N₁ = 1/ü (umgekehrt proportional)",k:["1\\s*/\\s*ü|n2\\s*/\\s*n1|n₂\\s*/\\s*n₁|umgekehrt"]}],
@@ -313,7 +324,7 @@ const Q = [
  p:[{t:"Z = U/I als Quotient komplexer Zeiger",k:["u\\s*/\\s*i|quotient"]},{t:"= (U/I)·e^{jφ} mit φ = φ_u − φ_i",k:["e\\s*\\^\\s*\\(?j|e\\^|exp|phasenwinkel|φ\\s*=\\s*φ|φu|phi_?u|winkel"]},{t:"Euler: e^{jφ} = cos φ + j sin φ",k:["euler|cos.*sin"]},{t:"Vergleich mit Z = R + jX: Realteil = R_K, Imaginärteil = X_K",k:["realteil|imaginär|imaginaer|re\\s*\\{|im\\s*\\{|vergleich"]},{t:"R_K = R₁ + R₂′ (Kupfer), X_K = X_σ1 + X′_σ2 (Streuung)",k:["kupfer|streu|r1\\s*\\+|r₁\\s*\\+"]}],
  m:`<p><span class="f">Z = U/I = (U e^{jφ_u})/(I e^{jφ_i}) = (U/I)·e^{jφ}</span>. Mit Euler: <span class="f">Z = (U/I)cos φ + j(U/I)sin φ</span>. Vergleich mit <span class="f">Z_K = R_K + jX_K</span>: <span class="f">R_K = R₁ + R₂′ = (U/I)cos φ</span>, <span class="f">X_K = X_σ1 + X′_σ2 = (U/I)sin φ</span>. Das ist genau das Kurzschlussdreieck.</p>`},
 {id:"leer-bestimmt", th:4, typ:"frei", q:"Was bestimmt man mit dem Leerlaufversuch? Wie?",
- p:[{t:"Querzweig: R_Fe und X_h (L_h)",k:["quer|r_?fe|rfe","x_?h|xh|l_?h|lh|haupt"]},{t:"Gemessene Leistung ≈ Eisenverluste",k:["eisen|p_?fe"]},{t:"R_Fe = U²/P, X_h = U²/Q",k:["u\\s*(²|\\^2)\\s*/\\s*p|u²/p","u\\s*(²|\\^2)\\s*/\\s*q|u²/q"]},{t:"Übersetzung ü = U₁/U₂₀",k:["ü\\s*=|=\\s*ü|übersetz|uebersetz|u20|u₂₀"]},{t:"Bei Nennspannung, sekundär offen",k:["nennspannung|offen"]}],
+ p:[{t:"Querzweig: R_Fe und X_h (L_h)",k:["quer|r_?fe|rfe","x_?h|xh|l_?h|lh|haupt"]},{t:"Gemessene Leistung ≈ Eisenverluste",k:["eisen|p_?fe"]},{t:"R_Fe = U²/P, X_h = U²/Q",k:["u\\s*(²|\\^2)\\s*/\\s*p|u²/p","u\\s*(²|\\^2)\\s*/\\s*q|u²/q"]},{t:"Übersetzung ü = U₁/U₂₀",k:["ü|übersetz|uebersetz"]},{t:"Bei Nennspannung, sekundär offen",k:["nennspannung|offen"]}],
  m:`<p>Sekundär offen, primär <b>Nennspannung</b>. Es fließt nur <span class="f">I₀</span> → Kupferverluste vernachlässigbar, gemessene Leistung <span class="f">P₁L ≈ P_Fe</span>. Bestimmt wird der <b>Querzweig</b>: <span class="f">R_Fe = U₁L²/P₁L</span>, <span class="f">X_h = U₁L²/Q₁L</span>. Außerdem <span class="f">ü = U₁L/U₂₀</span>, <span class="f">I₀</span>, <span class="f">cos φ₀</span>.</p>`},
 {id:"kurz-bestimmt", th:4, typ:"frei", q:"Was bestimmt man mit dem Kurzschlussversuch? Wie?",
  p:[{t:"Längszweig: R₁ + R₂′ und X_σ1 + X′_σ2",k:["längs|laengs|r1|r₁|streu|x_?σ|xσ"]},{t:"Gemessene Leistung ≈ Kupferverluste",k:["kupfer|p_?cu"]},{t:"R_K = P/I², X_K = Q/I²",k:["p\\s*/\\s*i\\s*(²|\\^2)|q\\s*/\\s*i|cos|sin"]},{t:"Kurzschlussspannung u_k = U₁K/U₁N",k:["u_?k|kurzschlussspannung"]},{t:"Bei Nennstrom, Spannung klein, sekundär kurz",k:["nennstrom"]}],
@@ -447,6 +458,12 @@ function show(q){
   window.scrollTo({top: document.getElementById("sim").offsetTop - 10, behavior:"smooth"});
 }
 
+function fmt(s){
+  if (!s) return s;
+  return s.replace(/e\^\{([^}]*)\}/g, "e<sup>$1</sup>")
+          .replace(/([A-Za-z])′_\{?([A-Za-z0-9σμ]{1,4})\}?/g, "$1<sub>$2</sub>′")
+          .replace(/([A-Za-zΦφσμθ])_\{?([A-Za-z0-9σμ′]{1,4})\}?/g, "$1<sub>$2</sub>");
+}
 function norm(s){ return s.toLowerCase().replace(/\s+/g," "); }
 function hitPoint(pt, text){
   if (typeof pt === "string") return false;
@@ -460,8 +477,8 @@ function hitPoint(pt, text){
 
 function renderFrei(q, stage){
   stage.innerHTML = `<div class="card">${header(q)}<div class="card-body">
-    <p class="q-title">${q.q}</p>
-    <p class="q-hint">${q.hint ? q.hint + " " : ""}Erst im Kopf oder laut erklären, dann in Stichworten eintippen.</p>
+    <p class="q-title">${fmt(q.q)}</p>
+    <p class="q-hint">${q.hint ? fmt(q.hint) + " " : ""}Erst im Kopf oder laut erklären, dann in Stichworten eintippen.</p>
     <textarea id="ans" placeholder="Deine Antwort in eigenen Worten …"></textarea>
     <div class="btns"><button id="check">Antwort prüfen</button><button class="ghost" id="skip">Weiß ich nicht – zeigen</button></div>
     <div id="res"></div></div></div>`;
@@ -480,8 +497,8 @@ function evalFrei(q, text){
     const n = hits.filter(Boolean).length;
     res.innerHTML = `<div class="result">
       <p class="score">Kernpunkte: <b>${n}/${q.p.length}</b> · tippe einen Punkt an, wenn du ihn gemeint, aber anders formuliert hast</p>
-      <ul class="points">${q.p.map((pt,i)=>`<li data-i="${i}" class="${hits[i]?"hit":"miss"}"><span class="box">${hits[i]?"✓":"✗"}</span><span>${pt.t}${hits[i] && pt._auto!==false && text ? '' : ''}</span></li>`).join("")}</ul>
-      <div class="muster"><h4>Musterantwort</h4>${q.m}</div>
+      <ul class="points">${q.p.map((pt,i)=>`<li data-i="${i}" class="${hits[i]?"hit":"miss"}"><span class="box">${hits[i]?"✓":"✗"}</span><span>${fmt(pt.t)}</span></li>`).join("")}</ul>
+      <div class="muster"><h4>Musterantwort</h4>${fmt(q.m)}</div>
       ${q.img ? `<div class="fig"><img src="${IMG[q.img]}" alt=""></div>` : ""}
       ${rateBox()}
     </div>`;
@@ -508,23 +525,32 @@ function bindRate(q, scoreFn){
 /* ----- Zeichnen ----- */
 function renderZeichnen(q, stage){
   stage.innerHTML = `<div class="card">${header(q)}<div class="card-body">
-    <p class="q-title">${q.q}</p>
-    <p class="q-hint">${q.hint ? q.hint + " " : ""}Zeichne hier (Finger, Stift, Maus) oder auf Papier. Erst danach die Lösung aufdecken.</p>
-    <div class="pad-tools">
-      <span class="swatch on" data-c="#1a2024" style="background:#1a2024"></span>
-      <span class="swatch" data-c="#2f6fb5" style="background:#2f6fb5"></span>
-      <span class="swatch" data-c="#d6453d" style="background:#d6453d"></span>
-      <span class="swatch" data-c="#17a35b" style="background:#17a35b"></span>
-      <button class="ghost small" id="eraser">Radierer</button>
-      <button class="ghost small" id="undo">↶ Rückgängig</button>
-      <button class="ghost small" id="clear">Leeren</button>
+    <p class="q-title">${fmt(q.q)}</p>
+    <p class="q-hint">${q.hint ? fmt(q.hint) + " " : ""}Zeichne hier (Finger, Stift, Maus) oder auf Papier. Erst danach die Lösung aufdecken.</p>
+    <div class="padbox" id="padbox">
+      <div class="pad-tools">
+        <span class="swatch on" data-c="#1a2024" style="background:#1a2024" title="Schwarz"></span>
+        <span class="swatch" data-c="#2f6fb5" style="background:#2f6fb5" title="Blau"></span>
+        <span class="swatch" data-c="#d6453d" style="background:#d6453d" title="Rot"></span>
+        <span class="swatch" data-c="#17a35b" style="background:#17a35b" title="Grün"></span>
+        <span class="sep"></span>
+        <button class="ghost small tool on" data-m="pen" title="Freihand">✎ Stift</button>
+        <button class="ghost small tool" data-m="line" title="Gerade Linie, rastet bei 15°-Schritten ein">📏 Lineal</button>
+        <button class="ghost small tool" data-m="eraser">Radierer</button>
+        <button class="ghost small" id="geo" title="Verschieben: innen ziehen · Drehen: Punkt an der Spitze ziehen oder Mausrad · An den Kanten entlang zeichnen">📐 Geodreieck</button>
+        <span class="sep"></span>
+        <button class="ghost small" id="undo">↶</button>
+        <button class="ghost small" id="clear">Leeren</button>
+        <button class="ghost small" id="full">⛶ Vollbild</button>
+        <button class="small only-full" id="done">Fertig – Lösung zeigen</button>
+      </div>
+      <div class="pad-wrap"><canvas id="pad"></canvas></div>
     </div>
-    <div class="pad-wrap"><canvas id="pad"></canvas></div>
+    <p class="note">📏 Lineal: Linie ziehen, Winkel wird angezeigt und rastet bei 15°-Schritten ein. 📐 Geodreieck: innen verschieben, am Punkt an der Spitze drehen, an einer Kante entlang zeichnen ergibt eine gerade Linie.</p>
     <div class="btns"><button id="reveal">Lösung aufdecken</button></div>
     <div id="res"></div></div></div>`;
-  setupPad();
-  document.getElementById("reveal").onclick = () => {
-    document.getElementById("reveal").disabled = true;
+  const reveal = () => {
+    const btn = document.getElementById("reveal"); if (btn.disabled) return; btn.disabled = true;
     const hits = q.p.map(()=>false);
     const res = document.getElementById("res");
     const draw = () => {
@@ -532,7 +558,7 @@ function renderZeichnen(q, stage){
       res.innerHTML = `<div class="result">
         <div class="fig"><img src="${IMG[q.img]}" alt="Lösung"></div>
         <p class="score" style="margin-top:12px">Abhaken, was in deiner Zeichnung drin war: <b>${n}/${q.p.length}</b></p>
-        <ul class="points">${q.p.map((t,i)=>`<li data-i="${i}" class="${hits[i]?"hit":""}"><span class="box">${hits[i]?"✓":""}</span><span>${t}</span></li>`).join("")}</ul>
+        <ul class="points">${q.p.map((t,i)=>`<li data-i="${i}" class="${hits[i]?"hit":""}"><span class="box">${hits[i]?"✓":""}</span><span>${fmt(t)}</span></li>`).join("")}</ul>
         ${rateBox()}</div>`;
       res.querySelectorAll(".points li").forEach(li => li.onclick = () => { const i = +li.dataset.i; hits[i] = !hits[i]; draw(); });
       bindRate(q, () => hits.filter(Boolean).length / q.p.length);
@@ -540,20 +566,165 @@ function renderZeichnen(q, stage){
     draw();
     res.scrollIntoView({behavior:"smooth", block:"start"});
   };
+  document.getElementById("reveal").onclick = reveal;
+  setupPad(reveal);
 }
-function setupPad(){
-  const c = document.getElementById("pad"), ctx = c.getContext("2d");
-  let color = "#1a2024", erase = false, drawing = false, strokes = [], cur = null;
-  const fit = () => { const r = c.getBoundingClientRect(), d = window.devicePixelRatio||1; c.width = r.width*d; c.height = r.height*d; ctx.setTransform(d,0,0,d,0,0); redraw(); };
-  const redraw = () => { ctx.clearRect(0,0,c.width,c.height); strokes.forEach(s => { ctx.globalCompositeOperation = s.e ? "destination-out" : "source-over"; ctx.strokeStyle = s.c; ctx.lineWidth = s.e ? 18 : 2.4; ctx.lineCap = ctx.lineJoin = "round"; ctx.beginPath(); s.p.forEach((pt,i)=> i?ctx.lineTo(pt[0],pt[1]):ctx.moveTo(pt[0],pt[1])); if (s.p.length===1) ctx.lineTo(s.p[0][0]+.1,s.p[0][1]); ctx.stroke(); }); ctx.globalCompositeOperation = "source-over"; };
-  const pos = e => { const r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-  c.onpointerdown = e => { drawing = true; c.setPointerCapture(e.pointerId); cur = {c:color, e:erase, p:[pos(e)]}; strokes.push(cur); redraw(); };
-  c.onpointermove = e => { if (!drawing) return; cur.p.push(pos(e)); redraw(); };
-  c.onpointerup = c.onpointercancel = () => { drawing = false; };
-  document.querySelectorAll(".swatch").forEach(s => s.onclick = () => { document.querySelectorAll(".swatch").forEach(x=>x.classList.remove("on")); s.classList.add("on"); color = s.dataset.c; erase = false; document.getElementById("eraser").classList.remove("on"); });
-  document.getElementById("eraser").onclick = () => { erase = !erase; document.getElementById("eraser").textContent = erase ? "✓ Radierer" : "Radierer"; };
+
+function setupPad(onDone){
+  const box = document.getElementById("padbox"), c = document.getElementById("pad"), ctx = c.getContext("2d");
+  const LW = 1000;                 // logische Breite: Zeichnung skaliert mit (Vollbild)
+  let s = 1, dpr = 1, color = "#1a2024", mode = "pen", strokes = [], cur = null, act = null, geo = null;
+  const deg = Math.PI/180;
+
+  const fit = () => {
+    const r = c.getBoundingClientRect(); if (!r.width) return;
+    dpr = window.devicePixelRatio || 1; c.width = r.width*dpr; c.height = r.height*dpr; s = r.width / LW; redraw();
+  };
+  const pos = e => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left)/s, (e.clientY - r.top)/s]; };
+  const sub = (a,b) => [a[0]-b[0], a[1]-b[1]], add = (a,b) => [a[0]+b[0], a[1]+b[1]], mul = (a,k) => [a[0]*k, a[1]*k];
+  const dot = (a,b) => a[0]*b[0] + a[1]*b[1], len = a => Math.hypot(a[0], a[1]);
+  const lineAngle = (p1,p2) => { let a = Math.atan2(-(p2[1]-p1[1]), p2[0]-p1[0]) / deg; return ((a % 180) + 180) % 180; };
+
+  /* Geodreieck: Hypotenuse von A nach B (lokal y=0), Spitze C bei (0, L/2) */
+  const geoPts = () => {
+    const ct = Math.cos(geo.th), st_ = Math.sin(geo.th), L = geo.L;
+    const w = ([x,y]) => [geo.x + x*ct - y*st_, geo.y + x*st_ + y*ct];
+    return {A: w([-L/2,0]), B: w([L/2,0]), C: w([0,L/2]), w};
+  };
+  const toLocal = p => { const dx = p[0]-geo.x, dy = p[1]-geo.y, ct = Math.cos(geo.th), st_ = Math.sin(geo.th); return [dx*ct + dy*st_, -dx*st_ + dy*ct]; };
+  const inside = p => { const [x,y] = toLocal(p); return y >= 0 && y <= geo.L/2 - Math.abs(x); };
+  const nearEdge = p => {
+    const {A,B,C} = geoPts(); let best = null;
+    [[A,B],[A,C],[B,C]].forEach(([a,b]) => {
+      const d = sub(b,a), l = len(d), u = mul(d, 1/l), t = Math.max(0, Math.min(l, dot(sub(p,a), u)));
+      const dist = len(sub(p, add(a, mul(u,t))));
+      if (!best || dist < best.dist) best = {a, u, l, t, dist};
+    });
+    return best;
+  };
+
+  function redraw(){
+    ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,c.width,c.height);
+    ctx.setTransform(dpr*s,0,0,dpr*s,0,0);
+    ctx.lineCap = ctx.lineJoin = "round";
+    strokes.forEach(st => {
+      ctx.globalCompositeOperation = st.e ? "destination-out" : "source-over";
+      ctx.strokeStyle = st.c; ctx.lineWidth = (st.e ? 20 : 2.4)/s;
+      ctx.beginPath(); st.p.forEach((pt,i) => i ? ctx.lineTo(pt[0],pt[1]) : ctx.moveTo(pt[0],pt[1]));
+      if (st.p.length === 1) ctx.lineTo(st.p[0][0]+.1, st.p[0][1]);
+      ctx.stroke();
+    });
+    ctx.globalCompositeOperation = "source-over";
+    if (geo) drawGeo();
+    if (act && (act.type === "line" || act.type === "edge") && cur) label(cur.p[1], Math.round(lineAngle(cur.p[0], cur.p[1])) + "°");
+  }
+  function label(p, txt){
+    ctx.font = `600 ${14/s}px system-ui, sans-serif`;
+    const w = ctx.measureText(txt).width + 10/s, h = 20/s, x = p[0] + 12/s, y = p[1] - 26/s;
+    ctx.fillStyle = "rgba(26,32,36,.85)"; ctx.fillRect(x, y, w, h);
+    ctx.fillStyle = "#fff"; ctx.textBaseline = "middle"; ctx.fillText(txt, x + 5/s, y + h/2);
+  }
+  function drawGeo(){
+    const {A,B,C,w} = geoPts(), L = geo.L;
+    ctx.save();
+    ctx.beginPath(); ctx.moveTo(...A); ctx.lineTo(...B); ctx.lineTo(...C); ctx.closePath();
+    ctx.fillStyle = "rgba(120,180,225,.20)"; ctx.fill();
+    ctx.strokeStyle = "rgba(47,111,181,.85)"; ctx.lineWidth = 1.5/s; ctx.stroke();
+    ctx.strokeStyle = "rgba(47,111,181,.7)"; ctx.lineWidth = 1/s;
+    // Teilung entlang der Hypotenuse
+    for (let i = -20; i <= 20; i++){
+      const x = i*L/42, h = i % 5 === 0 ? L*0.035 : L*0.018;
+      ctx.beginPath(); ctx.moveTo(...w([x,0])); ctx.lineTo(...w([x,h])); ctx.stroke();
+    }
+    // Winkelskala um die Mitte der Hypotenuse
+    const r = L*0.3;
+    ctx.beginPath(); for (let a = 0; a <= 180; a += 2){ const p = w([r*Math.cos(a*deg), r*Math.sin(a*deg)]); a ? ctx.lineTo(...p) : ctx.moveTo(...p); } ctx.stroke();
+    for (let a = 0; a <= 180; a += 5){
+      const l1 = a % 10 === 0 ? r*0.88 : r*0.94;
+      ctx.beginPath(); ctx.moveTo(...w([l1*Math.cos(a*deg), l1*Math.sin(a*deg)])); ctx.lineTo(...w([r*Math.cos(a*deg), r*Math.sin(a*deg)])); ctx.stroke();
+    }
+    ctx.fillStyle = "rgba(47,111,181,.95)"; ctx.font = `${10/s}px system-ui, sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    for (let a = 0; a <= 180; a += 30){ const p = w([r*0.76*Math.cos(a*deg), r*0.76*Math.sin(a*deg)]); ctx.fillText(String(180 - a), p[0], p[1]); }
+    // Mittelpunkt + Drehpunkt
+    ctx.beginPath(); ctx.arc(...w([0,0]), 3/s, 0, 2*Math.PI); ctx.fill();
+    ctx.beginPath(); ctx.arc(...C, 9/s, 0, 2*Math.PI); ctx.fillStyle = "rgba(47,111,181,.9)"; ctx.fill();
+    ctx.fillStyle = "#fff"; ctx.font = `700 ${11/s}px system-ui, sans-serif`; ctx.fillText("⟲", C[0], C[1]);
+    // aktueller Winkel der Hypotenuse
+    const ang = Math.round(((-geo.th/deg % 180) + 180) % 180);
+    ctx.textAlign = "left"; label(w([0, L*0.12]), ang + "°");
+    ctx.restore();
+  }
+
+  c.onpointerdown = e => {
+    e.preventDefault(); c.setPointerCapture(e.pointerId);
+    const p = pos(e);
+    if (geo){
+      const {C} = geoPts();
+      if (len(sub(p, C)) < 18/s){ act = {type:"rot"}; return; }
+      const ne = nearEdge(p);
+      if (ne.dist < 22/s && mode !== "eraser"){
+        const q0 = add(ne.a, mul(ne.u, ne.t));
+        act = {type:"edge", a:ne.a, u:ne.u, l:ne.l};
+        cur = {c:color, p:[q0, q0]}; strokes.push(cur); redraw(); return;
+      }
+      if (inside(p)){ act = {type:"move", off: sub(p, [geo.x, geo.y])}; return; }
+    }
+    if (mode === "line"){ act = {type:"line"}; cur = {c:color, p:[p, p]}; }
+    else { act = {type:"draw"}; cur = {c:color, e: mode === "eraser", p:[p]}; }
+    strokes.push(cur); redraw();
+  };
+  c.onpointermove = e => {
+    if (!act) return;
+    const p = pos(e);
+    if (act.type === "draw"){ cur.p.push(p); }
+    else if (act.type === "line"){
+      const p0 = cur.p[0], d = sub(p, p0), l = len(d);
+      let a = Math.atan2(d[1], d[0]); const snap = Math.round(a/(15*deg))*15*deg;
+      if (Math.abs(a - snap) < 3*deg) a = snap;
+      cur.p[1] = [p0[0] + l*Math.cos(a), p0[1] + l*Math.sin(a)];
+    }
+    else if (act.type === "edge"){
+      const t = Math.max(-act.l*0.03, Math.min(act.l*1.03, dot(sub(p, act.a), act.u)));
+      cur.p[1] = add(act.a, mul(act.u, t));
+    }
+    else if (act.type === "move"){ geo.x = p[0] - act.off[0]; geo.y = p[1] - act.off[1]; }
+    else if (act.type === "rot"){
+      let th = Math.atan2(p[1]-geo.y, p[0]-geo.x) - Math.PI/2;
+      const snap = Math.round(th/(15*deg))*15*deg; if (Math.abs(th - snap) < 2*deg) th = snap;
+      geo.th = th;
+    }
+    redraw();
+  };
+  c.onpointerup = c.onpointercancel = () => { act = null; cur = null; redraw(); };
+  c.onwheel = e => { if (geo && inside(pos(e))){ e.preventDefault(); geo.th += (e.deltaY > 0 ? 1 : -1) * (e.shiftKey ? 15 : 1) * deg; redraw(); } };
+
+  box.querySelectorAll(".swatch").forEach(sw => sw.onclick = () => {
+    box.querySelectorAll(".swatch").forEach(x => x.classList.remove("on")); sw.classList.add("on"); color = sw.dataset.c;
+    if (mode === "eraser") setMode("pen");
+  });
+  const setMode = m => { mode = m; box.querySelectorAll(".tool").forEach(b => b.classList.toggle("on", b.dataset.m === m)); };
+  box.querySelectorAll(".tool").forEach(b => b.onclick = () => setMode(b.dataset.m));
+  document.getElementById("geo").onclick = () => {
+    const b = document.getElementById("geo");
+    if (geo){ geo = null; b.classList.remove("on"); }
+    else { const h = c.getBoundingClientRect().height / s; geo = {x: LW/2, y: h*0.25, th: 0, L: Math.min(560, h*1.5)}; b.classList.add("on"); }
+    redraw();
+  };
   document.getElementById("undo").onclick = () => { strokes.pop(); redraw(); };
   document.getElementById("clear").onclick = () => { strokes = []; redraw(); };
+
+  /* Vollbild */
+  const setFull = on => {
+    box.classList.toggle("vollbild", on); document.body.classList.toggle("noscroll", on);
+    document.getElementById("full").textContent = on ? "✕ Vollbild beenden" : "⛶ Vollbild";
+    if (on && box.requestFullscreen && !document.fullscreenElement){ box.requestFullscreen().catch(()=>{}); }
+    if (!on && document.fullscreenElement){ document.exitFullscreen().catch(()=>{}); }
+    requestAnimationFrame(() => requestAnimationFrame(fit));
+  };
+  document.getElementById("full").onclick = () => setFull(!box.classList.contains("vollbild"));
+  document.getElementById("done").onclick = () => { setFull(false); setTimeout(onDone, 60); };
+  document.onfullscreenchange = () => { if (!document.fullscreenElement && box.classList.contains("vollbild")) setFull(false); else fit(); };
+  document.onkeydown = e => { if (e.key === "Escape" && box.classList.contains("vollbild")) setFull(false); };
   window.onresize = fit; fit();
 }
 
@@ -564,14 +735,14 @@ function renderOrdnen(q, stage){
   if (rest.every((x,k)=>x.i===k)) rest.reverse();
   const chosen = [];
   stage.innerHTML = `<div class="card">${header(q)}<div class="card-body">
-    <p class="q-title">${q.q}</p>
+    <p class="q-title">${fmt(q.q)}</p>
     <p class="q-hint">Tippe die Schritte in der richtigen Reihenfolge an. Antippen in der rechten Spalte nimmt einen Schritt zurück.</p>
     <div class="cols"><div><p class="colh">Schritte</p><div class="pool" id="pool"></div></div>
     <div><p class="colh">Deine Reihenfolge</p><div class="chosen" id="chosen"></div></div></div>
     <div class="btns"><button id="check" disabled>Prüfen</button></div><div id="res"></div></div></div>`;
   const draw = (checked) => {
-    document.getElementById("pool").innerHTML = rest.map((x,k)=>`<div class="item" data-k="${k}">${x.t}</div>`).join("");
-    document.getElementById("chosen").innerHTML = chosen.map((x,k)=>`<div class="item ${checked ? (x.i===k?"ok":"bad") : ""}" data-k="${k}"><span class="n">${k+1}</span><span>${x.t}</span></div>`).join("");
+    document.getElementById("pool").innerHTML = rest.map((x,k)=>`<div class="item" data-k="${k}">${fmt(x.t)}</div>`).join("");
+    document.getElementById("chosen").innerHTML = chosen.map((x,k)=>`<div class="item ${checked ? (x.i===k?"ok":"bad") : ""}" data-k="${k}"><span class="n">${k+1}</span><span>${fmt(x.t)}</span></div>`).join("");
     if (!checked){
       document.querySelectorAll("#pool .item").forEach(el => el.onclick = () => { chosen.push(rest.splice(+el.dataset.k,1)[0]); draw(); });
       document.querySelectorAll("#chosen .item").forEach(el => el.onclick = () => { rest.push(chosen.splice(+el.dataset.k,1)[0]); draw(); });
@@ -583,7 +754,7 @@ function renderOrdnen(q, stage){
     draw(true);
     const n = chosen.filter((x,k)=>x.i===k).length;
     document.getElementById("res").innerHTML = `<div class="result"><p class="score">An der richtigen Stelle: <b>${n}/${q.items.length}</b></p>
-      <div class="muster"><h4>Richtige Reihenfolge</h4><ol>${q.items.map(t=>`<li>${t}</li>`).join("")}</ol></div>${rateBox()}</div>`;
+      <div class="muster"><h4>Richtige Reihenfolge</h4><ol>${q.items.map(t=>`<li>${fmt(t)}</li>`).join("")}</ol></div>${rateBox()}</div>`;
     bindRate(q, () => n / q.items.length);
   };
 }
