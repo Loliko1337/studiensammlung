@@ -50,6 +50,13 @@
    "beschreibung": "|Z| und φ von Reihen- und Parallelschaltungen interaktiv erkunden."
   },
   {
+   "datei": "trainer/kolloquium-trafo-trainer.html",
+   "modul": "GET",
+   "art": "trainer",
+   "titel": "Kolloquium · Transformator",
+   "beschreibung": "Frei antworten, zeichnen, ordnen: Aufbau, T-ESB, Zeigerbild, Leerlauf und Kurzschluss."
+  },
+  {
    "datei": "trainer/lti.html",
    "modul": "Systemtheorie",
    "art": "trainer",
