@@ -88,6 +88,15 @@
   .padbox.vollbild canvas{height:100%}
   body.noscroll{overflow:hidden}
   sub,sup{font-size:.72em;line-height:0}
+  .bt-row{margin-top:-2px;padding:6px 8px;border:1px dashed var(--line);border-radius:8px}
+  .bt-row[hidden]{display:none}
+  .bt-lbl{font-size:12.5px;color:var(--ink-soft);margin-right:2px}
+  .pad-tools button.bt.on{background:var(--blue);border-color:var(--blue);color:#fff}
+  .pad-wrap{position:relative}
+  .selbar{position:absolute;top:8px;left:8px;right:8px;z-index:2;box-shadow:0 4px 14px rgba(0,0,0,.18);display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:6px 8px;border:1px solid var(--blue);border-radius:8px;background:var(--blue-bg)}
+  .selbar[hidden]{display:none}
+  .selbar #selname{font-size:13px;font-weight:600}
+  .selbar input{flex:1;min-width:140px;font-size:15px;padding:6px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;color:#1a2024}
   .compare{display:grid;grid-template-columns:1fr;gap:10px}
   /* ordnen */
   .pool,.chosen{display:flex;flex-direction:column;gap:6px}
@@ -150,6 +159,11 @@ textarea{background:var(--b2-eingabe);color:var(--b2-text);border-color:#5d6f7c}
 a.reset{color:var(--b2-leise)}
 .pad-tools button.on{background:var(--ch);border-color:var(--ch);color:#14202a}
 .pad-tools .sep{background:var(--b2-raster)}
+.pad-tools button.on{background:var(--ch);border-color:var(--ch);color:#14202a}
+.pad-tools .sep{background:var(--b2-raster)}
+.pad-tools button.bt.on{background:#9fb4ff;border-color:#9fb4ff;color:#14202a}
+.selbar{background:#1d2a40;border-color:#9fb4ff}
+.selbar input{background:var(--b2-eingabe);color:var(--b2-text);border-color:#5d6f7c}
 </style><!-- /thema-b2 -->
 </head>
 <body>
@@ -201,7 +215,7 @@ const Q = [
 {id:"z-aufbau", th:1, typ:"zeichnen", q:"Zeichne den Aufbau eines Transformators schematisch und beschrifte alles.",
  hint:"Kern, beide Wicklungen, Quelle, Last, Fluss, alle Zählpfeile.",
  p:["Geschlossener (geblechter) Eisenkern","Primärwicklung N₁ an der Quelle","Sekundärwicklung N₂ an der Last","Fluss Φ als geschlossene Linie im Kern","u₁, i₁ primär und u₂, i₂ sekundär eingezeichnet","Keine elektrische Verbindung zwischen den Wicklungen"],
- img:"aufbau"},
+ img:"aufbau", bt:[{"t": "Beschriftung u₁", "lab": ["u1"]}, {"t": "Beschriftung i₁", "lab": ["i1"]}, {"t": "Beschriftung u₂", "lab": ["u2"]}, {"t": "Beschriftung i₂", "lab": ["i2"]}, {"t": "Beschriftung N₁", "lab": ["n1"]}, {"t": "Beschriftung N₂", "lab": ["n2"]}, {"t": "Beschriftung Φ", "lab": ["φ"]}]},
 {id:"wirkungskette", th:1, typ:"frei", q:"Erkläre die Wirkungskette eines Transformators.",
  hint:"Von der Primärspannung bis zum Sekundärstrom.",
  p:[{t:"Wechselspannung u₁ treibt Strom i₁",k:["wechsel","strom.*(prim|i1|i₁)|i1|i₁"]},
@@ -244,7 +258,7 @@ const Q = [
 {id:"z-esb", th:2, typ:"zeichnen", q:"Zeichne das T-Ersatzschaltbild mit idealem Trafo und allen Zählpfeilen.",
  hint:"Alle Bauteile, alle Ströme, alle Spannungen. Sekundäres mit Strich!",
  p:["R₁ und jX_σ1 in Reihe (Längszweig primär)","Querzweig: R_Fe parallel zu jX_h","jX′_σ2 und R₂′ in Reihe (Längszweig sekundär, bezogen)","Idealer Trafo ü : 1 hinten dran, dahinter U₂ und I₂","Ströme: I₁, I₀ (aufgeteilt in I_Fe und I_μ), I₂′","Spannungen: U₁, U_h, U₂′","Primär Verbraucher-, sekundär Erzeuger-Zählpfeilsystem"],
- img:"esb_ideal"},
+ img:"esb_ideal", bt:[{"t": "3 Widerstände (R₁, R₂′, R_Fe)", "typ": ["R"], "n": 3}, {"t": "3 Spulen (X_σ1, X′_σ2, X_h)", "typ": ["L"], "n": 3}, {"t": "1 idealer Trafo", "typ": ["T"], "n": 1}, {"t": "R₁ beschriftet", "lab": ["r1"]}, {"t": "X_σ1 beschriftet", "lab": ["xσ1", "lσ1"]}, {"t": "R_Fe beschriftet", "lab": ["rfe"]}, {"t": "X_h beschriftet", "lab": ["xh", "lh"]}, {"t": "X′_σ2 beschriftet", "lab": ["xσ2'", "lσ2'"]}, {"t": "R₂′ beschriftet", "lab": ["r2'"]}, {"t": "Strom I₁", "lab": ["i1"]}, {"t": "Strom I₀", "lab": ["i0"]}, {"t": "Strom I_Fe", "lab": ["ife"]}, {"t": "Strom I_μ", "lab": ["iμ"]}, {"t": "Strom I₂′", "lab": ["i2'"]}, {"t": "Spannung U₁", "lab": ["u1"]}, {"t": "Spannung U_h", "lab": ["uh"]}, {"t": "Spannung U₂′", "lab": ["u2'"]}, {"t": "Hinter dem idealen Trafo: U₂", "lab": ["u2"]}, {"t": "Hinter dem idealen Trafo: I₂", "lab": ["i2"]}]},
 {id:"rfe", th:2, typ:"frei", q:"Was ist R_Fe im Ersatzschaltbild und welche Aussage macht es über den realen Trafo?",
  p:[{t:"Ohmscher Widerstand im Querzweig",k:["ohm","quer|parallel"]},{t:"Bildet die Eisenverluste ab",k:["eisenverlust|verlust.*eisen|kern"]},{t:"Ursache: Wirbelströme und Hysterese",k:["wirbel"],k2:["hyster"]},{t:"Hängt von Spannung (und f) ab, nicht von der Last; auch im Leerlauf",k:["spannung|u\\s*²|u\\^2|lastunabh|leerlauf|konstant"]}],
  m:`<p><span class="f">R_Fe</span> ist ein ohmscher Widerstand im Querzweig. Er bringt die <b>Eisenverluste</b> ins ESB: Wärme durch Wirbelströme und Hysterese im Kern. <span class="f">P_Fe = U_h²/R_Fe</span> hängt von Spannung und Frequenz ab, nicht von der Last, und tritt auch im Leerlauf auf.</p>`},
@@ -288,7 +302,7 @@ const Q = [
 {id:"z-zeiger-ind", th:3, typ:"zeichnen", q:"Zeichne das Zeigerdiagramm für induktive Last aus dem T-ESB.",
  hint:"Bei der Last anfangen.",
  p:["U₂′ waagerecht als Bezug","I₂′ eilt um φ₂ nach","R₂′I₂′ parallel zu I₂′, jX′_σ2 I₂′ senkrecht (voraus) → U_h","I_Fe in Phase mit U_h, I_μ 90° nacheilend → I₀","I₁ = I₂′ + I₀","R₁I₁ parallel zu I₁, jX_σ1 I₁ senkrecht → U₁","U₂′ deutlich kleiner als U₁"],
- img:"z_ind"},
+ img:"z_ind", bt:[{"t": "mindestens 8 Zeiger", "typ": ["P"], "n": 8, "min": true}, {"t": "U₂′", "lab": ["u2'"]}, {"t": "I₂′", "lab": ["i2'"]}, {"t": "R₂′I₂′", "lab": ["r2'i2'"]}, {"t": "jX′_σ2 I₂′", "lab": ["xσ2'i2'", "lσ2'i2'"]}, {"t": "U_h", "lab": ["uh"]}, {"t": "I_Fe", "lab": ["ife"]}, {"t": "I_μ", "lab": ["iμ"]}, {"t": "I₀", "lab": ["i0"]}, {"t": "I₁", "lab": ["i1"]}, {"t": "R₁I₁", "lab": ["r1i1"]}, {"t": "jX_σ1 I₁", "lab": ["xσ1i1"]}, {"t": "U₁", "lab": ["u1"]}]},
 {id:"regeln", th:3, typ:"frei", q:"Nach welchen Regeln wird aus dem T-ESB ein Zeigerdiagramm?",
  p:[{t:"Elemente in Reihe liefern Spannungszeiger",k:["reihe.*spannung|spannung.*reihe|längszweig.*spannung"]},{t:"R·I parallel zum Strom",k:["parallel.*strom|in phase|gleiche richtung"]},{t:"jX·I 90° voraus zum Strom",k:["90|senkrecht|voraus|vorei"]},{t:"Elemente parallel (Querzweig) liefern Stromzeiger: I_Fe in Phase, I_μ 90° nach",k:["quer|parallel.*strom|i_?fe|i_?μ|iμ"]},{t:"Maschen = Zeigerketten, Knoten = Stromsummen",k:["masche|knoten|kette|spitze"]}],
  m:`<ul><li>Reihenelemente → Spannungszeiger: <span class="f">R·I</span> parallel zu I, <span class="f">jX·I</span> 90° voraus</li><li>Querzweig → Stromzeiger: <span class="f">I_Fe</span> in Phase mit <span class="f">U_h</span>, <span class="f">I_μ</span> 90° nacheilend</li><li>Masche → Zeiger Spitze an Fuß, Knoten → Stromsumme</li></ul>`},
@@ -303,19 +317,19 @@ const Q = [
  img:"z_cap"},
 {id:"z-zeiger-kurz", th:3, typ:"zeichnen", q:"Zeichne das Zeigerdiagramm im Kurzschluss.",
  p:["U₂′ = 0","I₀ ≈ 0 → I₁ ≈ I₂′ (Bezug)","R_k·I₁ in Phase mit I₁","jX_k·I₁ senkrecht (90° voraus)","Hypotenuse = U₁k (Kurzschlussdreieck)"],
- img:"z_kurz"},
+ img:"z_kurz", bt:[{"t": "mindestens 3 Zeiger", "typ": ["P"], "n": 3, "min": true}, {"t": "I₁ (≈ I₂′)", "lab": ["i1", "i2'"]}, {"t": "R_k I₁", "lab": ["rki1", "rk"]}, {"t": "jX_k I₁", "lab": ["xki1", "xk"]}, {"t": "U₁k", "lab": ["u1k"]}]},
 {id:"z-zeiger-leer", th:3, typ:"zeichnen", q:"Zeichne das Zeigerdiagramm im Leerlauf.",
  p:["U_h ≈ U₂′ als Bezug","I_Fe in Phase mit U_h","I_μ 90° nacheilend, viel größer als I_Fe","I₁ = I₀ eilt fast 90° nach (cos φ₀ klein)","Kleiner Abfall R₁I₀ und jX_σ1 I₀ → U₁ ≈ U₂′"],
- img:"z_leer"},
+ img:"z_leer", bt:[{"t": "mindestens 4 Zeiger", "typ": ["P"], "n": 4, "min": true}, {"t": "U_h bzw. U₂′", "lab": ["uh", "u2'"]}, {"t": "I_Fe", "lab": ["ife"]}, {"t": "I_μ", "lab": ["iμ"]}, {"t": "I₀ bzw. I₁", "lab": ["i0", "i1"]}, {"t": "U₁", "lab": ["u1"]}]},
 
 /* ---------------- Thema 4 ---------------- */
 {id:"z-mess-kurz", th:4, typ:"zeichnen", q:"Zeichne die Messschaltung, mit der man R₁, R₂, L_σ1 und L′_σ2 bestimmt.",
  hint:"Welcher Versuch? Welche Messgeräte wo?",
  p:["Kurzschlussversuch: sekundär kurzgeschlossen","Stelltrafo mit kleiner Spannung (von 0 V hochdrehen)","Amperemeter in Reihe (I₁K)","Voltmeter parallel (U₁K)","Phasenmesser (oder Wattmeter): Strompfad in Reihe, Spannungspfad parallel","Optional sekundär Amperemeter im Kurzschlusskreis"],
- img:"esb_kurz"},
+ img:"esb_kurz", bt:[{"t": "Quelle / Stelltrafo", "typ": ["Q"], "n": 1, "min": true}, {"t": "Amperemeter", "typ": ["A"], "n": 1, "min": true}, {"t": "Voltmeter", "typ": ["V"], "n": 1, "min": true}, {"t": "Phasen- oder Leistungsmesser", "typ": ["F", "W"], "n": 1, "min": true}, {"t": "Beschriftung U₁K", "lab": ["u1k", "u1"]}, {"t": "Beschriftung I₁K", "lab": ["i1k", "i1"]}]},
 {id:"z-mess-leer", th:4, typ:"zeichnen", q:"Zeichne die Messschaltung für den Leerlaufversuch.",
  p:["Primär Nennspannung über Stelltrafo","Leistungsmesser primär (U, I, P)","Sekundär offen","Voltmeter sekundär für U₂₀ (→ ü)"],
- img:"mess_leer"},
+ img:"mess_leer", bt:[{"t": "Quelle / Stelltrafo", "typ": ["Q"], "n": 1, "min": true}, {"t": "Leistungsmesser primär", "typ": ["W"], "n": 1, "min": true}, {"t": "Voltmeter sekundär", "typ": ["V"], "n": 1, "min": true}, {"t": "Trafo", "typ": ["T"], "n": 1}, {"t": "Beschriftung U₁", "lab": ["u1l", "u1"]}, {"t": "Beschriftung U₂₀", "lab": ["u20", "u2"]}]},
 {id:"vereinf", th:4, typ:"frei", q:"Wie vereinfacht man das T-ESB beim Kurzschlussversuch und warum darf man das?",
  p:[{t:"Querzweig (Mittelstrang) wird weggelassen",k:["quer|mittel"]},{t:"Spannung im Kurzschluss klein → U_h klein → I₀ ≈ 0",k:["klein|i0\\s*≈|i₀\\s*≈|vernachl"]},{t:"Querzweig sehr hochohmig gegenüber dem Längszweig",k:["hochohm|groß.*impedanz|parallel"]},{t:"Übrig bleibt nur der Längszweig: Z = (R₁+R₂′) + j(X_σ1+X′_σ2)",k:["längs|laengs|reihe|obere|r1\\s*\\+\\s*r2|r₁\\s*\\+\\s*r₂"]}],
  m:`<p>Der <b>Querzweig wird weggelassen</b>: Im Kurzschluss reicht eine kleine Spannung für den Nennstrom, <span class="f">U_h</span> ist nur etwa die Hälfte davon. Der hochohmige Querzweig liegt parallel zum kleinen <span class="f">R₂′ + jX′_σ2</span>, also <span class="f">I₀ ≈ 0</span>, <span class="f">I₁ ≈ I₂′</span>, <span class="f">P_Fe ≈ 0</span>. Übrig bleibt die obere Zeile: <span class="f">Z_K = (R₁ + R₂′) + j(X_σ1 + X′_σ2)</span>.</p>`,
@@ -523,7 +537,19 @@ function bindRate(q, scoreFn){
 }
 
 /* ----- Zeichnen ----- */
+const BT_NAME = {R:"Widerstand", L:"Spule / Reaktanz", C:"Kondensator", Q:"Quelle", A:"Amperemeter", V:"Voltmeter", W:"Leistungsmesser", F:"Phasenmesser", T:"Trafo", K:"Knoten", O:"Klemme", X:"Text", P:"Pfeil / Zeiger"};
+function labNorm(s){
+  if (!s) return "";
+  const sub = {"₀":"0","₁":"1","₂":"2","₃":"3","₄":"4","₅":"5","₆":"6","₇":"7","₈":"8","₉":"9"};
+  let t = s.toLowerCase().replace(/[₀-₉]/g, d => sub[d]).replace(/[\s_{}·*]/g, "")
+    .replace(/sigma/g, "σ").replace(/mu/g, "μ").replace(/phi/g, "φ").replace(/[′’´`]/g, "'");
+  t = t.replace(/(^|[^a-z])([xl])s(\d)/g, "$1$2σ$3").replace(/^j(?=x)/, "").replace(/([^a-z])j(?=x)/g, "$1");
+  const primes = (t.match(/'/g) || []).length;
+  return t.replace(/'/g, "") + "'".repeat(primes);
+}
+
 function renderZeichnen(q, stage){
+  const btns = [["R","▭ R"],["L","▮ L"],["C","⊣⊢ C"],["Q","~ Quelle"],["A","Ⓐ"],["V","Ⓥ"],["W","Ⓦ"],["F","φ-Messer"],["T","Trafo"],["K","• Knoten"],["O","○ Klemme"],["X","Aa Text"]];
   stage.innerHTML = `<div class="card">${header(q)}<div class="card-body">
     <p class="q-title">${fmt(q.q)}</p>
     <p class="q-hint">${q.hint ? fmt(q.hint) + " " : ""}Zeichne hier (Finger, Stift, Maus) oder auf Papier. Erst danach die Lösung aufdecken.</p>
@@ -536,44 +562,74 @@ function renderZeichnen(q, stage){
         <span class="sep"></span>
         <button class="ghost small tool on" data-m="pen" title="Freihand">✎ Stift</button>
         <button class="ghost small tool" data-m="line" title="Gerade Linie, rastet bei 15°-Schritten ein">📏 Lineal</button>
+        <button class="ghost small tool" data-m="arrow" title="Zählpfeil oder Zeiger ziehen, danach beschriften">➝ Pfeil</button>
         <button class="ghost small tool" data-m="eraser">Radierer</button>
+        <button class="ghost small" id="btToggle" title="Bauteil-Presets ein- oder ausblenden">🧩 Bauteile ▾</button>
         <button class="ghost small" id="geo" title="Verschieben: innen ziehen · Drehen: Punkt an der Spitze ziehen oder Mausrad · An den Kanten entlang zeichnen">📐 Geodreieck</button>
         <span class="sep"></span>
         <button class="ghost small" id="undo">↶</button>
-        <button class="ghost small" id="clear">Leeren</button>
+        <button class="ghost small" id="clear" title="Alles löschen">🗑</button>
         <button class="ghost small" id="full">⛶ Vollbild</button>
         <button class="small only-full" id="done">Fertig – Lösung zeigen</button>
       </div>
-      <div class="pad-wrap"><canvas id="pad"></canvas></div>
+      <div class="pad-tools bt-row" id="btRow" hidden>${btns.map(([k,t]) => `<button class="ghost small bt" data-bt="${k}" title="${BT_NAME[k]} – antippen, dann auf die Fläche tippen">${t}</button>`).join("")}</div>
+      <div class="pad-wrap">
+        <div class="selbar" id="selbar" hidden>
+        <span id="selname"></span>
+        <input id="sellabel" placeholder="Bezeichnung, z. B. R1, Xσ1, I2'" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button class="ghost small" id="selrot">⟳ 90°</button>
+        <button class="ghost small" id="seldel">🗑 Löschen</button>
+        <button class="small" id="selok">✓</button>
+      </div>
+        <canvas id="pad"></canvas></div>
     </div>
-    <p class="note">📏 Lineal: Linie ziehen, Winkel wird angezeigt und rastet bei 15°-Schritten ein. 📐 Geodreieck: innen verschieben, am Punkt an der Spitze drehen, an einer Kante entlang zeichnen ergibt eine gerade Linie.</p>
+    <p class="note">🧩 Bauteile: Bauteil antippen, dann auf die Fläche tippen. Bauteile kannst du ziehen. Antippen öffnet Beschriften, Drehen und Löschen. Beschriftete Bauteile und Pfeile werden beim Aufdecken mit der Lösung abgeglichen. 📏 und ➝ rasten bei 15° ein, 📐 lässt sich verschieben und an der Spitze drehen.</p>
     <div class="btns"><button id="reveal">Lösung aufdecken</button></div>
     <div id="res"></div></div></div>`;
+  let pad;
   const reveal = () => {
     const btn = document.getElementById("reveal"); if (btn.disabled) return; btn.disabled = true;
+    pad.deselect();
     const hits = q.p.map(()=>false);
+    const comps = pad.comps();
+    const auto = (q.bt && comps.length) ? q.bt.map(chk => checkBt(chk, comps)) : null;
     const res = document.getElementById("res");
     const draw = () => {
       const n = hits.filter(Boolean).length;
+      const a = auto ? auto.filter(x => x.ok).length : 0;
       res.innerHTML = `<div class="result">
         <div class="fig"><img src="${IMG[q.img]}" alt="Lösung"></div>
+        ${q.bt ? (auto ? `<p class="score" style="margin-top:12px">Bauteile &amp; Beschriftung (automatisch): <b>${a}/${auto.length}</b></p>
+          <ul class="points auto-list">${auto.map(x => `<li class="${x.ok ? "hit" : "miss"}"><span class="box">${x.ok ? "✓" : "✗"}</span><span>${fmt(x.t)}${x.info ? ` <span class="auto">${x.info}</span>` : ""}</span></li>`).join("")}</ul>`
+          : `<p class="note" style="margin-top:12px">Keine Bauteil-Presets benutzt, deshalb keine automatische Prüfung. Mit den Presets und Beschriftungen wird Anzahl und Bezeichnung abgeglichen.</p>`) : ""}
         <p class="score" style="margin-top:12px">Abhaken, was in deiner Zeichnung drin war: <b>${n}/${q.p.length}</b></p>
-        <ul class="points">${q.p.map((t,i)=>`<li data-i="${i}" class="${hits[i]?"hit":""}"><span class="box">${hits[i]?"✓":""}</span><span>${fmt(t)}</span></li>`).join("")}</ul>
+        <ul class="points man-list">${q.p.map((t,i)=>`<li data-i="${i}" class="${hits[i]?"hit":""}"><span class="box">${hits[i]?"✓":""}</span><span>${fmt(t)}</span></li>`).join("")}</ul>
         ${rateBox()}</div>`;
-      res.querySelectorAll(".points li").forEach(li => li.onclick = () => { const i = +li.dataset.i; hits[i] = !hits[i]; draw(); });
-      bindRate(q, () => hits.filter(Boolean).length / q.p.length);
+      res.querySelectorAll(".man-list li").forEach(li => li.onclick = () => { const i = +li.dataset.i; hits[i] = !hits[i]; draw(); });
+      bindRate(q, () => (hits.filter(Boolean).length + a) / (q.p.length + (auto ? auto.length : 0)));
     };
     draw();
     res.scrollIntoView({behavior:"smooth", block:"start"});
   };
   document.getElementById("reveal").onclick = reveal;
-  setupPad(reveal);
+  pad = setupPad(reveal);
+}
+
+function checkBt(chk, comps){
+  if (chk.typ){
+    const n = comps.filter(c => chk.typ.includes(c.type)).length;
+    const ok = chk.min ? n >= chk.n : n === chk.n;
+    return {t: chk.t, ok, info: `deine: ${n}`};
+  }
+  const want = chk.lab.map(labNorm);
+  const ok = comps.some(c => c.label && want.includes(labNorm(c.label)));
+  return {t: chk.t, ok, info: ok ? "" : "nicht gefunden"};
 }
 
 function setupPad(onDone){
   const box = document.getElementById("padbox"), c = document.getElementById("pad"), ctx = c.getContext("2d");
-  const LW = 1000;                 // logische Breite: Zeichnung skaliert mit (Vollbild)
-  let s = 1, dpr = 1, color = "#1a2024", mode = "pen", strokes = [], cur = null, act = null, geo = null;
+  const LW = 1000;
+  let s = 1, dpr = 1, color = "#1a2024", mode = "pen", strokes = [], comps = [], hist = [], cur = null, act = null, geo = null, armed = null, sel = null;
   const deg = Math.PI/180;
 
   const fit = () => {
@@ -584,15 +640,84 @@ function setupPad(onDone){
   const sub = (a,b) => [a[0]-b[0], a[1]-b[1]], add = (a,b) => [a[0]+b[0], a[1]+b[1]], mul = (a,k) => [a[0]*k, a[1]*k];
   const dot = (a,b) => a[0]*b[0] + a[1]*b[1], len = a => Math.hypot(a[0], a[1]);
   const lineAngle = (p1,p2) => { let a = Math.atan2(-(p2[1]-p1[1]), p2[0]-p1[0]) / deg; return ((a % 180) + 180) % 180; };
+  const snap15 = (p0, p) => { const d = sub(p, p0), l = len(d); let a = Math.atan2(d[1], d[0]); const sn = Math.round(a/(15*deg))*15*deg; if (Math.abs(a - sn) < 3*deg) a = sn; return [p0[0] + l*Math.cos(a), p0[1] + l*Math.sin(a)]; };
+  const segDist = (p, a, b) => { const d = sub(b,a), l = len(d) || 1e-9, u = mul(d,1/l), t = Math.max(0, Math.min(l, dot(sub(p,a), u))); return len(sub(p, add(a, mul(u,t)))); };
 
-  /* Geodreieck: Hypotenuse von A nach B (lokal y=0), Spitze C bei (0, L/2) */
+  /* ---------- Bauteile ---------- */
+  const local = (cp, p) => { const dx = p[0]-cp.x, dy = p[1]-cp.y, r = -cp.rot*deg; return [dx*Math.cos(r) - dy*Math.sin(r), dx*Math.sin(r) + dy*Math.cos(r)]; };
+  const hitComp = p => {
+    for (let i = comps.length - 1; i >= 0; i--){
+      const cp = comps[i];
+      if (cp.type === "P"){ if (segDist(p, cp.a, cp.b) < 10) return cp; continue; }
+      const [x,y] = local(cp, p);
+      const hb = {R:[32,14], L:[32,14], C:[12,20], T:[28,48], X:[30,14]}[cp.type];
+      if (hb){ if (Math.abs(x) <= hb[0] && Math.abs(y) <= hb[1]) return cp; }
+      else { const r = {K:10, O:10}[cp.type] || 22; if (Math.hypot(x,y) <= r) return cp; }
+    }
+    return null;
+  };
+  const lead = (x1, x2) => { ctx.beginPath(); ctx.moveTo(x1,0); ctx.lineTo(x2,0); ctx.stroke(); };
+  function drawLabel(txt, x, y, col, align){
+    if (!txt) return;
+    txt = txt.replace(/sigma/gi, "σ").replace(/\bmu\b|(?<=I)mu/g, "μ").replace(/phi/gi, "φ").replace(/^(j?[XL])s(\d)/, "$1σ$2").replace(/^(j?[XL])'s(\d)/, "$1σ$2'");
+    let base = txt, sb = "";
+    if (txt.includes("_")){ [base, sb] = [txt.slice(0, txt.indexOf("_")), txt.slice(txt.indexOf("_")+1)]; }
+    else if (!/[:\s]/.test(txt)){ const m = txt.match(/^(j?[A-Za-zΦφΘθΨψ])(.+)$/); if (m){ base = m[1]; sb = m[2]; } }
+    let prime = ""; const pm = sb.match(/['′]+$/); if (pm){ prime = "′".repeat(pm[0].length); sb = sb.slice(0, -pm[0].length); }
+    ctx.save(); ctx.fillStyle = col; ctx.textBaseline = "middle";
+    const f1 = "italic 17px 'DejaVu Serif', Georgia, serif", f2 = "italic 12px 'DejaVu Serif', Georgia, serif";
+    ctx.font = f1; const w1 = ctx.measureText(base).width; ctx.font = f2; const w2 = ctx.measureText(sb).width; ctx.font = f1; const w3 = ctx.measureText(prime).width;
+    const W = w1 + w2 + w3; let x0 = align === "left" ? x : align === "right" ? x - W : x - W/2;
+    ctx.fillStyle = "rgba(255,255,255,.85)"; ctx.fillRect(x0 - 2, y - 11, W + 4, 24);
+    ctx.fillStyle = col; ctx.font = f1; ctx.fillText(base, x0, y);
+    ctx.font = f2; ctx.fillText(sb, x0 + w1, y + 6);
+    ctx.font = f1; ctx.fillText(prime, x0 + w1 + w2, y);
+    ctx.restore();
+  }
+  function drawComp(cp){
+    ctx.save(); ctx.strokeStyle = cp.color; ctx.fillStyle = cp.color; ctx.lineWidth = 2.2; ctx.lineCap = "round";
+    if (cp.type === "P"){
+      const d = sub(cp.b, cp.a), l = len(d) || 1, u = mul(d, 1/l), n = [-u[1], u[0]], hl = Math.min(14, l*0.4);
+      const bs = sub(cp.b, mul(u, hl));
+      ctx.beginPath(); ctx.moveTo(...cp.a); ctx.lineTo(...bs); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(...cp.b); ctx.lineTo(...add(bs, mul(n, hl*0.42))); ctx.lineTo(...sub(bs, mul(n, hl*0.42))); ctx.closePath(); ctx.fill();
+      const m = mul(add(cp.a, cp.b), 0.5), side = n[1] > 0 ? -1 : 1, lp = add(m, mul(n, 18*side));
+      drawLabel(cp.label, lp[0], lp[1], cp.color, "center");
+      if (cp === sel){ ctx.setLineDash([4,3]); ctx.strokeStyle = "#2f6fb5"; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(...cp.a, 6, 0, 7); ctx.stroke(); ctx.beginPath(); ctx.arc(...cp.b, 6, 0, 7); ctx.stroke(); }
+      ctx.restore(); return;
+    }
+    ctx.translate(cp.x, cp.y); ctx.rotate(cp.rot*deg);
+    const t = cp.type;
+    if (t === "R" || t === "L"){ lead(-40,-30); lead(30,40); ctx.fillStyle = t === "R" ? "#fff" : cp.color; ctx.fillRect(-30,-11,60,22); ctx.strokeRect(-30,-11,60,22); }
+    else if (t === "C"){ lead(-40,-6); lead(6,40); ctx.lineWidth = 3.2; ctx.beginPath(); ctx.moveTo(-6,-16); ctx.lineTo(-6,16); ctx.moveTo(6,-16); ctx.lineTo(6,16); ctx.stroke(); }
+    else if (t === "Q"){ lead(-40,-20); lead(20,40); ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(0,0,20,0,7); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-11,0); ctx.quadraticCurveTo(-5.5,-12,0,0); ctx.quadraticCurveTo(5.5,12,11,0); ctx.stroke(); }
+    else if ("AVWF".includes(t)){ lead(-40,-17); lead(17,40); ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(0,0,17,0,7); ctx.fill(); ctx.stroke();
+      ctx.rotate(-cp.rot*deg); ctx.fillStyle = cp.color; ctx.font = (t === "F" ? "italic 17px 'DejaVu Serif', serif" : "600 15px system-ui, sans-serif"); ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(t === "F" ? "φ" : t, 0, 1); }
+    else if (t === "T"){
+      [-16, 16].forEach((xc, k) => { ctx.beginPath(); for (let i = 0; i < 4; i++){ ctx.arc(xc, -30 + i*20, 10, -Math.PI/2, Math.PI/2, k === 1); } ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(xc,-40); ctx.lineTo(xc,-48); ctx.moveTo(xc,40); ctx.lineTo(xc,48); ctx.stroke(); });
+      ctx.lineWidth = 2.6; ctx.beginPath(); ctx.moveTo(-3,-34); ctx.lineTo(-3,34); ctx.moveTo(3,-34); ctx.lineTo(3,34); ctx.stroke();
+    }
+    else if (t === "K"){ ctx.beginPath(); ctx.arc(0,0,4.5,0,7); ctx.fill(); }
+    else if (t === "O"){ ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(0,0,5.5,0,7); ctx.fill(); ctx.stroke(); }
+    if (cp === sel){ ctx.setLineDash([4,3]); ctx.strokeStyle = "#2f6fb5"; ctx.lineWidth = 1;
+      const hb = {R:[34,16], L:[34,16], C:[14,22], T:[30,50], X:[34,16], K:[10,10], O:[10,10]}[t] || [24,24]; ctx.strokeRect(-hb[0], -hb[1], hb[0]*2, hb[1]*2); }
+    ctx.restore();
+    // Beschriftung (nicht mitgedreht)
+    const vert = cp.rot % 180 !== 0;
+    if (t === "X"){ drawLabel(cp.label || "Text", cp.x, cp.y, cp.color, "center"); }
+    else if (t === "T"){ drawLabel(cp.label, cp.x, cp.y - (vert ? 30 : 62), cp.color, "center"); }
+    else if (t !== "K" && t !== "O" || cp.label){ vert ? drawLabel(cp.label, cp.x + 28, cp.y, cp.color, "left") : drawLabel(cp.label, cp.x, cp.y - 28, cp.color, "center"); }
+  }
+
+  /* ---------- Geodreieck ---------- */
   const geoPts = () => {
     const ct = Math.cos(geo.th), st_ = Math.sin(geo.th), L = geo.L;
     const w = ([x,y]) => [geo.x + x*ct - y*st_, geo.y + x*st_ + y*ct];
     return {A: w([-L/2,0]), B: w([L/2,0]), C: w([0,L/2]), w};
   };
   const toLocal = p => { const dx = p[0]-geo.x, dy = p[1]-geo.y, ct = Math.cos(geo.th), st_ = Math.sin(geo.th); return [dx*ct + dy*st_, -dx*st_ + dy*ct]; };
-  const inside = p => { const [x,y] = toLocal(p); return y >= 0 && y <= geo.L/2 - Math.abs(x); };
+  const insideGeo = p => { const [x,y] = toLocal(p); return y >= 0 && y <= geo.L/2 - Math.abs(x); };
   const nearEdge = p => {
     const {A,B,C} = geoPts(); let best = null;
     [[A,B],[A,C],[B,C]].forEach(([a,b]) => {
@@ -615,14 +740,17 @@ function setupPad(onDone){
       ctx.stroke();
     });
     ctx.globalCompositeOperation = "source-over";
+    comps.forEach(drawComp);
+    if (act && act.type === "arrow" && cur) drawComp({type:"P", a:cur.p[0], b:cur.p[1], color, label:""});
     if (geo) drawGeo();
-    if (act && (act.type === "line" || act.type === "edge") && cur) label(cur.p[1], Math.round(lineAngle(cur.p[0], cur.p[1])) + "°");
+    if (act && (act.type === "line" || act.type === "edge" || act.type === "arrow") && cur) tag(cur.p[1], Math.round(lineAngle(cur.p[0], cur.p[1])) + "°");
+    if (armed) tag([12, 26], "Antippen, wo " + BT_NAME[armed] + " hin soll");
   }
-  function label(p, txt){
-    ctx.font = `600 ${14/s}px system-ui, sans-serif`;
+  function tag(p, txt){
+    ctx.save(); ctx.font = `600 ${14/s}px system-ui, sans-serif`; ctx.textBaseline = "middle"; ctx.textAlign = "left";
     const w = ctx.measureText(txt).width + 10/s, h = 20/s, x = p[0] + 12/s, y = p[1] - 26/s;
     ctx.fillStyle = "rgba(26,32,36,.85)"; ctx.fillRect(x, y, w, h);
-    ctx.fillStyle = "#fff"; ctx.textBaseline = "middle"; ctx.fillText(txt, x + 5/s, y + h/2);
+    ctx.fillStyle = "#fff"; ctx.fillText(txt, x + 5/s, y + h/2); ctx.restore();
   }
   function drawGeo(){
     const {A,B,C,w} = geoPts(), L = geo.L;
@@ -631,89 +759,130 @@ function setupPad(onDone){
     ctx.fillStyle = "rgba(120,180,225,.20)"; ctx.fill();
     ctx.strokeStyle = "rgba(47,111,181,.85)"; ctx.lineWidth = 1.5/s; ctx.stroke();
     ctx.strokeStyle = "rgba(47,111,181,.7)"; ctx.lineWidth = 1/s;
-    // Teilung entlang der Hypotenuse
-    for (let i = -20; i <= 20; i++){
-      const x = i*L/42, h = i % 5 === 0 ? L*0.035 : L*0.018;
-      ctx.beginPath(); ctx.moveTo(...w([x,0])); ctx.lineTo(...w([x,h])); ctx.stroke();
-    }
-    // Winkelskala um die Mitte der Hypotenuse
+    for (let i = -20; i <= 20; i++){ const x = i*L/42, h = i % 5 === 0 ? L*0.035 : L*0.018; ctx.beginPath(); ctx.moveTo(...w([x,0])); ctx.lineTo(...w([x,h])); ctx.stroke(); }
     const r = L*0.3;
     ctx.beginPath(); for (let a = 0; a <= 180; a += 2){ const p = w([r*Math.cos(a*deg), r*Math.sin(a*deg)]); a ? ctx.lineTo(...p) : ctx.moveTo(...p); } ctx.stroke();
-    for (let a = 0; a <= 180; a += 5){
-      const l1 = a % 10 === 0 ? r*0.88 : r*0.94;
-      ctx.beginPath(); ctx.moveTo(...w([l1*Math.cos(a*deg), l1*Math.sin(a*deg)])); ctx.lineTo(...w([r*Math.cos(a*deg), r*Math.sin(a*deg)])); ctx.stroke();
-    }
+    for (let a = 0; a <= 180; a += 5){ const l1 = a % 10 === 0 ? r*0.88 : r*0.94; ctx.beginPath(); ctx.moveTo(...w([l1*Math.cos(a*deg), l1*Math.sin(a*deg)])); ctx.lineTo(...w([r*Math.cos(a*deg), r*Math.sin(a*deg)])); ctx.stroke(); }
     ctx.fillStyle = "rgba(47,111,181,.95)"; ctx.font = `${10/s}px system-ui, sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
     for (let a = 0; a <= 180; a += 30){ const p = w([r*0.76*Math.cos(a*deg), r*0.76*Math.sin(a*deg)]); ctx.fillText(String(180 - a), p[0], p[1]); }
-    // Mittelpunkt + Drehpunkt
     ctx.beginPath(); ctx.arc(...w([0,0]), 3/s, 0, 2*Math.PI); ctx.fill();
     ctx.beginPath(); ctx.arc(...C, 9/s, 0, 2*Math.PI); ctx.fillStyle = "rgba(47,111,181,.9)"; ctx.fill();
     ctx.fillStyle = "#fff"; ctx.font = `700 ${11/s}px system-ui, sans-serif`; ctx.fillText("⟲", C[0], C[1]);
-    // aktueller Winkel der Hypotenuse
     const ang = Math.round(((-geo.th/deg % 180) + 180) % 180);
-    ctx.textAlign = "left"; label(w([0, L*0.12]), ang + "°");
-    ctx.restore();
+    ctx.restore(); tag(w([0, L*0.12]), ang + "°");
   }
 
+  /* ---------- Auswahl ---------- */
+  const selbar = document.getElementById("selbar"), selinp = document.getElementById("sellabel");
+  function select(cp, focus){
+    sel = cp; selbar.hidden = !cp;
+    if (cp){ document.getElementById("selname").textContent = BT_NAME[cp.type]; selinp.value = cp.label || "";
+      selinp.placeholder = cp.type === "P" ? "z. B. I1, U2', R1I1" : cp.type === "T" ? "z. B. ü:1" : cp.type === "X" ? "Text, z. B. N1, Φ" : "Bezeichnung, z. B. R1, Xσ1, RFe";
+      document.getElementById("selrot").hidden = "KOX".includes(cp.type);
+      if (focus) setTimeout(() => selinp.focus(), 30); }
+    redraw();
+  }
+  selinp.oninput = () => { if (sel){ sel.label = selinp.value; redraw(); } };
+  selinp.onkeydown = e => { if (e.key === "Enter"){ selinp.blur(); select(null); } };
+  document.getElementById("selok").onclick = () => select(null);
+  document.getElementById("selrot").onclick = () => {
+    if (!sel) return;
+    if (sel.type === "P"){ const m = mul(add(sel.a, sel.b), .5), r = p => { const d = sub(p, m); return add(m, [-d[1], d[0]]); }; sel.a = r(sel.a); sel.b = r(sel.b); }
+    else sel.rot = (sel.rot + 90) % 360;
+    redraw();
+  };
+  document.getElementById("seldel").onclick = () => { if (!sel) return; comps = comps.filter(x => x !== sel); hist = hist.filter(h => h.ref !== sel); select(null); };
+
+  /* ---------- Zeiger-Eingabe ---------- */
   c.onpointerdown = e => {
     e.preventDefault(); c.setPointerCapture(e.pointerId);
     const p = pos(e);
+    if (armed){
+      const cp = {type: armed, x: p[0], y: p[1], rot: 0, color, label: ""};
+      comps.push(cp); hist.push({ref: cp});
+      armed = null; box.querySelectorAll(".bt").forEach(b => b.classList.remove("on"));
+      select(cp, !"KO".includes(cp.type)); return;
+    }
     if (geo){
       const {C} = geoPts();
       if (len(sub(p, C)) < 18/s){ act = {type:"rot"}; return; }
       const ne = nearEdge(p);
-      if (ne.dist < 22/s && mode !== "eraser"){
+      if (ne.dist < 22/s && (mode === "pen" || mode === "line")){
         const q0 = add(ne.a, mul(ne.u, ne.t));
         act = {type:"edge", a:ne.a, u:ne.u, l:ne.l};
-        cur = {c:color, p:[q0, q0]}; strokes.push(cur); redraw(); return;
+        cur = {c:color, p:[q0, q0]}; strokes.push(cur); hist.push({ref: cur}); redraw(); return;
       }
-      if (inside(p)){ act = {type:"move", off: sub(p, [geo.x, geo.y])}; return; }
     }
-    if (mode === "line"){ act = {type:"line"}; cur = {c:color, p:[p, p]}; }
-    else { act = {type:"draw"}; cur = {c:color, e: mode === "eraser", p:[p]}; }
-    strokes.push(cur); redraw();
+    if (mode !== "eraser"){
+      const hc = hitComp(p);
+      if (hc){ act = {type:"comp", cp: hc, last: p, moved: false}; return; }
+    }
+    if (geo && insideGeo(p)){ act = {type:"move", off: sub(p, [geo.x, geo.y])}; return; }
+    if (sel) select(null);
+    if (mode === "line"){ act = {type:"line"}; cur = {c:color, p:[p, p]}; strokes.push(cur); hist.push({ref: cur}); }
+    else if (mode === "arrow"){ act = {type:"arrow"}; cur = {p:[p, p]}; }
+    else { act = {type:"draw"}; cur = {c:color, e: mode === "eraser", p:[p]}; strokes.push(cur); hist.push({ref: cur}); }
+    redraw();
   };
   c.onpointermove = e => {
     if (!act) return;
     const p = pos(e);
     if (act.type === "draw"){ cur.p.push(p); }
-    else if (act.type === "line"){
-      const p0 = cur.p[0], d = sub(p, p0), l = len(d);
-      let a = Math.atan2(d[1], d[0]); const snap = Math.round(a/(15*deg))*15*deg;
-      if (Math.abs(a - snap) < 3*deg) a = snap;
-      cur.p[1] = [p0[0] + l*Math.cos(a), p0[1] + l*Math.sin(a)];
-    }
-    else if (act.type === "edge"){
-      const t = Math.max(-act.l*0.03, Math.min(act.l*1.03, dot(sub(p, act.a), act.u)));
-      cur.p[1] = add(act.a, mul(act.u, t));
-    }
+    else if (act.type === "line" || act.type === "arrow"){ cur.p[1] = snap15(cur.p[0], p); }
+    else if (act.type === "edge"){ const t = Math.max(-act.l*0.03, Math.min(act.l*1.03, dot(sub(p, act.a), act.u))); cur.p[1] = add(act.a, mul(act.u, t)); }
     else if (act.type === "move"){ geo.x = p[0] - act.off[0]; geo.y = p[1] - act.off[1]; }
-    else if (act.type === "rot"){
-      let th = Math.atan2(p[1]-geo.y, p[0]-geo.x) - Math.PI/2;
-      const snap = Math.round(th/(15*deg))*15*deg; if (Math.abs(th - snap) < 2*deg) th = snap;
-      geo.th = th;
+    else if (act.type === "rot"){ let th = Math.atan2(p[1]-geo.y, p[0]-geo.x) - Math.PI/2; const sn = Math.round(th/(15*deg))*15*deg; if (Math.abs(th - sn) < 2*deg) th = sn; geo.th = th; }
+    else if (act.type === "comp"){
+      const d = sub(p, act.last); if (len(d) > 0.5) act.moved = true;
+      if (act.cp.type === "P"){ act.cp.a = add(act.cp.a, d); act.cp.b = add(act.cp.b, d); } else { act.cp.x += d[0]; act.cp.y += d[1]; }
+      act.last = p;
     }
     redraw();
   };
-  c.onpointerup = c.onpointercancel = () => { act = null; cur = null; redraw(); };
-  c.onwheel = e => { if (geo && inside(pos(e))){ e.preventDefault(); geo.th += (e.deltaY > 0 ? 1 : -1) * (e.shiftKey ? 15 : 1) * deg; redraw(); } };
+  c.onpointerup = c.onpointercancel = () => {
+    if (act && act.type === "arrow" && cur){
+      if (len(sub(cur.p[1], cur.p[0])) > 15){ const cp = {type:"P", a:cur.p[0], b:cur.p[1], color, label:""}; comps.push(cp); hist.push({ref: cp}); act = null; cur = null; select(cp, true); return; }
+    }
+    if (act && act.type === "comp" && !act.moved) { const cp = act.cp; act = null; select(cp, false); return; }
+    act = null; cur = null; redraw();
+  };
+  c.onwheel = e => { if (geo && insideGeo(pos(e))){ e.preventDefault(); geo.th += (e.deltaY > 0 ? 1 : -1) * (e.shiftKey ? 15 : 1) * deg; redraw(); } };
 
+  /* ---------- Werkzeuge ---------- */
   box.querySelectorAll(".swatch").forEach(sw => sw.onclick = () => {
     box.querySelectorAll(".swatch").forEach(x => x.classList.remove("on")); sw.classList.add("on"); color = sw.dataset.c;
+    if (sel){ sel.color = color; redraw(); }
     if (mode === "eraser") setMode("pen");
   });
-  const setMode = m => { mode = m; box.querySelectorAll(".tool").forEach(b => b.classList.toggle("on", b.dataset.m === m)); };
+  const setMode = m => { mode = m; armed = null; box.querySelectorAll(".bt").forEach(b => b.classList.remove("on")); box.querySelectorAll(".tool").forEach(b => b.classList.toggle("on", b.dataset.m === m)); redraw(); };
   box.querySelectorAll(".tool").forEach(b => b.onclick = () => setMode(b.dataset.m));
+  box.querySelectorAll(".bt").forEach(b => b.onclick = () => {
+    const k = b.dataset.bt; armed = armed === k ? null : k;
+    box.querySelectorAll(".bt").forEach(x => x.classList.toggle("on", x.dataset.bt === armed)); select(null);
+  });
+  const btRow = document.getElementById("btRow"), btT = document.getElementById("btToggle");
+  const setBt = open => { btRow.hidden = !open; btT.classList.toggle("on", open); btT.textContent = open ? "🧩 Bauteile ▴" : "🧩 Bauteile ▾";
+    if (!open){ armed = null; box.querySelectorAll(".bt").forEach(x => x.classList.remove("on")); }
+    try { localStorage.setItem("trafo-trainer-bt", open ? "1" : "0"); } catch(e){}
+    requestAnimationFrame(fit); };
+  btT.onclick = () => setBt(btRow.hidden);
+  let btOpen = false; try { btOpen = localStorage.getItem("trafo-trainer-bt") === "1"; } catch(e){}
+  btRow.hidden = !btOpen; btT.classList.toggle("on", btOpen); if (btOpen) btT.textContent = "🧩 Bauteile ▴";
   document.getElementById("geo").onclick = () => {
     const b = document.getElementById("geo");
     if (geo){ geo = null; b.classList.remove("on"); }
     else { const h = c.getBoundingClientRect().height / s; geo = {x: LW/2, y: h*0.25, th: 0, L: Math.min(560, h*1.5)}; b.classList.add("on"); }
     redraw();
   };
-  document.getElementById("undo").onclick = () => { strokes.pop(); redraw(); };
-  document.getElementById("clear").onclick = () => { strokes = []; redraw(); };
+  document.getElementById("undo").onclick = () => {
+    const h = hist.pop(); if (!h) return;
+    strokes = strokes.filter(x => x !== h.ref); comps = comps.filter(x => x !== h.ref);
+    if (sel === h.ref) select(null); else redraw();
+  };
+  document.getElementById("clear").onclick = () => { if (strokes.length + comps.length && !confirmClear()) return; strokes = []; comps = []; hist = []; select(null); };
+  function confirmClear(){ try { return window.confirm("Alles löschen?"); } catch(e){ return true; } }
 
-  /* Vollbild */
+  /* ---------- Vollbild ---------- */
   const setFull = on => {
     box.classList.toggle("vollbild", on); document.body.classList.toggle("noscroll", on);
     document.getElementById("full").textContent = on ? "✕ Vollbild beenden" : "⛶ Vollbild";
@@ -724,8 +893,13 @@ function setupPad(onDone){
   document.getElementById("full").onclick = () => setFull(!box.classList.contains("vollbild"));
   document.getElementById("done").onclick = () => { setFull(false); setTimeout(onDone, 60); };
   document.onfullscreenchange = () => { if (!document.fullscreenElement && box.classList.contains("vollbild")) setFull(false); else fit(); };
-  document.onkeydown = e => { if (e.key === "Escape" && box.classList.contains("vollbild")) setFull(false); };
+  document.onkeydown = e => {
+    if (e.target === selinp) return;
+    if (e.key === "Escape" && box.classList.contains("vollbild")) setFull(false);
+    if ((e.key === "Delete" || e.key === "Backspace") && sel){ e.preventDefault(); document.getElementById("seldel").click(); }
+  };
   window.onresize = fit; fit();
+  return { comps: () => comps.slice(), deselect: () => select(null) };
 }
 
 /* ----- Ordnen ----- */
