@@ -30,6 +30,7 @@
   .chip{font-family:var(--mono);font-size:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink-soft);border-radius:999px;padding:5px 11px;cursor:pointer;user-select:none}
   .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
   .chip:hover{border-color:var(--ink)}
+  .chip .gm{margin-left:5px;font-size:11px;opacity:.7;font-variant-numeric:tabular-nums}
   .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin-top:16px;overflow:hidden}
   .card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);background:linear-gradient(#fafbfc,#f4f6f8)}
   .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
@@ -105,7 +106,7 @@
 </style>
 <!-- thema-b2 --><link rel="stylesheet" href="thema.css?v=2"><style id="thema-b2">
 :root{--paper:var(--b2-grund);--panel:var(--b2-schirm);--ink:var(--b2-text);--ink-soft:var(--b2-leise);--line:var(--b2-raster);--grid:#2c3841;
-  --trace:#7bd389;--trace-dk:#7bd389;--amber:#f4c430;--amber-bg:#3a3420;--red:#ff7b72;--red-bg:#3a2526;--green-bg:#203a2b;--blue:#9fb4ff;--blue-bg:#1d2a40;--sans:var(--b2-sans);--ch:#e05fb5}
+  --trace:#7bd389;--trace-dk:#7bd389;--amber:#f4c430;--amber-bg:#3a3420;--red:#ff7b72;--red-bg:#3a2526;--green-bg:#203a2b;--blue:#9fb4ff;--blue-bg:#1d2a40;--sans:var(--b2-sans);--ch:#c3e05a}
 .eyebrow{display:none!important}
 header{border-bottom:2px solid var(--ch)}
 .readout{background:#11161a;box-shadow:inset 0 0 0 1px var(--b2-raster)}
@@ -121,6 +122,7 @@ header{border-bottom:2px solid var(--ch)}
 button{background:var(--ch);border-color:var(--ch);color:#14202a}
 button.ghost{background:var(--b2-eingabe);color:var(--b2-text);border-color:#5d6f7c}
 button.ghost:hover{border-color:var(--ch)}
+button.ghost.on{background:var(--ch);border-color:var(--ch);color:#14202a}
 button.r-bad{background:#ff7b72;border-color:#ff7b72;color:#1e262d}
 button.r-mid{background:#f4c430;border-color:#f4c430;color:#1e262d}
 button.r-good{background:#7bd389;border-color:#7bd389;color:#1e262d}
@@ -140,7 +142,7 @@ a.reset{color:var(--b2-leise)}
 </style><!-- /thema-b2 -->
 </head>
 <body>
-<!-- thema-b2 --><nav class="kanal-leiste" style="--ch:#e05fb5"><a href="../index.html">Zur Studiensammlung</a><span class="kanal-marke"><b>CH3</b>GET</span></nav><!-- /thema-b2 -->
+<!-- thema-b2 --><nav class="kanal-leiste" style="--ch:#c3e05a"><a href="../index.html">Zur Studiensammlung</a><span class="kanal-marke"><b>CH3</b>GET</span></nav><!-- /thema-b2 -->
 <div class="wrap">
 <header>
   <div>
@@ -361,22 +363,17 @@ let current = null, lastId = null;
 
 /* ---------- Filters ---------- */
 function chips(){
+  const allT = fThema.size === 4, allY = fTyp.size === 3;
+  const cnt = th => { const qs = Q.filter(q => th === 0 || q.th === th); return `<span class="gm">${qs.filter(q=>st(q.id).box>=3).length}/${qs.length}</span>`; };
   const ct = document.getElementById("chips-thema"); ct.innerHTML = "";
-  Object.entries(THEMEN).forEach(([n, name]) => {
-    const c = document.createElement("span"); c.className = "chip" + (fThema.has(+n) ? " on" : "");
-    c.textContent = n + " · " + name;
-    c.onclick = () => { if (fThema.has(+n) && fThema.size > 1) fThema.delete(+n); else fThema.add(+n); sim = null; chips(); next(); };
-    ct.appendChild(c);
-  });
+  const mk = (host, label, on, fn) => { const c = document.createElement("span"); c.className = "chip" + (on ? " on" : ""); c.innerHTML = label; c.onclick = fn; host.appendChild(c); };
+  mk(ct, "🎲 Alle Themen " + cnt(0), allT, () => { fThema = new Set([1,2,3,4]); sim = null; chips(); next(); });
+  Object.entries(THEMEN).forEach(([n, name]) => mk(ct, n + " · " + name + " " + cnt(+n), !allT && fThema.has(+n), () => { fThema = new Set([+n]); sim = null; chips(); next(); }));
   const cy = document.getElementById("chips-typ"); cy.innerHTML = "";
-  [["frei","Erklären (Freitext)"],["zeichnen","Zeichnen"],["ordnen","Reihenfolge"]].forEach(([k, name]) => {
-    const c = document.createElement("span"); c.className = "chip" + (fTyp.has(k) ? " on" : "");
-    c.textContent = name;
-    c.onclick = () => { if (fTyp.has(k) && fTyp.size > 1) fTyp.delete(k); else fTyp.add(k); sim = null; chips(); next(); };
-    cy.appendChild(c);
-  });
-  document.getElementById("btn-weak").classList.toggle("on", weakOnly);
-  document.getElementById("btn-weak").textContent = weakOnly ? "✓ Nur Schwachstellen" : "Nur Schwachstellen";
+  mk(cy, "Alle Arten", allY, () => { fTyp = new Set(["frei","zeichnen","ordnen"]); sim = null; chips(); next(); });
+  [["frei","Erklären (Freitext)"],["zeichnen","Zeichnen"],["ordnen","Reihenfolge"]].forEach(([k, name]) => mk(cy, name, !allY && fTyp.has(k), () => { fTyp = new Set([k]); sim = null; chips(); next(); }));
+  const w = document.getElementById("btn-weak");
+  w.classList.toggle("on", weakOnly); w.textContent = weakOnly ? "✓ Nur Schwachstellen" : "Nur Schwachstellen";
 }
 document.getElementById("btn-weak").onclick = () => { weakOnly = !weakOnly; sim = null; chips(); next(); };
 document.getElementById("btn-sim").onclick = startSim;
@@ -387,7 +384,8 @@ function pool(){
   return p;
 }
 function pick(){
-  const p = pool();
+  let p = pool();
+  if (!p.length){ fTyp = new Set(["frei","zeichnen","ordnen"]); chips(); p = pool(); }
   // Gewichtung: niedrige Box und ungesehen bevorzugt
   const w = p.map(q => { const s = st(q.id); return (q.id === lastId && p.length > 1) ? 0 : (s.seen ? Math.pow(2, 4 - Math.min(s.box,4)) : 20); });
   const sum = w.reduce((a,b)=>a+b,0); let r = Math.random()*sum;
@@ -503,7 +501,7 @@ function bindRate(q, scoreFn){
     s.seen++; s.score.push(Math.round(sc*100)); if (s.score.length > 10) s.score.shift();
     s.box = r === 0 ? 0 : r === 1 ? Math.max(1, Math.min(s.box, 2)) : Math.min(4, s.box + 1);
     if (sim){ sim.pts += sc; sim.max += 1; }
-    save(); stats(); next();
+    save(); stats(); chips(); next();
   });
 }
 
@@ -607,7 +605,7 @@ function stats(){
   }).join("") + `<p class="legend">grün = sitzt · hellgrün = fast · orange = wackelig · rot = nochmal · grau = noch nicht gesehen</p>`;
   document.getElementById("p-total").textContent = Q.length + " Aufgaben";
 }
-document.getElementById("reset").onclick = () => { if (confirm("Fortschritt wirklich löschen?")){ S = {}; save(); stats(); next(); } };
+document.getElementById("reset").onclick = () => { if (confirm("Fortschritt wirklich löschen?")){ S = {}; save(); stats(); chips(); next(); } };
 
 chips(); stats(); next();
 </script>

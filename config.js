@@ -18,7 +18,7 @@ window.SAMMLUNG_CONFIG = {
     { name: "Automatisierungstechnik", farbe: "#ff5c6c" },
     { name: "Regelungstechnik", farbe: "#f4c430" },
     { name: "Elektronik",       farbe: "#3fc1d6" },
-    { name: "GET",              farbe: "#e05fb5" },
+    { name: "GET",              farbe: "#c3e05a" },
     { name: "Systemtheorie",    farbe: "#6e8bff" },
     { name: "GIT",              farbe: "#7bd389" },
     { name: "Mathematik",       farbe: "#ff8a4c" },
