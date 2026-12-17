@@ -1,8 +1,8 @@
 {
  "id": "uebersicht-elektronik",
  "titel": "Übersicht Elektronik",
- "untertitel": "Formeln, Modelle und wann du was brauchst – Kap. 1–6, 9–10 und Übungen 1–9",
- "stand": "2026-11-26",
+ "untertitel": "Formeln, Modelle und wann du was brauchst – Kap. 1–6, 9–10 und Übungen 1–9, 11",
+ "stand": "2026-12-17",
  "bloecke": [
   {
    "typ": "h2",
@@ -828,7 +828,103 @@
   },
   {
    "typ": "h2",
-   "html": "10 · Bauelemente der Digitaltechnik (Kap. 9)",
+   "html": "10 · Vierpole, h-Parameter und Bodediagramm (Ü11)",
+   "abstand": "l"
+  },
+  {
+   "typ": "absatz",
+   "html": "Beides kommt in Ü11 dran, stand aber nicht so in den Vorlesungsskripten. Die h-Parameter sind die formale Fassung von r<sub>BE</sub>, β und r<sub>CE</sub> aus Abschnitt 7, das Bodediagramm mit mehreren Knicken erweitert die Einpolnäherung aus Abschnitt 9.",
+   "abstand": "m"
+  },
+  {
+   "typ": "h3",
+   "html": "Vierpol und h-Parameter (Ü11 A1)",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Ein <strong>Vierpol</strong> ist ein Kasten mit zwei Klemmenpaaren: Eingang 1–1′ und Ausgang 2–2′. Zählpfeile: <strong>beide Ströme fließen in den Vierpol hinein</strong>, u<sub>1</sub> und u<sub>2</sub> zeigen jeweils von oben nach unten. In der h-Form (Hybridform) sind i<sub>1</sub> und u<sub>2</sub> die unabhängigen Größen:",
+   "abstand": "m"
+  },
+  {
+   "typ": "formel",
+   "html": "u<sub>1</sub> = h<sub>11</sub> · i<sub>1</sub> + h<sub>12</sub> · u<sub>2</sub><br>i<sub>2</sub> = h<sub>21</sub> · i<sub>1</sub> + h<sub>22</sub> · u<sub>2</sub>",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Parameter</th><th>Definition</th><th>Messbedingung</th><th>Bedeutung</th><th>Emitterschaltung</th></tr><tr><td>h<sub>11</sub></td><td>u<sub>1</sub> / i<sub>1</sub></td><td>u<sub>2</sub> = 0 (Ausgang kurzgeschlossen)</td><td>Eingangswiderstand in Ω</td><td>h<sub>11e</sub> = r<sub>BE</sub></td></tr><tr><td>h<sub>21</sub></td><td>i<sub>2</sub> / i<sub>1</sub></td><td>u<sub>2</sub> = 0 (Ausgang kurzgeschlossen)</td><td>Kurzschluss-Stromverstärkung</td><td>h<sub>21e</sub> = β</td></tr><tr><td>h<sub>12</sub></td><td>u<sub>1</sub> / u<sub>2</sub></td><td>i<sub>1</sub> = 0 (Eingang offen)</td><td>Spannungsrückwirkung, sehr klein (≈ 10<sup>−4</sup>)</td><td>h<sub>12e</sub>, meist vernachlässigt</td></tr><tr><td>h<sub>22</sub></td><td>i<sub>2</sub> / u<sub>2</sub></td><td>i<sub>1</sub> = 0 (Eingang offen)</td><td>Ausgangsleitwert in S</td><td>h<sub>22e</sub> = 1/r<sub>CE</sub></td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "box",
+   "html": "<strong>Woher die Messbedingung kommt:</strong> Um einen Parameter einzeln zu bestimmen, muss der andere Term der Gleichung verschwinden. h<sub>11</sub> und h<sub>21</sub> stehen bei i<sub>1</sub>, also u<sub>2</sub> = 0 setzen. h<sub>12</sub> und h<sub>22</sub> stehen bei u<sub>2</sub>, also i<sub>1</sub> = 0 setzen.<div><strong>Messschaltung 1</strong> (h<sub>11</sub>, h<sub>21</sub>): am Eingang einspeisen, Ausgang kurzschließen (Amperemeter im Kurzschluss), u<sub>1</sub>, i<sub>1</sub> und i<sub>2</sub> messen.</div><div><strong>Messschaltung 2</strong> (h<sub>12</sub>, h<sub>22</sub>): am Ausgang einspeisen, Eingang offen lassen (nur hochohmiges Voltmeter), u<sub>1</sub>, u<sub>2</sub> und i<sub>2</sub> messen.</div>",
+   "variante": "merke",
+   "abstand": "l"
+  },
+  {
+   "typ": "box",
+   "html": "<strong>Emitterschaltung als Vierpol:</strong> Der Transistor hat nur drei Anschlüsse. Der <strong>Emitter</strong> gehört zu beiden Klemmenpaaren (daher der Name): Klemme 1 = Basis, Klemme 2 = Kollektor, 1′ und 2′ = Emitter. Damit gilt u<sub>1</sub> = u<sub>be</sub>, i<sub>1</sub> = i<sub>b</sub>, u<sub>2</sub> = u<sub>ce</sub>, i<sub>2</sub> = i<sub>c</sub>; das kleine e am Parameter steht für Emitterschaltung.<div><strong>Praktisch:</strong> Kurzschluss und Leerlauf gelten nur für das <strong>Wechselsignal</strong>, der Arbeitspunkt muss erhalten bleiben. Kurzschluss am Ausgang über ein <strong>großes C</strong> vom Kollektor nach Masse (für Gleichstrom offen). Leerlauf am Eingang über eine <strong>große Drossel L</strong> in der Basiszuleitung (I<sub>B</sub> fließt weiter, i<sub>b</sub> = 0).</div><div>Merksatz: <strong>C schließt Wechselsignale kurz, L trennt sie auf.</strong></div>",
+   "variante": "info",
+   "abstand": "l"
+  },
+  {
+   "typ": "h3",
+   "html": "Bodediagramm mit mehreren Knickfrequenzen (Ü11 A2)",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Vorgehen: Übertragungsfunktion in eine Konstante und Tiefpässe 1. Ordnung zerlegen, jeden Teil einzeln darstellen und dann addieren. In dB und bei der Phase wird aus dem Produkt eine <strong>Summe</strong>, weil lg(a·b) = lg a + lg b und sich Winkel bei der Multiplikation komplexer Zahlen addieren.",
+   "abstand": "m"
+  },
+  {
+   "typ": "formel",
+   "html": "<u>v</u><sub>u</sub>(f) = v<sub>u0</sub> · <u>v</u><sub>1</sub> · <u>v</u><sub>2</sub> · <u>v</u><sub>3</sub>,   <u>v</u><sub>i</sub> = 1 / (1 + j·f/f<sub>gi</sub>)<br>A<sub>i</sub> = 20·lg|<u>v</u><sub>i</sub>| = −10·lg(1 + (f/f<sub>gi</sub>)<sup>2</sup>),   φ<sub>i</sub> = −arctan(f/f<sub>gi</sub>)<br>A<sub>u</sub> = A<sub>u0</sub> + A<sub>1</sub> + A<sub>2</sub> + A<sub>3</sub>,   φ = φ<sub>u0</sub> + φ<sub>1</sub> + φ<sub>2</sub> + φ<sub>3</sub>",
+   "abstand": "m"
+  },
+  {
+   "typ": "absatz",
+   "html": "Die Phase folgt aus tan φ = Im/Re nach konjugiert komplexer Erweiterung: <u>v</u><sub>i</sub> = (1 − j·f/f<sub>gi</sub>) / (1 + (f/f<sub>gi</sub>)<sup>2</sup>), also tan φ<sub>i</sub> = −f/f<sub>gi</sub>. Achtung: Erst der <strong>arctan</strong> liefert den Winkel, Taschenrechner auf DEG. Eine positive reelle Konstante v<sub>u0</sub> hat φ = 0°.",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>x = f/f<sub>g</sub></th><th>A<sub>i</sub> in dB</th><th>φ<sub>i</sub></th></tr><tr><td>0,1</td><td>−0,04</td><td>−5,7°</td></tr><tr><td>1</td><td>−3,01</td><td>−45°</td></tr><tr><td>10</td><td>−20,04</td><td>−84,3°</td></tr><tr><td>100</td><td>−40</td><td>−89,4°</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "tabelle",
+   "html": "<tbody><tr><th>Knicknäherung (Tiefpass 1. Ordnung)</th><th>Verlauf</th><th>größter Fehler</th></tr><tr><td>Amplitude</td><td>0 dB bis f<sub>g</sub>, danach −20 dB/Dekade (Knick bei f<sub>g</sub>, 0 dB)</td><td>3 dB, genau bei f<sub>g</sub></td></tr><tr><td>Phase</td><td>0° bis 0,1·f<sub>g</sub>, dann −45°/Dekade bis 10·f<sub>g</sub>, danach −90° (bei f<sub>g</sub> genau −45°)</td><td>≈ 5,7° an den beiden Knicken</td></tr></tbody>",
+   "abstand": "m"
+  },
+  {
+   "typ": "box",
+   "html": "<strong>Überlagerung der Näherungen:</strong> Knickfrequenzen zuerst <strong>der Größe nach sortieren</strong>. Amplitude: Start bei A<sub>u0</sub> = 20·lg v<sub>u0</sub>, an jedem Knick kommen −20 dB/Dekade dazu. Phase: Jeder Tiefpass trägt zwischen 0,1·f<sub>g</sub> und 10·f<sub>g</sub> −45°/Dekade bei; überlappen sich zwei Bereiche, sind es dort −90°/Dekade. Endphase bei n Tiefpässen: n·(−90°).",
+   "variante": "merke",
+   "abstand": "l"
+  },
+  {
+   "typ": "box",
+   "html": "<strong>Beispiel Ü11 A2</strong> (v<sub>u0</sub> = 10<sup>5</sup>, f<sub>g1</sub> = 100 Hz, f<sub>g3</sub> = 500 Hz, f<sub>g2</sub> = 50 kHz):<div>Amplitude (Näherung): 100 dB bis 100 Hz → −20 dB/Dek. bis 500 Hz (100 − 20·lg 5 ≈ 86 dB) → −40 dB/Dek. bis 50 kHz (86 − 2·40 = 6 dB) → −60 dB/Dek., 0 dB bei ≈ 63 kHz. Exakt an den Knicken: 96,8 dB / 82,8 dB / 3,0 dB.</div><div>Phase (Näherung): Knicke bei 10 Hz, 50 Hz, 1 kHz, 5 kHz, 500 kHz. 0° bis 10 Hz → −45°/Dek. bis 50 Hz (−31,5°) → −90°/Dek. bis 1 kHz (−148,6°) → −45°/Dek. bis 5 kHz (−180°) → −45°/Dek. bis 500 kHz (−270°). Bei 5 kHz endet v<sub>3</sub> und v<sub>2</sub> beginnt, die Steigung bleibt.</div>",
+   "variante": "info",
+   "abstand": "l"
+  },
+  {
+   "typ": "box",
+   "html": "<strong>LTspice-Nachbildung (Ü11 A2 d):</strong> Jeder Pol als RC-Tiefpass mit f<sub>g</sub> = 1/(2πRC), zwischen den Stufen ein <strong>Spannungsfolger</strong>. Ohne Folger belastet jede Stufe die vorige, und die Grenzfrequenzen verschieben sich. Mit R = 1 kΩ: C = 1,59 µF (100 Hz), 318 nF (500 Hz), 3,18 nF (50 kHz). Verstärkung 10<sup>5</sup> als E-Quelle (spannungsgesteuerte Spannungsquelle), Simulation mit .ac dec 100 1 10Meg.",
+   "variante": "info",
+   "abstand": "l"
+  },
+  {
+   "typ": "code",
+   "sprache": "andere",
+   "text": "V1 in 0 AC 1\nE0 a 0 in 0 1e5\nR1 a b 1k\nC1 b 0 1.59u\nE1 b1 0 b 0 1\nR2 b1 c 1k\nC2 c 0 318n\nE2 c1 0 c 0 1\nR3 c1 out 1k\nC3 out 0 3.18n\n.ac dec 100 1 10Meg\n.end",
+   "abstand": "m"
+  },
+  {
+   "typ": "h2",
+   "html": "11 · Bauelemente der Digitaltechnik (Kap. 9)",
    "abstand": "l"
   },
   {
@@ -905,7 +1001,7 @@
   },
   {
    "typ": "h2",
-   "html": "11 · A/D- und D/A-Wandler (Kap. 10, V4)",
+   "html": "12 · A/D- und D/A-Wandler (Kap. 10, V4)",
    "abstand": "l"
   },
   {
@@ -1003,12 +1099,12 @@
   },
   {
    "typ": "h2",
-   "html": "12 · Entscheidungshilfe: Aufgabe sagt … → das musst du tun",
+   "html": "13 · Entscheidungshilfe: Aufgabe sagt … → das musst du tun",
    "abstand": "m"
   },
   {
    "typ": "tabelle",
-   "html": "<tbody><tr><th>Signalwort in der Aufgabe</th><th>Bedeutung / Modell</th></tr><tr><td>„ideale Schalterkennlinie“, „U<sub>F0</sub> = 0,7 V“</td><td>Diode als Schalter: Annahme leitend/gesperrt, danach prüfen</td></tr><tr><td>„I<sub>S</sub>, m, U<sub>T</sub> gegeben“</td><td>Exponentialgleichung (Großsignal)</td></tr><tr><td>„lineare Näherung“, „Kleinsignal“, „kleine Amplitude“</td><td>r<sub>d</sub> = mU<sub>T</sub>/I<sub>0</sub>, Ersatzschaltbild</td></tr><tr><td>„Kennlinie gegeben“, „grafisch bestimmen“</td><td>Lastgerade einzeichnen, Schnittpunkt ablesen</td></tr><tr><td>„r<sub>Z</sub> gegeben“</td><td>Z-Diode als U<sub>Z0</sub> + r<sub>Z</sub>, Knotensatz; sonst U<sub>A</sub> ≈ U<sub>Z0</sub></td></tr><tr><td>„Leerlauf“ / „R<sub>L</sub> → ∞“</td><td>Laststrom 0 → Worst Case für I<sub>Zmax</sub></td></tr><tr><td>„nicht übersteuert“, „Übersteuerungsgrenze“, m = 1</td><td>U<sub>CE</sub> = U<sub>BE</sub>, I<sub>B</sub> = I<sub>BÜ</sub> = I<sub>C</sub>/B<sub>N</sub></td></tr><tr><td>„übersteuert“, m &gt; 1</td><td>U<sub>CE</sub> = U<sub>CES</sub>, I<sub>B</sub> = m·I<sub>BÜ</sub>, I<sub>C</sub> ≠ B<sub>N</sub>·I<sub>B</sub></td></tr><tr><td>„Störung im AUS/EIN-Zustand“</td><td>Störabstand bis U<sub>BEF</sub> bzw. bis I<sub>B</sub> = I<sub>BÜ</sub></td></tr><tr><td>„Verstärker“, „Arbeitspunkt“</td><td>erst AP (Großsignal), dann Kleinsignalparameter</td></tr><tr><td>„NF-Bereich“, „ωC → ∞“</td><td>alle C im Ersatzschaltbild kurzschließen</td></tr><tr><td>„U<sub>EA</sub> gegeben“</td><td>Early-Effekt: r<sub>CE</sub> = U<sub>EA</sub>/I<sub>C0</sub>, b = B<sub>N</sub>(1 + U<sub>CE0</sub>/U<sub>EA</sub>)</td></tr><tr><td>„aus den Kennliniengleichungen ableiten“</td><td>ableiten: r<sub>BE</sub> = U<sub>T</sub>/I<sub>B0</sub>, g<sub>m</sub> = 2β(U<sub>GS</sub> − U<sub>t</sub>) usw.</td></tr><tr><td>„Pentodenbereich“ / „Konstantstromquelle“ beim FET</td><td>quadratische Gleichung, Bedingung U<sub>DS</sub> ≥ U<sub>GS</sub> − U<sub>t</sub> prüfen</td></tr><tr><td>„idealer OPV“ und Gegenkopplung</td><td>U<sub>P</sub> = U<sub>N</sub>, I<sub>P</sub> = I<sub>N</sub> = 0, Knotensatz am N-Eingang</td></tr><tr><td>„endliche Verstärkung v<sub>D0</sub>“</td><td>U<sub>D</sub> = U<sub>a</sub>/v<sub>D0</sub> ≠ 0 mitnehmen</td></tr><tr><td>„Eingangsruheströme“</td><td>I<sub>N</sub>, I<sub>P</sub> als Stromquellen an den Eingängen, U<sub>1</sub> = 0 setzen</td></tr><tr><td>„Einfluss von Offset und/oder Eingangsruheströmen“</td><td>Überlagerung: je Quelle ein Fall, die anderen null setzen, dann addieren</td></tr><tr><td>„Last mit direktem Massebezug“, „Konstantstrom herleiten“</td><td>Knotensätze an P-Knoten und Lastknoten, Bedingungen zwischen den Widerständen erst am Ende einsetzen</td></tr><tr><td>„in Dezibel“</td><td>v<sub>dB</sub> = 20·lg(v) (Spannung/Strom), 10·lg (Leistung)</td></tr><tr><td>„Übertragungskennlinie skizzieren“, „U<sub>B</sub>± gegeben“</td><td>Gerade mit Steigung v durch den Ursprung, Knick bei U<sub>e</sub> = ±U<sub>B</sub>/v, danach Begrenzung</td></tr><tr><td>„Speicherzeit verkürzen“, „schneller schalten“</td><td>Schottky-Diode B–C bzw. Schottky-TTL, Übersteuerung vermeiden (Abschnitt 6, 10)</td></tr><tr><td>„Leistungsaufnahme CMOS“</td><td>statisch ≈ 0, dynamisch ∝ Schaltfrequenz (Umladen der Kapazitäten)</td></tr><tr><td>„Mindest-Abtastfrequenz“, „Abtastbedingung“</td><td>f<sub>a</sub> ≥ 2 · f<sub>max</sub>, f<sub>max</sub> an der steilsten Stelle des Signals schätzen</td></tr><tr><td>„Auflösung“, „Breite der Intervalle“, „LSB“</td><td>2<sup>n</sup> Stufen, Schrittweite nach der Definition des Blatts (Vorlesung vs. V4)</td></tr><tr><td>„Code für einen Abtastwert“</td><td>Intervallnummer bestimmen, dann ins Binäre umwandeln</td></tr><tr><td>„Quantisierungsfehler“, „SNR“</td><td>|q| ≤ U<sub>LSB</sub>/2, SNR = 6,02 · n + 1,76 dB</td></tr><tr><td>„Wandlungsverfahren vergleichen“</td><td>Tabelle A/D-Verfahren: Geschwindigkeit gegen Auflösung gegen Aufwand</td></tr></tbody>",
+   "html": "<tbody><tr><th>Signalwort in der Aufgabe</th><th>Bedeutung / Modell</th></tr><tr><td>„ideale Schalterkennlinie“, „U<sub>F0</sub> = 0,7 V“</td><td>Diode als Schalter: Annahme leitend/gesperrt, danach prüfen</td></tr><tr><td>„I<sub>S</sub>, m, U<sub>T</sub> gegeben“</td><td>Exponentialgleichung (Großsignal)</td></tr><tr><td>„lineare Näherung“, „Kleinsignal“, „kleine Amplitude“</td><td>r<sub>d</sub> = mU<sub>T</sub>/I<sub>0</sub>, Ersatzschaltbild</td></tr><tr><td>„Kennlinie gegeben“, „grafisch bestimmen“</td><td>Lastgerade einzeichnen, Schnittpunkt ablesen</td></tr><tr><td>„r<sub>Z</sub> gegeben“</td><td>Z-Diode als U<sub>Z0</sub> + r<sub>Z</sub>, Knotensatz; sonst U<sub>A</sub> ≈ U<sub>Z0</sub></td></tr><tr><td>„Leerlauf“ / „R<sub>L</sub> → ∞“</td><td>Laststrom 0 → Worst Case für I<sub>Zmax</sub></td></tr><tr><td>„nicht übersteuert“, „Übersteuerungsgrenze“, m = 1</td><td>U<sub>CE</sub> = U<sub>BE</sub>, I<sub>B</sub> = I<sub>BÜ</sub> = I<sub>C</sub>/B<sub>N</sub></td></tr><tr><td>„übersteuert“, m &gt; 1</td><td>U<sub>CE</sub> = U<sub>CES</sub>, I<sub>B</sub> = m·I<sub>BÜ</sub>, I<sub>C</sub> ≠ B<sub>N</sub>·I<sub>B</sub></td></tr><tr><td>„Störung im AUS/EIN-Zustand“</td><td>Störabstand bis U<sub>BEF</sub> bzw. bis I<sub>B</sub> = I<sub>BÜ</sub></td></tr><tr><td>„Verstärker“, „Arbeitspunkt“</td><td>erst AP (Großsignal), dann Kleinsignalparameter</td></tr><tr><td>„NF-Bereich“, „ωC → ∞“</td><td>alle C im Ersatzschaltbild kurzschließen</td></tr><tr><td>„U<sub>EA</sub> gegeben“</td><td>Early-Effekt: r<sub>CE</sub> = U<sub>EA</sub>/I<sub>C0</sub>, b = B<sub>N</sub>(1 + U<sub>CE0</sub>/U<sub>EA</sub>)</td></tr><tr><td>„aus den Kennliniengleichungen ableiten“</td><td>ableiten: r<sub>BE</sub> = U<sub>T</sub>/I<sub>B0</sub>, g<sub>m</sub> = 2β(U<sub>GS</sub> − U<sub>t</sub>) usw.</td></tr><tr><td>„Pentodenbereich“ / „Konstantstromquelle“ beim FET</td><td>quadratische Gleichung, Bedingung U<sub>DS</sub> ≥ U<sub>GS</sub> − U<sub>t</sub> prüfen</td></tr><tr><td>„idealer OPV“ und Gegenkopplung</td><td>U<sub>P</sub> = U<sub>N</sub>, I<sub>P</sub> = I<sub>N</sub> = 0, Knotensatz am N-Eingang</td></tr><tr><td>„endliche Verstärkung v<sub>D0</sub>“</td><td>U<sub>D</sub> = U<sub>a</sub>/v<sub>D0</sub> ≠ 0 mitnehmen</td></tr><tr><td>„Eingangsruheströme“</td><td>I<sub>N</sub>, I<sub>P</sub> als Stromquellen an den Eingängen, U<sub>1</sub> = 0 setzen</td></tr><tr><td>„Einfluss von Offset und/oder Eingangsruheströmen“</td><td>Überlagerung: je Quelle ein Fall, die anderen null setzen, dann addieren</td></tr><tr><td>„Last mit direktem Massebezug“, „Konstantstrom herleiten“</td><td>Knotensätze an P-Knoten und Lastknoten, Bedingungen zwischen den Widerständen erst am Ende einsetzen</td></tr><tr><td>„in Dezibel“</td><td>v<sub>dB</sub> = 20·lg(v) (Spannung/Strom), 10·lg (Leistung)</td></tr><tr><td>„Übertragungskennlinie skizzieren“, „U<sub>B</sub>± gegeben“</td><td>Gerade mit Steigung v durch den Ursprung, Knick bei U<sub>e</sub> = ±U<sub>B</sub>/v, danach Begrenzung</td></tr><tr><td>„Speicherzeit verkürzen“, „schneller schalten“</td><td>Schottky-Diode B–C bzw. Schottky-TTL, Übersteuerung vermeiden (Abschnitt 6, 11)</td></tr><tr><td>„Leistungsaufnahme CMOS“</td><td>statisch ≈ 0, dynamisch ∝ Schaltfrequenz (Umladen der Kapazitäten)</td></tr><tr><td>„Mindest-Abtastfrequenz“, „Abtastbedingung“</td><td>f<sub>a</sub> ≥ 2 · f<sub>max</sub>, f<sub>max</sub> an der steilsten Stelle des Signals schätzen</td></tr><tr><td>„Auflösung“, „Breite der Intervalle“, „LSB“</td><td>2<sup>n</sup> Stufen, Schrittweite nach der Definition des Blatts (Vorlesung vs. V4)</td></tr><tr><td>„Code für einen Abtastwert“</td><td>Intervallnummer bestimmen, dann ins Binäre umwandeln</td></tr><tr><td>„Quantisierungsfehler“, „SNR“</td><td>|q| ≤ U<sub>LSB</sub>/2, SNR = 6,02 · n + 1,76 dB</td></tr><tr><td>„Wandlungsverfahren vergleichen“</td><td>Tabelle A/D-Verfahren: Geschwindigkeit gegen Auflösung gegen Aufwand</td></tr><tr><td>„h-Parameter“, „Vierpol“, „Messschaltung“</td><td>h-Gleichungen, u<sub>2</sub> = 0 für h<sub>11</sub>/h<sub>21</sub>, i<sub>1</sub> = 0 für h<sub>12</sub>/h<sub>22</sub>; beim Transistor über großes C bzw. große L (Abschnitt 10)</td></tr><tr><td>„Bodediagramm“, „Knickfrequenzen“, „stückweise lineare Näherung“</td><td>In Konstante und Tiefpässe zerlegen, in dB und Phase addieren: −20 dB/Dek. bzw. −45°/Dek. pro Pol (Abschnitt 10)</td></tr></tbody>",
    "abstand": "m"
   },
   {
