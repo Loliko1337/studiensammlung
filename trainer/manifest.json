@@ -76,6 +76,13 @@
    "art": "trainer",
    "titel": "DGL · Klausurtrainer",
    "beschreibung": "Differentialgleichungen auf Prüfungsniveau lösen."
+  },
+  {
+   "datei": "trainer/werkstoffe-pruefungstrainer.html",
+   "modul": "Werkstoffe",
+   "art": "trainer",
+   "titel": "Werkstoffe · Prüfungstrainer",
+   "beschreibung": "Ankreuzfragen zu allen 104 Kurzfragen in immer neuen Varianten, mit Prüfungsmodus und Lernstand."
   }
  ]
 }

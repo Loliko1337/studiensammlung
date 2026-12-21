@@ -23,5 +23,6 @@ window.SAMMLUNG_CONFIG = {
     { name: "GIT",              farbe: "#7bd389" },
     { name: "Mathematik",       farbe: "#ff8a4c" },
     { name: "Machine Learning", farbe: "#b59cff" },
+    { name: "Werkstoffe",       farbe: "#f09ac4" },
   ],
 };
