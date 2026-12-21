@@ -125,9 +125,13 @@ Q("1",0,["Woraus bestehen Atome?","Aus welchen Teilchen setzt sich ein Atom zusa
  ["Aus Protonen, Elektronen und teilweise Neutronen"],
  ["Nur aus Protonen und Neutronen","Nur aus Protonen und Elektronen, niemals aus Neutronen","Aus Protonen, Photonen und teilweise Neutronen","Aus Elektronen, Phononen und teilweise Neutronen","Immer aus gleich vielen Protonen, Neutronen und Elektronen"],
  "Im Kern sitzen Protonen und meist Neutronen, in der Hülle Elektronen. „Teilweise“, weil es Atome ohne Neutron gibt: normaler Wasserstoff (Protium).");
-Q("2",0,["Kann die elektrische Ladung beliebige Werte annehmen?","Welche Aussage zur elektrischen Ladung trifft zu?"],
- ["Nein, es sind nur Vielfache der Elementarladung e<sub>0</sub> möglich","Nein, die Ladung ist eine quantisierte Größe"],
- ["Ja, die Ladung ist eine kontinuierliche Größe","Ja, aber nur bei freien Elektronen außerhalb des Atoms","Nein, es sind nur Vielfache des Planckschen Wirkungsquantums h möglich","Nein, es kommen nur die Werte 0 und +e<sub>0</sub> vor","Ja, solange die Ladung größer als e<sub>0</sub> ist"],
+Q("2",0,["Was gilt für die elektrische Ladung?","Welche Aussage zur elektrischen Ladung trifft zu?"],
+ ["Sie kann nur Vielfache der Elementarladung e<sub>0</sub> annehmen","Sie ist eine quantisierte Größe"],
+ ["Sie ist eine kontinuierliche Größe","Sie kann bei freien Elektronen außerhalb des Atoms beliebige Werte annehmen","Sie kann nur Vielfache des Planckschen Wirkungsquantums h annehmen","Sie kann nur die Werte 0 und +e<sub>0</sub> annehmen","Sie kann oberhalb von e<sub>0</sub> beliebige Werte annehmen"],
+ "Ladung ist quantisiert: Q = n·e₀ mit ganzzahligem n. Zwischenwerte gibt es nicht.");
+Q("2b",0,["Kann die elektrische Ladung beliebige Werte annehmen?"],
+ ["Nein, es sind nur Vielfache der Elementarladung e<sub>0</sub> möglich","Nein, denn die Ladung ist eine quantisierte Größe"],
+ ["Ja, denn die Ladung ist eine kontinuierliche Größe","Ja, aber nur bei freien Elektronen außerhalb des Atoms","Nein, es sind nur Vielfache des Planckschen Wirkungsquantums h möglich","Nein, es kommen nur die Werte 0 und +e<sub>0</sub> vor","Ja, solange die Ladung größer als e<sub>0</sub> ist"],
  "Ladung ist quantisiert: Q = n·e₀ mit ganzzahligem n. Zwischenwerte gibt es nicht.");
 Q("3a",0,["Was gibt die Ordnungszahl Z eines Atoms an?","Wofür steht die Ordnungszahl Z eines neutralen Atoms?"],
  ["Die Anzahl der Protonen bzw. Elektronen"],
@@ -197,7 +201,7 @@ Q("13",0,["Was kennzeichnet die kovalente Bindung?","Welche Aussage zur kovalent
  ["Ein Partner gibt Elektronen vollständig ab, der andere nimmt sie auf","Die Richtung der Bindung liegt nicht fest","Die Elektronen umgeben die Atome als frei bewegliches Elektronengas","Natriumchlorid ist ein typisches Beispiel","Vollbesetzte innere Schalen der Bindungspartner überlappen sich"],
  "Merke: teilen (kovalent, gerichtet, Si), tauschen (ionisch, ungerichtet, NaCl), Elektronengas (metallisch).",
  {neg:["Welche Aussage zur kovalenten Bindung ist falsch?","Was trifft auf die kovalente Bindung nicht zu?"]});
-Q("14",0,["Wie groß ist der ionische Bindungsanteil in einem Germaniumkristall, und warum?","Welche Aussage zum ionischen Bindungsanteil von reinem Germanium ist richtig?"],
+Q("14",0,["Wie groß ist der ionische Bindungsanteil in einem Germaniumkristall, und warum?","Wie hoch ist der ionische Anteil der Bindung in reinem Germanium?"],
  ["Es gibt keinen, da beide Bindungspartner identisch sind"],
  ["100 %, da Germanium ein Halbleiter ist","Etwa 50 %, da sich die Partner je zwei Elektronen teilen","Er ist hoch, da sich die Elektronegativitäten stark unterscheiden","Es gibt keinen, da Germanium metallisch gebunden ist","Er ist gering, da ein Partner leicht elektronegativer ist"],
  "Der ionische Anteil kommt vom Unterschied der Elektronegativitäten. Bei gleichen Atomen ist der Unterschied null.");
@@ -212,7 +216,7 @@ Q("16",0,["Was kennzeichnet die metallische Bindung?","Wie kommt die metallische
  "Die abgegebenen Elektronen sind quasifrei. Daher die hohe elektrische und thermische Leitfähigkeit der Metalle.");
 
 /* ---------- 1 Kristalle und Gläser ---------- */
-Q("17",1,["Was ist die Gitterkonstante?","Was beschreibt die Gitterkonstante eines Kristalls?"],
+Q("17",1,["Was gibt die Gitterkonstante an?","Was beschreibt die Gitterkonstante eines Kristalls?"],
  ["Die Periodenlänge eines Kristalls"],
  ["Die Anzahl der Atome pro Elementarzelle","Den Radius eines Gitteratoms","Die Anzahl der nächsten Nachbarn eines Atoms","Den Anteil des mit Atomen gefüllten Raums","Den mittleren Durchmesser eines Korns"],
  "Nach einer Gitterkonstante wiederholt sich die Struktur. Zahl der nächsten Nachbarn = Koordinationszahl.");
@@ -220,7 +224,7 @@ Q("18",1,["In welchen Kristallstrukturen kristallisieren Metalle?","Welche Gitte
  ["Kubisch raumzentriert, kubisch flächenzentriert und hexagonal"],
  ["Kubisch raumzentriert, tetraedrisch und amorph","Nur kubisch flächenzentriert und hexagonal","Diamantgitter, kubisch flächenzentriert und amorph","Kubisch raumzentriert, monoklin und rhomboedrisch","Ausschließlich hexagonal"],
  "krz, kfz und hexagonal dichteste Packung. Das Diamantgitter gehört zu kovalenten Kristallen wie Si und Ge.");
-Q("19",1,["Was versteht man unter einem idealen Kristall?","Wodurch zeichnet sich ein idealer Kristall aus?"],
+Q("19",1,["Was versteht man unter einem idealen Kristall?","Wie lässt sich ein idealer Kristall beschreiben?"],
  ["Räumlich sich periodisch wiederholende Struktur von Atomen"],
  ["Regellose Anordnung von Atomen ohne Fernordnung","Ansammlung von Körnern unterschiedlicher Ausrichtung","Periodische Struktur, in der jeder zehnte Gitterplatz frei ist","Eingefrorene Flüssigkeit mit kristalliner Nahordnung","Periodische Struktur mit gezielt eingebauten Fremdatomen"],
  "Ideal heißt: exakte Periodizität ohne Fehler. Körner, Leerstellen und Fremdatome sind bereits Abweichungen davon.");
@@ -242,9 +246,9 @@ Q("23a",1,["Was versteht man in einem polykristallinen Werkstoff unter einem Kor
  ["Ein Bereich im Kristall mit gleicher kristalliner Ausrichtung"],
  ["Die Grenze zwischen Bereichen verschiedener Ausrichtung","Ein Fremdatom auf einem Zwischengitterplatz","Ein amorpher Bereich zwischen zwei Kristallen","Ein Bereich mit statistisch verteilter Ausrichtung der Atome","Die kleinste Zelle, aus der sich das Gitter periodisch aufbaut"],
  "Korn = einheitliche Ausrichtung. Die kleinste periodische Einheit wäre die Elementarzelle.");
-Q("23b",1,["Was ist eine Korngrenze?","Was trennt eine Korngrenze voneinander?"],
+Q("23b",1,["Was ist eine Korngrenze?","Wie ist eine Korngrenze definiert?"],
  ["Die Grenze zwischen Bereichen verschiedener kristalliner Ausrichtung","Die Grenze zwischen zwei Körnern"],
- ["Einen Bereich gleicher kristalliner Ausrichtung","Die Grenze zwischen zwei Elementarzellen innerhalb eines Korns","Die Grenze zwischen Valenz- und Leitungsband","Die maximale Größe, die ein Korn erreichen kann","Die Grenze zwischen Atomkern und Elektronenhülle"],
+ ["Ein Bereich gleicher kristalliner Ausrichtung","Die Grenze zwischen zwei Elementarzellen innerhalb eines Korns","Die Grenze zwischen Valenz- und Leitungsband","Die maximale Größe, die ein Korn erreichen kann","Die Grenze zwischen Atomkern und Elektronenhülle"],
  "An der Korngrenze stoßen zwei verschieden orientierte Körner aneinander. Dort lagern sich bevorzugt Fremdatome an.");
 Q("23c",1,[],[],[],"Fläche = Korn, Linie dazwischen = Korngrenze.",{gen(R){const k=R.pick([0,1]);
   return {s:["Das Bild zeigt schematisch das Schliffbild eines polykristallinen Werkstoffs. Was ist mit X markiert?"],r:[["Ein Korn","Eine Korngrenze"][k]],f:[["Eine Korngrenze","Ein Korn"][k],"Eine Stufenversetzung","Eine Elementarzelle","Eine Leerstelle","Eine Bloch-Wand"],fig:["korn",k],e:k?"X zeigt auf die Linie zwischen zwei Bereichen: die Korngrenze.":"X liegt in einer Fläche einheitlicher Ausrichtung: ein Korn."};}});
@@ -275,10 +279,10 @@ Q("28",1,["Welche Anwendung von Glas ist in der Elektrotechnik üblich?","Wofür
  ["Isolatoren in der Hochspannungstechnik","Lichtleitfasern zur Datenübertragung","Elektronenröhren"],
  ["Heizleiter in Öfen","Kontaktwerkstoff in Relais","Kernmaterial in Transformatoren","Leiterseile von Freileitungen","Dehnungsmessstreifen"],
  "Glas isoliert, ist durchsichtig und gasdicht: Isolatoren, Lichtleitfasern, Röhren.",
- {neg:["Welche Anwendung von Glas in der Elektrotechnik ist falsch?"]});
+ {neg:["Wofür wird Glas in der Elektrotechnik nicht eingesetzt?"]});
 
 /* ---------- 2 Kunststoffe und Eigenschaften ---------- */
-Q("29a",2,["Was ist ein Monomer?","Woraus besteht ein Monomer?"],
+Q("29a",2,["Was ist ein Monomer?","Wie lässt sich ein Monomer beschreiben?"],
  ["Eine Verbindung des Kohlenstoffs mit H, O, N, S, P oder Halogenen"],
  ["Eine Molekülkette aus 10³ bis 10⁵ gleichen Bausteinen","Eine Verbindung aus zwei oder mehr Metallen","Eine Verbindung des Siliziums mit Metallionen","Ein räumlich vernetztes Netzwerk aus Molekülketten","Ein einzelnes Kohlenstoffatom im Diamantgitter"],
  "Monomer = Einzelbaustein (z. B. Ethen). Die lange Kette daraus ist das Polymer (z. B. Polyethylen).");
@@ -317,11 +321,11 @@ Q("35b",2,["Was bedeutet Anisotropie bei einem Werkstoff?","Wann nennt man einen
  ["Er hat eine Vorzugsrichtung","Die Materialeigenschaften sind in mindestens zwei Raumrichtungen verschieden"],
  ["Er hat keine Vorzugsrichtung","Die Materialeigenschaften sind in allen Raumrichtungen gleich","Die Materialeigenschaften ändern sich mit der Temperatur","Er besteht aus mindestens zwei verschiedenen Elementen","Die Materialeigenschaften ändern sich mit der Zeit"],
  "Beispiel: Ein Motorblechpaket leitet Wärme in Blechebene gut, quer durch die Lackschichten schlecht.");
-Q("36a",2,["Was beschreibt die Wärmekapazität eines Körpers?","Was ist die Wärmekapazität?"],
+Q("36a",2,["Was beschreibt die Wärmekapazität eines Körpers?","Was gibt die Wärmekapazität eines Körpers an?"],
  ["Die Änderung der im Körper gespeicherten Energie in Abhängigkeit der Temperatur"],
  ["Den Transport von Wärme aufgrund eines Temperaturgradienten","Die maximale Temperatur, die ein Körper aushält","Die Längenänderung eines Körpers in Abhängigkeit der Temperatur","Die pro Sekunde abgegebene Wärmemenge eines Körpers","Die Änderung des Widerstands in Abhängigkeit der Temperatur"],
  "C = dQ/dT. Wärmetransport durch einen Gradienten beschreibt die Wärmeleitfähigkeit λ.");
-Q("36b",2,["Was ist die spezifische Wärmekapazität?","Worauf ist die spezifische Wärmekapazität bezogen?"],
+Q("36b",2,["Was ist die spezifische Wärmekapazität?","Wie ist die spezifische Wärmekapazität definiert?"],
  ["Die Wärmekapazität eines Materials bezogen auf seine Masse"],
  ["Die Wärmekapazität eines Materials bezogen auf seine Oberfläche","Die Wärmekapazität eines Materials bezogen auf seine Temperatur","Die Wärmekapazität eines Materials bezogen auf die Zeit","Die Wärmekapazität eines Materials bezogen auf seine Leitfähigkeit","Die Wärmekapazität eines Materials bezogen auf seine Länge"],
  "c = C/m. Bezogen auf die Stoffmenge wäre es die molare Wärmekapazität.");
@@ -371,7 +375,7 @@ Q("42",3,["In welche Gruppen teilt man Werkstoffe nach ihrer elektrischen Leitf�
  ["Metallische Leiter, Halbleiter und Isolatoren"],
  ["Diamagnete, Paramagnete und Ferromagnete","Thermoplaste, Duroplaste und Elastomere","Donatoren, Akzeptoren und Isolatoren","Metallische Leiter, Supraleiter und Ferroelektrika","Kristalle, Gläser und Kunststoffe"],
  "Unterschieden wird über das Bändermodell und den Bandabstand.");
-Q("43a",3,["Worin unterscheiden sich Halbleiter und Isolator im Bändermodell?","Was gilt für den Bandabstand W<sub>G</sub>?"],
+Q("43a",3,["Worin unterscheiden sich Halbleiter und Isolator im Bändermodell?","Was gilt bei Halbleiter und Isolator für den Bandabstand W<sub>G</sub>?"],
  ["Halbleiter: W<sub>G</sub> ≤ 3 eV, Isolator: W<sub>G</sub> > 3 eV"],
  ["Halbleiter: W<sub>G</sub> > 3 eV, Isolator: W<sub>G</sub> ≤ 3 eV","Halbleiter: W<sub>G</sub> = 0 eV, Isolator: W<sub>G</sub> ≤ 3 eV","Halbleiter: W<sub>G</sub> ≤ 30 eV, Isolator: W<sub>G</sub> > 30 eV","Halbleiter: Bänder überlappen sich, Isolator: W<sub>G</sub> > 0,3 eV","Beide haben denselben Bandabstand, nur die Dotierung ist anders"],
  "Die Grenze von 3 eV ist eine Konvention. Der Aufbau (volles Valenzband, Lücke, Leitungsband) ist bei beiden gleich.");
@@ -405,7 +409,7 @@ Q("46b",3,["Welche Ursachen stören die Gitterperiodizität und führen zum Wide
  ["Thermische Gitterschwingungen und Gitterfehlstellen"],
  ["Thermische Gitterschwingungen und Kernspaltung","Gitterfehlstellen und permanente Dipole","Generation und Rekombination","Elektronenspin und Bahnmoment","Oberflächenoxidation und Magnetfelder"],
  "Ein perfekt periodisches Gitter würde Elektronen gar nicht streuen. Erst die Störung erzeugt Widerstand.");
-Q("47",3,["Aus welchen Anteilen setzt sich der spezifische Widerstand eines Metalls zusammen?","Wovon hängt der spezifische Widerstand eines metallischen Leiters ab?"],
+Q("47",3,["Aus welchen Anteilen setzt sich der spezifische Widerstand eines Metalls zusammen?","Woraus ergibt sich der spezifische Widerstand eines metallischen Leiters?"],
  ["Aus einem temperaturabhängigen Anteil und einem Anteil, der von der Zahl der Fehlstellen abhängt"],
  ["Aus einem spannungsabhängigen Anteil und einem Anteil, der von der Zahl der Fehlstellen abhängt","Aus einem temperaturabhängigen Anteil und einem Anteil, der von der Leiterlänge abhängt","Aus einem Elektronenanteil und einem Löcheranteil","Nur aus einem temperaturabhängigen Anteil, Fehlstellen spielen keine Rolle","Nur aus einem Anteil, der von der Zahl der Fehlstellen abhängt"],
  "ρ = ρ<sub>T</sub>(T) + ρ<sub>N</sub>(N<sub>F</sub>): Gitterschwingungen (Temperatur) + Gitterfehlstellen (Anzahl).");
@@ -423,9 +427,9 @@ Q("50a",3,["Zwei Metalle mit unterschiedlicher Austrittsarbeit berühren sich. W
 Q("50b",3,["Wie heißt die Spannung zwischen zwei sich berührenden Metallen mit unterschiedlicher Austrittsarbeit?","Zwei verschiedene Metalle berühren sich, ihre Ferminiveaus gleichen sich an. Wie nennt man die entstehende Potentialdifferenz?"],
  ["Kontaktspannung"],["Diffusionsspannung","Durchbruchspannung","Zugspannung","Schleusenspannung","Koerzitivspannung"],
  "Kontaktspannung bei zwei Metallen. Diffusionsspannung gehört zum pn-Übergang.");
-Q("51",3,["Was versteht man unter einer Legierung?","Welche Aussage zu Legierungen ist richtig?"],
- ["Ein Stoff mit metallischen Eigenschaften aus mindestens zwei Elementen","Mindestens eines der Elemente ist ein Metall","Messing aus Kupfer und Zink ist ein Beispiel"],
- ["Ein Stoff mit metallischen Eigenschaften aus genau einem Element","Alle beteiligten Elemente müssen Metalle sein","Messing aus Kupfer und Eisen ist ein Beispiel","Ein Stoff ohne metallische Eigenschaften aus zwei Metallen","Reines Kupfer mit 99,99 % Reinheit ist ein Beispiel"],
+Q("51",3,["Was gilt für Legierungen?","Welche Aussage zu Legierungen ist richtig?"],
+ ["Sie haben metallische Eigenschaften und bestehen aus mindestens zwei Elementen","Mindestens eines der Elemente ist ein Metall","Messing aus Kupfer und Zink ist ein Beispiel"],
+ ["Sie haben metallische Eigenschaften und bestehen aus genau einem Element","Alle beteiligten Elemente müssen Metalle sein","Messing aus Kupfer und Eisen ist ein Beispiel","Sie haben grundsätzlich keine metallischen Eigenschaften","Reines Kupfer mit 99,99 % Reinheit ist ein Beispiel"],
  "Mindestens ein Metall genügt: Stahl enthält z. B. Kohlenstoff. Messing = Cu + Zn, Bronze = Cu + Sn.",
  {neg:["Welche Aussage zu Legierungen ist falsch?"]});
 Q("52",3,["In welchen Kristallgittern kristallisieren Legierungen?","Welche Strukturen können Legierungen bilden?"],
@@ -466,16 +470,16 @@ Q("58",3,["Was ist der Meißner-Ochsenfeld-Effekt?","Welche Aussage zum Meißner
  "T < T<sub>c</sub>: Das B-Feld wird aus dem Inneren verdrängt. Deshalb schwebt ein Magnet über einem Supraleiter.");
 
 /* ---------- 4 Halbleiter ---------- */
-Q("59",4,["Was ist ein elementarer Halbleiter?","Welche Aussage zu elementaren Halbleitern ist richtig?"],
- ["Ein Halbleiter, der nur aus einem Element besteht","Silizium und Germanium sind Beispiele dafür"],
- ["Ein Halbleiter, der aus mindestens zwei Elementen besteht","Galliumarsenid und Indiumphosphid sind Beispiele dafür","Ein Halbleiter, der nur bei T = 0 K leitet","Siliziumcarbid ist ein Beispiel dafür","Ein Halbleiter, dessen Bandlücke größer als 3 eV sein muss"],
+Q("59",4,["Was gilt für elementare Halbleiter?","Welche Aussage zu elementaren Halbleitern ist richtig?"],
+ ["Sie bestehen nur aus einem Element","Silizium und Germanium gehören dazu"],
+ ["Sie bestehen aus mindestens zwei Elementen","Galliumarsenid und Indiumphosphid gehören dazu","Sie leiten nur bei T = 0 K","Siliziumcarbid gehört dazu","Ihre Bandlücke muss größer als 3 eV sein"],
  "Elementar = ein Element: Si, Ge.");
-Q("60",4,["Was ist ein Verbindungshalbleiter?","Welche Aussage zu Verbindungshalbleitern ist richtig?"],
- ["Ein Halbleiter, der aus mindestens zwei Elementen besteht","Galliumarsenid (GaAs) ist ein Beispiel dafür","Siliziumcarbid (SiC) ist ein Beispiel dafür"],
- ["Ein Halbleiter, der nur aus einem Element besteht","Germanium (Ge) ist ein Beispiel dafür","Silizium (Si) ist ein Beispiel dafür","Zwei elementare Halbleiter, die durch Lötzinn verbunden sind","Kochsalz (NaCl) ist ein Beispiel dafür"],
+Q("60",4,["Was gilt für Verbindungshalbleiter?","Welche Aussage zu Verbindungshalbleitern ist richtig?"],
+ ["Sie bestehen aus mindestens zwei Elementen","Galliumarsenid (GaAs) gehört dazu","Siliziumcarbid (SiC) gehört dazu"],
+ ["Sie bestehen nur aus einem Element","Germanium (Ge) gehört dazu","Silizium (Si) gehört dazu","Sie entstehen, indem man zwei elementare Halbleiter verlötet","Kochsalz (NaCl) gehört dazu"],
  "GaAs, InP und SiC. Achtung bei SiC: Silizium allein ist elementar, Siliziumcarbid eine Verbindung.",
  {neg:["Welche Aussage zu Verbindungshalbleitern ist falsch?"]});
-Q("61a",4,["Was ist ein intrinsischer Halbleiter?","Was zeichnet einen Eigenhalbleiter aus?"],
+Q("61a",4,["Was ist ein intrinsischer Halbleiter?","Was versteht man unter einem Eigenhalbleiter?"],
  ["Ein vollkommen reiner und fehlerfreier Halbleiter"],
  ["Ein mit Donatoren dotierter Halbleiter","Ein Halbleiter mit gezielt eingebauten Störstellen","Ein Halbleiter aus mindestens zwei Elementen","Ein Halbleiter, dessen Leitungsband immer voll besetzt ist","Ein mit Akzeptoren dotierter Halbleiter"],
  "Intrinsisch = rein. Extrinsisch = mit Störstellen.");
@@ -503,7 +507,7 @@ Q("63c",4,["Was gilt im thermischen Gleichgewicht eines Halbleiters?","Wie verha
  ["Generationsrate = Rekombinationsrate, die Ladungsträgerdichte ist konstant"],
  ["Generationsrate = Rekombinationsrate, die Ladungsträgerdichte steigt stetig","Generationsrate > Rekombinationsrate, die Ladungsträgerdichte ist konstant","Generationsrate < Rekombinationsrate, die Ladungsträgerdichte ist konstant","Weder Generation noch Rekombination finden statt","Generationsrate = Rekombinationsrate, die Ladungsträgerdichte ist null"],
  "Beide Vorgänge laufen ständig weiter, aber gleich schnell. Falle: „finden nicht statt“ ist falsch.");
-Q("64",4,["Was ist ein extrinsischer Halbleiter?","Wodurch ist ein extrinsischer Halbleiter gekennzeichnet?"],
+Q("64",4,["Was ist ein extrinsischer Halbleiter?","Was versteht man unter einem extrinsischen Halbleiter?"],
  ["Ein Halbleiter mit Kristallfehlern, sogenannten Störstellen"],
  ["Ein vollkommen reiner und fehlerfreier Halbleiter","Ein Halbleiter ohne Bandlücke","Ein Halbleiter, der nur unter Lichteinfall leitet","Ein Halbleiter, der aus Metall und Kunststoff besteht","Ein Halbleiter mit vollständig leerem Valenzband"],
  "Auch Störstellenhalbleiter genannt. Streng genommen ist jeder reale Halbleiter extrinsisch.");
@@ -563,14 +567,14 @@ Q("75b",5,[],[],[],"Elektronen: alle Stoffe. Ionen: ionische Bindung. Orientieru
   const P=[["Elektronenpolarisation","in allen Stoffen"],["Ionenpolarisation","in Stoffen mit ionischer Bindung"],["Orientierungspolarisation","nur in Stoffen mit permanenten Dipolen"],["Raumladungspolarisation","nur wo leitfähige Bereiche durch isolierende getrennt sind"]],i=R.pick([0,1,2,3]);const g=t=>t[0].toUpperCase()+t.slice(1);
   if(R.zahl()<.5) return {s:[`In welchen Stoffen tritt ${P[i][0]} auf?`],r:[g(P[i][1])],f:[...P.filter((_,j)=>j!==i).map(x=>g(x[1])),"Nur in Supraleitern","Nur in reinen Metallen"],e:`${P[i][0]}: ${P[i][1]}.`};
   return {s:[`Welcher Polarisationsmechanismus tritt ${P[i][1]} auf?`],r:[P[i][0]],f:[...P.filter((_,j)=>j!==i).map(x=>x[0]),"Spinpolarisation","Diffusionspolarisation"],e:`${P[i][0]}: ${P[i][1]}.`};}});
-Q("76",5,["Ein Dielektrikum ist einem elektrischen Wechselfeld ausgesetzt. Was passiert?","Warum entstehen in einem Dielektrikum am Wechselfeld Verluste?"],
+Q("76",5,["Ein Dielektrikum ist einem elektrischen Wechselfeld ausgesetzt. Was passiert?","Was geschieht in einem Dielektrikum am elektrischen Wechselfeld?"],
  ["Induzierte Dipole werden ständig verschoben","Permanente Dipole richten sich ständig neu aus","Ein Reibungseffekt führt zu Verlusten und Erwärmung"],
  ["Das Dielektrikum kühlt sich durch die Umpolarisierung ab","Dipole reagieren nur auf Gleichfelder, es passiert nichts","Das Wechselfeld ist verlustfrei, da sich die Polarisation im Mittel aufhebt","Die Dipole bleiben nach der ersten Halbwelle dauerhaft ausgerichtet","Das Dielektrikum wird supraleitend"],
  "So funktioniert auch die Mikrowelle: Wassermoleküle werden ständig umorientiert und erwärmen sich.",
  {neg:["Ein Dielektrikum liegt im elektrischen Wechselfeld. Welche Aussage ist falsch?"]});
-Q("77a",5,["Was versteht man unter einem ferroelektrischen Material?","Welche Aussage zu Ferroelektrika ist richtig?"],
- ["Ein Material mit spontaner Polarisation","Die Dipole großer Kristallbereiche (Domänen) sind gleich ausgerichtet","Bariumtitanat ist ein Beispiel"],
- ["Ein Material, das nur im äußeren Feld Dipole besitzt","Eisen ist ein Beispiel","Die Dipole sind auch innerhalb einer Domäne statistisch verteilt","Ein Material mit besonders hoher elektrischer Leitfähigkeit","Quarz ist ein Beispiel"],
+Q("77a",5,["Was gilt für ferroelektrische Materialien?","Welche Aussage zu Ferroelektrika ist richtig?"],
+ ["Sie besitzen eine spontane Polarisation","Die Dipole großer Kristallbereiche (Domänen) sind gleich ausgerichtet","Bariumtitanat ist ein Beispiel"],
+ ["Sie besitzen nur im äußeren Feld Dipole","Eisen ist ein Beispiel","Die Dipole sind auch innerhalb einer Domäne statistisch verteilt","Sie haben eine besonders hohe elektrische Leitfähigkeit","Quarz ist ein Beispiel"],
  "Nicht vom Namen täuschen lassen: Ferroelektrika enthalten kein Eisen. Quarz ist piezo-, aber nicht ferroelektrisch.",
  {neg:["Welche Aussage zu ferroelektrischen Materialien ist falsch?"]});
 Q("77b",5,["An ein Ferroelektrikum wird ein äußeres E-Feld angelegt. Was passiert?","Wie reagiert ein ferroelektrisches Material auf ein steigendes äußeres E-Feld?"],
@@ -578,7 +582,7 @@ Q("77b",5,["An ein Ferroelektrikum wird ein äußeres E-Feld angelegt. Was passi
  ["Die Domänen verschwinden und das Material wird leitend","In der Sättigung steigt die Polarisation überproportional zu E an","Die Domänen richten sich entgegen dem Feld aus","Die Polarisation bleibt unabhängig vom Feld konstant","In der Sättigung sinkt die Polarisation auf null"],
  "Erst drehen sich ganze Domänen (steiler Anstieg), danach werden nur noch Ionen ausgelenkt (flacher, linearer Anstieg).",
  {neg:["Ein Ferroelektrikum liegt im äußeren E-Feld. Welche Aussage ist falsch?"]});
-Q("77c",5,["Bei einem gesättigten Ferroelektrikum wird das äußere E-Feld abgeschaltet. Was passiert?","Was bleibt nach dem Abschalten des E-Feldes in einem Ferroelektrikum zurück?"],
+Q("77c",5,["Bei einem gesättigten Ferroelektrikum wird das äußere E-Feld abgeschaltet. Was passiert?","Wie verhält sich ein gesättigtes Ferroelektrikum nach dem Abschalten des E-Feldes?"],
  ["Es verbleibt die Remanenzpolarisation"],
  ["Die Polarisation geht vollständig auf null zurück","Es verbleibt die Koerzitivfeldstärke als Polarisation","Die Polarisation kehrt ihr Vorzeichen um","Die Polarisation bleibt genau auf dem Sättigungswert","Die Polarisation steigt weiter bis zum Durchschlag"],
  "Ein Teil der Domänen bleibt ausgerichtet. Um P auf null zu bringen, braucht es das Gegenfeld E<sub>c</sub>.");
@@ -612,7 +616,7 @@ Q("83",5,["Worin liegt der Hauptnachteil von Schwefelhexafluorid (SF₆) als Iso
  ["Es ist das stärkste bekannte Treibhausgas"],
  ["Es hat eine geringere Durchschlagfestigkeit als Luft","Es ist bei Raumtemperatur flüssig","Es ist elektrisch gut leitfähig","Es ist leicht entzündlich und explosiv","Es zerstört als Säure jede Metalloberfläche"],
  "1 kg SF₆ wirkt laut Vorlesung wie rund 26 t CO₂. Die Durchschlagfestigkeit ist mit ≈ 9 kV/mm etwa dreimal so hoch wie bei Luft.");
-Q("84",5,["Welche Kondensatortypen gibt es, bezogen auf das Dielektrikum?","Nach dem Dielektrikum unterscheidet man welche Kondensatoren?"],
+Q("84",5,["Welche Kondensatortypen gibt es, bezogen auf das Dielektrikum?","Wie teilt man Kondensatoren nach ihrem Dielektrikum ein?"],
  ["Keramik-, Folien- und Elektrolytkondensatoren"],
  ["Keramik-, Halbleiter- und Magnetkondensatoren","NTC-, PTC- und Elektrolytkondensatoren","Platten-, Zylinder- und Kugelkondensatoren","Keramik-, Folien- und Supraleitungskondensatoren","Reihen-, Parallel- und Folienkondensatoren"],
  "Platten-, Zylinder- und Kugelkondensator beschreiben die Geometrie, nicht das Dielektrikum.");
@@ -666,7 +670,7 @@ Q("92",6,["Wofür werden PTC-Widerstände eingesetzt?","Welche Anwendung ist typ
  ["Überspannungsschutz parallel zum Verbraucher","Energiespeicher im Netzteil","Schwingungserzeugung im Quarzoszillator","Verlustfreie Stromleitung","Lichtleitung in der Datenübertragung"],
  "Selbstregelnd: wird heiß → R steigt → Leistung sinkt. Überspannungsschutz ist die Aufgabe des Varistors.",
  {neg:["Welche Anwendung passt nicht zu einem PTC-Widerstand?"]});
-Q("93a",6,["Was ist ein Varistor?","Wovon hängt der Widerstand eines Varistors ab?"],
+Q("93a",6,["Was ist ein Varistor?","Wie lässt sich ein Varistor beschreiben?"],
  ["Ein spannungsabhängiger Widerstand"],["Ein temperaturabhängiger Widerstand mit negativem Temperaturkoeffizienten","Ein lichtabhängiger Widerstand","Ein von Hand einstellbarer Widerstand","Ein magnetfeldabhängiger Widerstand","Ein druckabhängiger Widerstand"],
  "Kurzform VDR: Voltage Dependent Resistor.");
 Q("93b",6,["Zu welchem Bauelement gehört diese Strom-Spannungs-Kennlinie?","Welches Bauelement hat die gezeigte, zum Ursprung symmetrische I-U-Kennlinie?"],
@@ -706,7 +710,7 @@ Q("98",7,[],[],[],"Ferro: alle parallel. Antiferro: heben sich auf. Ferri: eine 
 Q("99",7,[],[],[],"Alle Pfeile gleich: ferro. Überwiegend gleich: ferri. Ausgeglichen: antiferro.",{gen(R){
   const N=["Ferromagnetismus","Ferrimagnetismus","Antiferromagnetismus"],i=R.pick([0,1,2]);
   return {s:["Das Bild zeigt die magnetischen Momente innerhalb einer Domäne. Um welche Art von Magnetismus handelt es sich?"],r:[N[i]],f:[...N.filter((_,j)=>j!==i),"Paramagnetismus","Diamagnetismus","Ferroelektrizität"],fig:["mom",i],e:["Alle Momente zeigen in dieselbe Richtung: ferromagnetisch.","Eine Richtung überwiegt, einzelne Momente zeigen entgegen: ferrimagnetisch.","Gleich viele in beide Richtungen, die Summe ist null: antiferromagnetisch."][i]};}});
-Q("100a",7,["Bei welchen Materialien tritt die Curie-Temperatur T<sub>c</sub> auf?","Welche magnetischen Materialien besitzen eine Curie-Temperatur?"],
+Q("100a",7,["Bei welchen Materialien tritt die Curie-Temperatur T<sub>c</sub> auf?","Bei welchen magnetischen Materialien gibt es eine Curie-Temperatur?"],
  ["Bei ferromagnetischen und ferrimagnetischen Materialien"],
  ["Bei diamagnetischen und paramagnetischen Materialien","Nur bei diamagnetischen Materialien","Bei allen Metallen, auch bei Kupfer","Bei Supraleitern und Isolatoren","Nur bei paramagnetischen Materialien"],
  "Eine Ordnung muss vorhanden sein, damit sie zerstört werden kann: ferro und ferri.");
@@ -747,7 +751,7 @@ Q("103a",7,[],[],[],"B<sub>r</sub>: Schnitt mit der B-Achse. H<sub>c</sub>: Schn
 Q("103b",7,[],[],[],"Remanenz bleibt, Koerzitiv hebt auf, Neukurve ist der erste Weg.",{gen(R){
   const P=[["die Remanenzflussdichte B<sub>r</sub>","Flussdichte, die nach dem Abschalten des äußeren Feldes verbleibt"],["die Koerzitivfeldstärke H<sub>c</sub>","Feldstärke, die nötig ist, um die vorhandene Polarisation verschwinden zu lassen"],["die Neukurve","Kurve, die bei einem unmagnetisierten Material zunächst durchlaufen wird"]],i=R.pick([0,1,2]);
   return {s:[`Was beschreibt bei einem ferromagnetischen Material ${P[i][0]}?`],r:[P[i][1]],f:[...P.filter((_,j)=>j!==i).map(x=>x[1]),"Flussdichte, bei der alle Weißschen Bezirke ausgerichtet sind","Feldstärke, bei der die Curie-Temperatur erreicht wird","Kurve, die beim Abkühlen unter die Curie-Temperatur entsteht"],e:`${P[i][0][0].toUpperCase()+P[i][0].slice(1)}: ${P[i][1]}.`};}});
-Q("104",7,["Was ist ein typischer Einsatz ferromagnetischer Materialien in der Elektrotechnik?","Wo werden ferromagnetische Werkstoffe in der Elektrotechnik verwendet?"],
+Q("104",7,["Wie werden ferromagnetische Materialien in der Elektrotechnik typischerweise eingesetzt?","Wo werden ferromagnetische Werkstoffe in der Elektrotechnik verwendet?"],
  ["Als Elektroblech in Motoren und Transformatoren"],
  ["Als Dielektrikum in Folienkondensatoren","Als Lichtleitfaser zur Datenübertragung","Als Isoliergas in Schaltanlagen","Als Leiterseil von Freileitungen","Als Schwingquarz in Oszillatoren"],
  "Achtung: Im Katalog steht hier „ferroelektrisch“. Die Musterlösung (Elektroblech) passt nur zu ferromagnetisch.");
@@ -764,9 +768,9 @@ Q("V8",2,["Was kennzeichnet eine plastische Verformung?"],["Der Werkstoff kehrt 
 Q("V9",3,["Was beschreibt der Seebeck-Effekt?"],["Eine Temperaturdifferenz führt zu einer elektrischen Spannung"],["Ein Stromfluss über eine Kontaktstelle führt zu Erwärmung oder Abkühlung","Ein Supraleiter verdrängt ein äußeres Magnetfeld","Eine mechanische Spannung führt zu einer Polarisation","Eine Lichteinstrahlung führt zu einem Stromfluss"],"Genutzt im Thermoelement. Die Umkehrung ist der Peltier-Effekt.");
 Q("V10",3,["Was beschreibt der Peltier-Effekt?"],["Ein Stromfluss über die Kontaktstellen zweier Materialien erwärmt die eine und kühlt die andere"],["Eine Temperaturdifferenz erzeugt eine Spannung zwischen zwei Metallen","Ein Stromfluss erwärmt immer beide Kontaktstellen gleich stark","Ein elektrisches Feld erzeugt eine mechanische Verformung","Eine Temperaturänderung verändert die Polarisation eines Kristalls"],"Bei Stromumkehr tauschen warme und kalte Seite.");
 Q("V11",3,["Was gilt für eine eutektische Legierung?"],["Sie hat das Minimum der Erstarrungstemperatur","Sie erstarrt wie ein reines Metall mit einem Haltepunkt"],["Sie hat das Maximum der Erstarrungstemperatur","Sie erstarrt über einen besonders breiten Temperaturbereich","Ihre Zusammensetzung ändert sich beim Erstarren stark","Sie bleibt bei Raumtemperatur flüssig"],"Liquidus- und Soliduslinie treffen sich im eutektischen Punkt. Beispiel: Lot Sn63Pb37 mit 183 °C.");
-Q("V12",3,["Was trennt die Liquiduslinie im Zustandsdiagramm ab?"],["Oberhalb der Linie liegt nur Schmelze vor"],["Unterhalb der Linie liegt nur Festkörper vor","Oberhalb der Linie liegt nur Festkörper vor","Links der Linie liegt nur Gas vor","Unterhalb der Linie wird die Legierung supraleitend"],"Liquidus: darüber alles flüssig. Solidus: darunter alles fest. Dazwischen beides.");
+Q("V12",3,["Was gilt für die Liquiduslinie im Zustandsdiagramm?"],["Oberhalb der Linie liegt nur Schmelze vor"],["Unterhalb der Linie liegt nur Festkörper vor","Oberhalb der Linie liegt nur Festkörper vor","Links der Linie liegt nur Gas vor","Unterhalb der Linie wird die Legierung supraleitend"],"Liquidus: darüber alles flüssig. Solidus: darunter alles fest. Dazwischen beides.");
 Q("V13",3,["Wohin wandern die Metallionen bei der Elektromigration in einem Aluminiumleiter?"],["Zur Anode, weil Elektronenstöße überwiegen"],["Zur Kathode, weil das E-Feld überwiegt","Zur Anode, weil sie negativ geladen sind","Senkrecht zur Stromrichtung an die Oberfläche","Sie wandern gar nicht, nur Elektronen bewegen sich"],"Der Impuls der Elektronen schiebt die Ionen mit. Materialauftrag an der Anode, Abtrag an der Kathode. Beim Lichtbogen ist es umgekehrt.");
-Q("V14",3,["Welche Größe ändert sich beim Dehnungsmessstreifen unter Zug?"],["Der Widerstand steigt, weil Länge zu- und Querschnitt abnimmt"],["Der Widerstand sinkt, weil Länge zu- und Querschnitt abnimmt","Der Widerstand bleibt gleich, nur die Kapazität ändert sich","Der Widerstand steigt, weil Länge ab- und Querschnitt zunimmt","Es entsteht eine Thermospannung proportional zur Dehnung"],"R = ρ·l/A: Beide Effekte wirken in dieselbe Richtung.");
+Q("V14",3,["Wie reagiert ein Dehnungsmessstreifen auf Zug?"],["Der Widerstand steigt, weil Länge zu- und Querschnitt abnimmt"],["Der Widerstand sinkt, weil Länge zu- und Querschnitt abnimmt","Der Widerstand bleibt gleich, nur die Kapazität ändert sich","Der Widerstand steigt, weil Länge ab- und Querschnitt zunimmt","Es entsteht eine Thermospannung proportional zur Dehnung"],"R = ρ·l/A: Beide Effekte wirken in dieselbe Richtung.");
 Q("V15",3,["Was gilt für einen Pt100?"],["Er hat 100 Ω bei 0 °C und einen positiven Temperaturkoeffizienten"],["Er hat 100 Ω bei 100 °C und einen negativen Temperaturkoeffizienten","Er hat 1000 Ω bei 0 °C und einen positiven Temperaturkoeffizienten","Er hat 100 Ω bei 0 °C und einen negativen Temperaturkoeffizienten","Er liefert 100 mV pro Kelvin Temperaturdifferenz"],"Platin ist ein Metall: R steigt nahezu linear mit T. Pt1000 hat 1000 Ω bei 0 °C.");
 Q("V16",4,["Was passiert mit dem Ferminiveau, wenn Silizium mit Donatoren dotiert wird?"],["Es verschiebt sich in Richtung Leitungsband"],["Es verschiebt sich in Richtung Valenzband","Es bleibt genau in der Mitte der Bandlücke","Es verschwindet, da die Bandlücke geschlossen wird","Es verschiebt sich ins Innere des Valenzbands"],"Donator (n) → Leitungsband. Akzeptor (p) → Valenzband.");
 Q("V17",4,["Was passiert am pn-Übergang ohne angelegte Spannung?"],["Es bildet sich eine Raumladungszone mit elektrischem Feld"],["Alle Ladungsträger werden aus dem Halbleiter verdrängt","Es fließt dauerhaft ein großer Diffusionsstrom","Die Dotierung gleicht sich vollständig aus","Es entsteht ein Magnetfeld, das die Diffusion verstärkt"],"Diffusion und Drift gleichen sich aus. Zurück bleiben ortsfeste Ionen, die die Diffusionsspannung U<sub>D</sub> erzeugen.");
